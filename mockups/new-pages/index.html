@@ -11,18 +11,28 @@
    TYPE EB Garamond wordmark + Inter 18px text, bold coloured underlined links
    LAYOUT laptop: picture left, text right like lewtan.dev; phone: picture then text */
 :root{color-scheme:light dark;--bg:light-dark(#F1EFEA,#151412);--ink:light-dark(#161514,#F1EFEA);--ink-2:light-dark(#33302C,#D6D0C5);--ink-3:light-dark(#6E6A63,#9B958B);--rule:light-dark(#DDD7CC,#2E2B26);--chip:light-dark(#F8F6F2,#1F1D1A);
---c1:#F37DB6;--c2:light-dark(#A98B00,#F6DE3D);--c3:#4A8FE7;--c4:#F39B47;--c5:#43B86E;--c6:#B99AE8;--c7:#EF5B3E;--c8:light-dark(#3B88B8,#9FD3F2)}
+--c1:#F37DB6;--c2:#EF5B3E;--c3:#4A8FE7;--c4:#F39B47;--c5:#43B86E;--c6:#B99AE8;--c7:#EF5B3E;--c8:light-dark(#3B88B8,#9FD3F2)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font:18px/1.7 "Inter",ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
-.mark{font-family:"EB Garamond",Garamond,Georgia,serif;font-size:26px;line-height:1;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
-.mark em{font-style:italic}
-.nav{display:flex;gap:18px;align-items:center;font-size:14px;flex-wrap:wrap;justify-content:flex-end}
-.nav a{color:var(--ink-2);text-decoration:none}
-.nav a:hover,.nav a[aria-current=page]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
-.nav svg{width:16px;height:16px;display:block;fill:currentColor}
+.cc-top{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) max(clamp(16px,3vw,32px),env(safe-area-inset-right,0px)) 14px max(clamp(16px,3vw,32px),env(safe-area-inset-left,0px));font:14px/1.5 "Inter",ui-sans-serif,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+body{padding-top:calc(56px + env(safe-area-inset-top,0px))}
+.cc-mark{position:absolute;left:50%;top:calc(50% + env(safe-area-inset-top,0px)/2);transform:translate(-50%,-50%);font-family:"EB Garamond",Garamond,Georgia,serif;font-size:20px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.cc-mark em{color:#F37DB6;font-style:italic}
+.cc-btn{font:inherit;color:var(--ink);background:none;border:0;padding:6px 0;cursor:pointer;display:inline-flex;align-items:center;gap:10px;line-height:1}
+.cc-btn i{position:relative;width:11px;height:11px;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.cc-btn i::before,.cc-btn i::after{content:"";position:absolute;background:currentColor}
+.cc-btn i::before{left:0;right:0;top:5px;height:1px}
+.cc-btn i::after{top:0;bottom:0;left:5px;width:1px}
+.cc-btn[aria-expanded=true] i{transform:rotate(45deg)}
+.cc-menu{position:absolute;top:100%;left:0;padding:4px max(clamp(16px,3vw,32px),env(safe-area-inset-left,0px)) 20px;background:var(--bg)}
+.cc-menu[hidden]{display:none}
+.cc-list{display:flex;flex-direction:column;gap:14px;padding-left:21px}
+.cc-list a{font-size:14px;line-height:17px;color:var(--ink-3);text-decoration:none;white-space:nowrap}
+.cc-list a:hover,.cc-list a[aria-current=page]{color:var(--ink)}
+.cc-sub{color:var(--ink);padding:0 0 4px;text-decoration:none;font-weight:500;background:linear-gradient(90deg,#F37DB6 0 12.5%,#F6DE3D 0 25%,#4A8FE7 0 37.5%,#F39B47 0 50%,#43B86E 0 62.5%,#B99AE8 0 75%,#EF5B3E 0 87.5%,#9FD3F2 0) no-repeat 0 100%/100% 2px;transition:background-size .25s ease}
+.cc-sub:hover{background-size:100% 5px}
 main{padding-block:clamp(28px,5vw,48px) 120px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .page{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;max-width:1150px;margin:0 auto;align-items:start}
 .page[hidden]{display:none}
@@ -45,19 +55,23 @@ main{padding-block:clamp(28px,5vw,48px) 120px;padding-left:max(5vw,16px,env(safe
 .switch span{padding:8px 10px 8px 12px;color:var(--ink-3)}
 .switch a{padding:8px 14px;border-radius:999px;color:var(--ink-2);text-decoration:none}
 .switch a[aria-current=page]{background:var(--ink);color:var(--bg)}
-@media(max-width:600px){body{font-size:17px}.top{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}.mark{font-size:22px}.nav .opt{display:none}.switch span{display:none}.field{padding:20px}}
+@media(max-width:600px){body{font-size:17px}.switch span{display:none}.field{padding:20px}}
 @media(min-width:900px){.page.solo{grid-template-columns:minmax(0,610px);padding-top:clamp(0px,6vh,64px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
-<header class="top">
-  <a class="mark" href="#landing">Creative <em>Conviction</em></a>
-  <nav class="nav" aria-label="Site">
-    <a class="opt" href="https://creativeconviction.ai/#interviews">Interviews</a>
-    <a class="opt" href="https://creativeconviction.ai/writing/">Writing</a>
-    <a href="#about" data-nav="about">About</a>
-    <a href="https://creativeconvictionpress.substack.com/">Subscribe</a>
-    <a href="https://x.com/creativecpress" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg></a>
+<header class="cc-top" id="topline">
+  <button class="cc-btn" type="button" aria-expanded="false" aria-controls="cc-menu"><i aria-hidden="true"></i>Contents</button>
+  <a class="cc-mark" href="#landing">Creative <em>Conviction</em></a>
+  <a class="cc-sub" href="https://creativeconvictionpress.substack.com/">Subscribe</a>
+  <nav class="cc-menu" id="cc-menu" aria-label="Site" hidden>
+    <div class="cc-list">
+      <a href="https://creativeconviction.ai/#interviews">Interviews</a>
+      <a href="https://creativeconviction.ai/writing/">Writing</a>
+      <a href="https://creativeconviction.ai/community/">Community</a>
+      <a href="https://creativeconviction.ai/#library">Library</a>
+      <a href="#about" data-nav="about">About</a>
+    </div>
   </nav>
 </header>
 
@@ -66,8 +80,8 @@ main{padding-block:clamp(28px,5vw,48px) 120px;padding-left:max(5vw,16px,env(safe
     <div class="text">
       <p>Creative Conviction is a platform sparking conversations around creativity, capital, and AI.</p>
       <p>Technology is changing how everything gets made. Our mission is to understand what that means for creativity, and help more builders find their own creative path by learning from those who have forged theirs.</p>
-      <p>We talk to <a href="https://creativeconviction.ai/#interviews">people exceptional at their craft</a> to learn the process behind their work and the influences behind their intuition.</p>
-      <p>We also publish <a href="https://creativeconviction.ai/writing/">writings</a>, co-host <a href="https://creativeconviction.ai/community/">events</a>, and matchmake talent in our network for <a href="https://creativeconviction.ai/network/">startups</a> and <a href="https://creativeconviction.ai/hiring-lists/">creatives</a>.</p>
+      <p>We <a href="https://creativeconviction.ai/#interviews">talk to</a> people exceptional at their craft to learn the process behind their work and the influences behind their intuition.</p>
+      <p>We also publish <a href="https://creativeconviction.ai/writing/">writings</a>, co-host <a href="https://creativeconviction.ai/community/">events</a>, and matchmake talent in <a href="https://creativeconviction.ai/network/">our network</a> for startups and creatives.</p>
     </div>
   </section>
 
@@ -76,7 +90,7 @@ main{padding-block:clamp(28px,5vw,48px) 120px;padding-left:max(5vw,16px,env(safe
       <p>We're <a href="https://libbiefrost.com/">Libbie</a> and <a href="https://rayouf.com/">Rayouf</a>.</p>
       <p>We met as investors at Bessemer Venture Partners in nyc, and this all started as <a href="https://www.bvp.com/atlas/creative-conviction-in-the-ai-era">a blog post we wrote</a> in Feb 2026. We realized then that we were obsessed with working together and have <a href="#values">similar values</a>, and this was just the tip of the iceberg for something bigger.</p>
       <p>Our mission is to understand what technology changes mean for creativity, and help more builders find their own creative path by learning from those who have forged theirs.</p>
-      <p>We&rsquo;re just getting started, with more interviews, media formats, and mechanisms of bringing this community together. Tell us who or what to feature next! Say hi on <a href="https://x.com/creativecpress">x.com/creativecpress</a>.</p>
+      <p>We&rsquo;re just getting started, with more interviews, media formats, and mechanisms of bringing this community together. To collaborate or say hi, reach us at <a href="https://x.com/creativecpress">x.com/creativecpress</a> or <a href="mailto:hello@creativeconviction.ai">hello@creativeconviction.ai</a>.</p>
       <div class="people">
         <div class="person"><img src="img/libbie.jpg" alt="Libbie Frost"><a href="https://libbiefrost.com/">libbiefrost.com</a></div>
         <div class="person"><img src="img/rayouf.jpg" alt="Rayouf Alhumedhi"><a href="https://rayouf.com/">rayouf.com</a></div>
@@ -122,10 +136,15 @@ main{padding-block:clamp(28px,5vw,48px) 120px;padding-left:max(5vw,16px,env(safe
     });
     window.scrollTo(0, 0);
   };
-  const order = ["--c1", "--c2", "--c3", "--c4", "--c5", "--c6", "--c7", "--c8"];
+  const order = ["--c1", "--c2", "--c3", "--c4", "--c5", "--c6", "--c8"];
   document.querySelectorAll(".text").forEach(t => {
     t.querySelectorAll("p:not(.note) a").forEach((a, i) => { a.style.color = "var(" + order[i % order.length] + ")"; });
   });
+  const btn = document.querySelector(".cc-btn"), menu = document.getElementById("cc-menu");
+  const setMenu = open => { btn.setAttribute("aria-expanded", String(open)); menu.hidden = !open; };
+  btn.addEventListener("click", e => { e.stopPropagation(); setMenu(menu.hidden); });
+  document.addEventListener("click", e => { if (!menu.hidden && !menu.contains(e.target)) setMenu(false); });
+  menu.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
   window.addEventListener("hashchange", route);
   route();
 }
