@@ -1,0 +1,145 @@
+<title>CC Pages Mockup</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Inter:wght@400..700&display=swap">
+<style>
+/* VOICE everyday, quiet personal-site register (Lewtan) in CC's own brand
+   IDEA a printed letter from two people: one calm column, links as colour
+   PICTURE landing: 3x3 wall of guest portraits; about: Libbie and Rayouf
+   COLOUR CC paper ground, warm ink, links rotate CC pink, blue, orange, green, lilac, red
+   TYPE EB Garamond wordmark + Inter 18px text, bold coloured underlined links
+   LAYOUT laptop: picture left, text right like lewtan.dev; phone: picture then text */
+:root{color-scheme:light dark;--bg:light-dark(#F1EFEA,#151412);--ink:light-dark(#161514,#F1EFEA);--ink-2:light-dark(#33302C,#D6D0C5);--ink-3:light-dark(#6E6A63,#9B958B);--rule:light-dark(#DDD7CC,#2E2B26);--chip:light-dark(#F8F6F2,#1F1D1A);
+--c1:light-dark(#DE4F95,#F37DB6);--c2:light-dark(#3A7CD8,#78AEF2);--c3:light-dark(#DE7A22,#F39B47);--c4:light-dark(#2C9A58,#5FCB86);--c5:light-dark(#8A66D2,#B99AE8);--c6:light-dark(#DD4527,#EF6E52)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.7 "Inter",ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.mark{font-family:"EB Garamond",Garamond,Georgia,serif;font-size:26px;line-height:1;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.mark em{font-style:italic}
+.nav{display:flex;gap:18px;align-items:center;font-size:14px;flex-wrap:wrap;justify-content:flex-end}
+.nav a{color:var(--ink-2);text-decoration:none}
+.nav a:hover,.nav a[aria-current=page]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.nav svg{width:16px;height:16px;display:block;fill:currentColor}
+main{padding-block:clamp(28px,5vw,48px) 120px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.page{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;max-width:1150px;margin:0 auto;align-items:start}
+.page[hidden]{display:none}
+@media(min-width:900px){.page{grid-template-columns:minmax(0,510px) minmax(0,610px);justify-content:center;gap:32px}}
+.text p{margin-bottom:14px;color:var(--ink);text-wrap:pretty}
+.text a{font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;transition:opacity .15s}
+.text a:hover{opacity:.72}
+.text .note a{color:var(--ink-2)!important;font-weight:500}
+.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.wall a{display:block;aspect-ratio:1;overflow:hidden;background:var(--rule)}
+.wall img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05);transition:filter .25s}
+.wall a:hover img{filter:none}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.duo figure a{display:block;aspect-ratio:4/5;overflow:hidden;background:var(--rule)}
+.duo img{width:100%;height:100%;object-fit:cover;display:block}
+.duo figcaption{font-size:14px;color:var(--ink-3);margin-top:8px}
+.field{aspect-ratio:4/3;background:var(--c2);display:flex;align-items:flex-end;padding:28px;color:#fff;font-family:"EB Garamond",Georgia,serif;font-size:clamp(44px,6vw,68px);line-height:1;letter-spacing:-.02em}
+.field em{font-style:italic}
+.text h1{font-family:"EB Garamond",Georgia,serif;font-weight:400;font-size:40px;line-height:1.1;letter-spacing:-.015em;margin-bottom:18px}
+.text h2{font-size:18px;font-weight:600;margin:24px 0 4px}
+.note{font-size:14px;color:var(--ink-3);margin-top:22px}
+.switch{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;gap:4px;padding:5px;background:var(--chip);border:1px solid var(--rule);border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.08);font-size:14px;z-index:5;white-space:nowrap}
+.switch span{padding:8px 10px 8px 12px;color:var(--ink-3)}
+.switch a{padding:8px 14px;border-radius:999px;color:var(--ink-2);text-decoration:none}
+.switch a[aria-current=page]{background:var(--ink);color:var(--bg)}
+@media(max-width:600px){body{font-size:17px}.top{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}.mark{font-size:22px}.nav .opt{display:none}.switch span{display:none}.field{padding:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="top">
+  <a class="mark" href="#landing">Creative <em>Conviction</em></a>
+  <nav class="nav" aria-label="Site">
+    <a class="opt" href="https://creativeconviction.ai/#interviews">Interviews</a>
+    <a class="opt" href="https://creativeconviction.ai/writing/">Writing</a>
+    <a href="#about" data-nav="about">About</a>
+    <a href="https://creativeconvictionpress.substack.com/">Subscribe</a>
+    <a href="https://x.com/creativecpress" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg></a>
+  </nav>
+</header>
+
+<main>
+  <section class="page" id="p-landing" aria-label="Landing">
+    <div class="wall" aria-label="Guests">
+      <a href="https://creativeconviction.ai/interviews/surya/"><img src="img/surya.jpg" alt="Surya"></a>
+      <a href="https://creativeconviction.ai/interviews/steve-ruiz/"><img src="img/steve-ruiz.jpg" alt="Steve Ruiz"></a>
+      <a href="https://creativeconviction.ai/interviews/jacob-thornton/"><img src="img/jacob-thornton.jpg" alt="Jacob Thornton"></a>
+      <a href="https://creativeconviction.ai/interviews/mihika-kapoor/"><img src="img/mihika-kapoor.jpg" alt="Mihika Kapoor"></a>
+      <a href="https://creativeconviction.ai/interviews/adam-ho/"><img src="img/adam-ho.jpg" alt="Adam Ho"></a>
+      <a href="https://creativeconviction.ai/interviews/liz-dorman/"><img src="img/liz-dorman.jpg" alt="Liz Dorman"></a>
+      <a href="https://creativeconviction.ai/interviews/paul-jun/"><img src="img/paul-jun.jpg" alt="Paul Jun"></a>
+      <a href="https://creativeconviction.ai/interviews/quinten-farmer/"><img src="img/quinten-farmer.jpg" alt="Quinten Farmer"></a>
+      <a href="https://creativeconviction.ai/interviews/noah-kerner/"><img src="img/noah-kerner.jpg" alt="Noah Kerner"></a>
+    </div>
+    <div class="text">
+      <p>Creative Conviction is a platform sparking conversations around creativity, capital, and AI.</p>
+      <p>Technology is changing how everything gets made. Our mission is to understand what that means for creativity, and help more builders find their own creative path by learning from those who have forged theirs.</p>
+      <p>We talk to <a href="https://creativeconviction.ai/#interviews">people exceptional at their craft</a> to learn the process behind their work and the influences behind their intuition.</p>
+      <p>We also publish <a href="https://creativeconviction.ai/writing/">writings</a>, co-host <a href="https://creativeconviction.ai/community/">events</a>, and matchmake talent in our network for <a href="https://creativeconviction.ai/network/">startups</a> and <a href="https://creativeconviction.ai/hiring-lists/">creatives</a>.</p>
+    </div>
+  </section>
+
+  <section class="page" id="p-about" aria-label="About" hidden>
+    <div class="duo">
+      <figure><a href="https://libbiefrost.com/"><img src="img/libbie.jpg" alt="Libbie Frost"></a><figcaption>Libbie Frost</figcaption></figure>
+      <figure><a href="https://rayouf.com/"><img src="img/rayouf.jpg" alt="Rayouf Alhumedhi"></a><figcaption>Rayouf Alhumedhi</figcaption></figure>
+    </div>
+    <div class="text">
+      <p>We're <a href="https://libbiefrost.com/">Libbie</a> and <a href="https://rayouf.com/">Rayouf</a>.</p>
+      <p>We met as investors at Bessemer Venture Partners in nyc, and this all started as <a href="https://www.bvp.com/atlas/creative-conviction-in-the-ai-era">a blog post we wrote</a> in Feb 2026. We realized then that we were obsessed with working together and have <a href="#values">similar values</a>, and this was just the tip of the iceberg for something bigger.</p>
+      <p>Our mission is to understand what technology changes mean for creativity, and help more builders find their own creative path by learning from those who have forged theirs.</p>
+      <p>We&rsquo;re just getting started, with more interviews, media formats, and mechanisms of bringing this community together. Tell us who or what to feature next! Say hi on <a href="https://x.com/creativecpress">x.com/creativecpress</a>.</p>
+    </div>
+  </section>
+
+  <section class="page" id="p-values" aria-label="Values" hidden>
+    <div class="field">Our <em>values</em></div>
+    <div class="text">
+      <h1>Our values</h1>
+      <h2>Lorem ipsum dolor</h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <h2>Ut enim ad minim</h2>
+      <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+      <h2>Duis aute irure</h2>
+      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+      <h2>Excepteur sint</h2>
+      <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      <p class="note">Placeholder copy. This page would live at creativeconviction.ai/about/values. <a href="#about">Back to About</a></p>
+    </div>
+  </section>
+</main>
+
+<nav class="switch" aria-label="Mockup pages">
+  <span>Mockup</span>
+  <a href="#landing" data-sw="landing">Landing</a>
+  <a href="#about" data-sw="about">About</a>
+  <a href="#values" data-sw="values">Values</a>
+</nav>
+
+<script>
+{
+  const views = ["landing", "about", "values"];
+  const titles = { landing: "Creative Conviction", about: "About — Creative Conviction", values: "Values — Creative Conviction" };
+  const route = () => {
+    let v = location.hash.slice(1);
+    if (!views.includes(v)) v = "landing";
+    views.forEach(n => { document.getElementById("p-" + n).hidden = n !== v; });
+    document.querySelectorAll("[data-sw],[data-nav]").forEach(a => {
+      const k = a.dataset.sw || a.dataset.nav;
+      if (k === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    window.scrollTo(0, 0);
+  };
+  const order = ["--c3", "--c2", "--c4", "--c1", "--c5", "--c6"];
+  document.querySelectorAll(".text").forEach(t => {
+    t.querySelectorAll("p:not(.note) a").forEach((a, i) => { a.style.color = "var(" + order[i % order.length] + ")"; });
+  });
+  window.addEventListener("hashchange", route);
+  route();
+}
+</script>
