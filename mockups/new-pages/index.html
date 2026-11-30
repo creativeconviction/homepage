@@ -6,7 +6,7 @@
 <style>
 /* VOICE everyday, quiet personal-site register (Lewtan) in CC's own brand
    IDEA a printed letter from two people: one calm column, links as colour
-   PICTURE landing: text only (her call); about: Libbie and Rayouf
+   PICTURE landing: text only; about: Libbie and Rayouf photos side by side under the text, as on the live site
    COLOUR CC paper ground, warm ink, links rotate the CC guest palette in site order (pink, yellow, blue, orange, green, lilac, red, sky)
    TYPE EB Garamond wordmark + Inter 18px text, bold coloured underlined links
    LAYOUT laptop: picture left, text right like lewtan.dev; phone: picture then text */
@@ -31,10 +31,11 @@ main{padding-block:clamp(28px,5vw,48px) 120px;padding-left:max(5vw,16px,env(safe
 .text a{font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;transition:opacity .15s}
 .text a:hover{opacity:.72}
 .text .note a{color:var(--ink-2)!important;font-weight:500}
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.duo figure a{display:block;aspect-ratio:4/5;overflow:hidden;background:var(--rule)}
-.duo img{width:100%;height:100%;object-fit:cover;display:block}
-.duo figcaption{font-size:14px;color:var(--ink-3);margin-top:8px}
+.people{display:flex;flex-wrap:wrap;gap:24px;margin-top:40px}
+.person{display:flex;flex-direction:column;gap:8px}
+.person img{width:168px;height:168px;object-fit:cover;display:block}
+.text .person a{font-size:13px;font-weight:400;color:var(--ink-3);text-decoration:none}
+.text .person a:hover{color:var(--ink);opacity:1}
 .field{aspect-ratio:4/3;background:var(--c3);display:flex;align-items:flex-end;padding:28px;color:#fff;font-family:"EB Garamond",Georgia,serif;font-size:clamp(44px,6vw,68px);line-height:1;letter-spacing:-.02em}
 .field em{font-style:italic}
 .text h1{font-family:"EB Garamond",Georgia,serif;font-weight:400;font-size:40px;line-height:1.1;letter-spacing:-.015em;margin-bottom:18px}
@@ -70,16 +71,16 @@ main{padding-block:clamp(28px,5vw,48px) 120px;padding-left:max(5vw,16px,env(safe
     </div>
   </section>
 
-  <section class="page" id="p-about" aria-label="About" hidden>
-    <div class="duo">
-      <figure><a href="https://libbiefrost.com/"><img src="img/libbie.jpg" alt="Libbie Frost"></a><figcaption>Libbie Frost</figcaption></figure>
-      <figure><a href="https://rayouf.com/"><img src="img/rayouf.jpg" alt="Rayouf Alhumedhi"></a><figcaption>Rayouf Alhumedhi</figcaption></figure>
-    </div>
+  <section class="page solo" id="p-about" aria-label="About" hidden>
     <div class="text">
       <p>We're <a href="https://libbiefrost.com/">Libbie</a> and <a href="https://rayouf.com/">Rayouf</a>.</p>
       <p>We met as investors at Bessemer Venture Partners in nyc, and this all started as <a href="https://www.bvp.com/atlas/creative-conviction-in-the-ai-era">a blog post we wrote</a> in Feb 2026. We realized then that we were obsessed with working together and have <a href="#values">similar values</a>, and this was just the tip of the iceberg for something bigger.</p>
       <p>Our mission is to understand what technology changes mean for creativity, and help more builders find their own creative path by learning from those who have forged theirs.</p>
       <p>We&rsquo;re just getting started, with more interviews, media formats, and mechanisms of bringing this community together. Tell us who or what to feature next! Say hi on <a href="https://x.com/creativecpress">x.com/creativecpress</a>.</p>
+      <div class="people">
+        <div class="person"><img src="img/libbie.jpg" alt="Libbie Frost"><a href="https://libbiefrost.com/">libbiefrost.com</a></div>
+        <div class="person"><img src="img/rayouf.jpg" alt="Rayouf Alhumedhi"><a href="https://rayouf.com/">rayouf.com</a></div>
+      </div>
     </div>
   </section>
 
