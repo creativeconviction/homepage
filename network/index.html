@@ -74,9 +74,8 @@
     .in input { all: unset; flex: 1; min-width: 0; padding: 8px 0; color: var(--ink); font: inherit; font-size: var(--a-size); }
     .in input::placeholder, .ta textarea::placeholder { color: var(--ink-3); opacity: .75; }
     .in .pre { flex: none; color: var(--ink-3); font-size: var(--a-size); }
-    .ta { display: flex; border-bottom: 1px solid var(--rule); transition: border-color .2s ease; }
-    .ta textarea { all: unset; flex: 1; min-height: 84px; padding: 8px 0; color: var(--ink); font: inherit; font-size: var(--a-size); line-height: 1.5; white-space: pre-wrap; }
-    #problem, #decision, #why_it_matters, #proud_of, #project_criteria, #dream_role { min-height: 56px; }
+    .ta { display: flex; min-height: 38px; border-bottom: 1px solid var(--rule); transition: border-color .2s ease; }
+    .ta textarea { all: unset; flex: 1; min-height: 0; height: 34px; overflow: hidden; resize: none; padding: 8px 0; color: var(--ink); font: inherit; font-size: var(--a-size); line-height: 1.5; white-space: pre-wrap; }
 
     /* Chips */
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
@@ -422,11 +421,17 @@
   const src = params.get("src") || params.get("ref") || params.get("utm_source") || (document.referrer ? new URL(document.referrer).hostname : "direct");
   let submitted = null, done = false;
 
+  // Write-in boxes start one line tall, like the single-line fields, and grow as people type
+  const fit = t => { if (!t.offsetParent) return; t.style.height = "0"; t.style.height = t.scrollHeight + "px"; };
+  const fitAll = root => root.querySelectorAll(".ta textarea").forEach(fit);
+  form.querySelectorAll(".ta textarea").forEach(t => { t.addEventListener("input", () => fit(t)); t.addEventListener("focus", () => fit(t)); });
+  addEventListener("resize", () => fitAll(form));
   const show = (name, push = true) => {
     const cur = steps.find(s => s.classList.contains("on"));
     if (push && cur) trail.push(cur.dataset.step);
     steps.forEach(s => s.classList.toggle("on", s.dataset.step === name));
     const el = steps.find(s => s.dataset.step === name);
+    fitAll(el);
     const b = el.querySelector("[data-back]"); if (b) b.style.visibility = trail.length ? "visible" : "hidden";
     window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
     const h = el.querySelector("h1"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
@@ -498,10 +503,10 @@
     form.querySelectorAll(`.big[data-pick="${b.dataset.pick}"]`).forEach(x => x.setAttribute("aria-pressed", "false"));
     b.setAttribute("aria-pressed", "true");
     if (b.dataset.pick === "who") flow = b.dataset.value;
-    if (b.dataset.pick === "open_to") { document.getElementById("checkback").hidden = b.dataset.value !== "later"; document.getElementById("availability").hidden = b.dataset.value !== "project"; document.getElementById("roles").hidden = b.dataset.value !== "fulltime"; document.getElementById("jobSearch").hidden = b.dataset.value !== "fulltime"; document.getElementById("criteriaField").hidden = b.dataset.value !== "project"; document.getElementById("dreamField").hidden = !["fulltime", "later"].includes(b.dataset.value); }
+    if (b.dataset.pick === "open_to") { document.getElementById("checkback").hidden = b.dataset.value !== "later"; document.getElementById("availability").hidden = b.dataset.value !== "project"; document.getElementById("roles").hidden = b.dataset.value !== "fulltime"; document.getElementById("jobSearch").hidden = b.dataset.value !== "fulltime"; document.getElementById("criteriaField").hidden = b.dataset.value !== "project"; document.getElementById("dreamField").hidden = !["fulltime", "later"].includes(b.dataset.value); fitAll(form); }
   }));
 
-  document.getElementById("is_founder").addEventListener("change", e => { document.getElementById("roleDecision").hidden = e.target.checked; });
+  document.getElementById("is_founder").addEventListener("change", e => { document.getElementById("roleDecision").hidden = e.target.checked; fitAll(form); });
 
   // Add another admired creative
   let admireN = 1;
