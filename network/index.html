@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="../assets/cursor.css" />
   <style>
     /* Creative Conviction Talent Network: one full-screen panel, three flows (creatives, referrals, founders). */
-    :root { --radius: 4px; --paper: var(--cc-paper, #F1EFEA); --ink: #161514; --ink-2: #4A4641; --ink-3: #6E6A63; --rule: #D9D3C8; --on-accent: #161514;
+    :root { --radius: 4px; --q-size: 12px; --a-size: 16px; --paper: var(--cc-paper, #F1EFEA); --ink: #161514; --ink-2: #4A4641; --ink-3: #6E6A63; --rule: #D9D3C8; --on-accent: #161514;
       --magenta: var(--cc-pink, #F37DB6); --magenta-deep: color-mix(in srgb, var(--magenta) 82%, #161514); --pink: var(--magenta); --pink-tint: color-mix(in srgb, var(--magenta) 22%, var(--paper));
       --pink-text: color-mix(in srgb, var(--magenta) 55%, #161514);
       --serif: "EB Garamond", Garamond, "Iowan Old Style", Georgia, serif; --sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -30,6 +30,7 @@
     @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #151412; --ink: #F1EFEA; --ink-2: #C9C3B8; --ink-3: #9B958B; --rule: #3A362F; --pink-text: var(--magenta); color-scheme: dark; } }
     :root[data-theme="dark"] { --paper: #151412; --ink: #F1EFEA; --ink-2: #C9C3B8; --ink-3: #9B958B; --rule: #3A362F; --pink-text: var(--magenta); color-scheme: dark; }
     @media (max-width: 720px) { :root { --pad: 20px; } }
+    @media (min-width: 721px) { :root { --a-size: 15px; } }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
     html, body { margin: 0; background: var(--paper); color: var(--ink); }
@@ -66,26 +67,25 @@
     .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
     .row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
     @media (max-width: 520px) { .row2.stack { grid-template-columns: 1fr; } }
-    .lab { font-size: 12px; font-weight: 500; color: var(--ink-2); }
+    .lab { font-size: var(--q-size); font-weight: 500; color: var(--ink-2); }
     .opt, .hint { font-weight: 400; color: var(--ink-3); }
     .opt { margin-left: 6px; }
     .in { display: flex; align-items: baseline; min-height: 38px; border-bottom: 1px solid var(--rule); transition: border-color .2s ease; }
     .in:focus-within, .ta:focus-within { border-color: var(--ink); }
-    .in input { all: unset; flex: 1; min-width: 0; padding: 8px 0; color: var(--ink); font: inherit; font-size: 16px; }
+    .in input { all: unset; flex: 1; min-width: 0; padding: 8px 0; color: var(--ink); font: inherit; font-size: var(--a-size); }
     .in input::placeholder, .ta textarea::placeholder { color: var(--ink-3); opacity: .75; }
-    .in .pre { flex: none; color: var(--ink-3); font-size: 16px; }
+    .in .pre { flex: none; color: var(--ink-3); font-size: var(--a-size); }
     .ta { display: flex; border-bottom: 1px solid var(--rule); transition: border-color .2s ease; }
-    .ta textarea { all: unset; flex: 1; min-height: 84px; padding: 8px 0; color: var(--ink); font: inherit; font-size: 16px; line-height: 1.5; white-space: pre-wrap; }
+    .ta textarea { all: unset; flex: 1; min-height: 84px; padding: 8px 0; color: var(--ink); font: inherit; font-size: var(--a-size); line-height: 1.5; white-space: pre-wrap; }
     #problem, #decision, #proud_of, #project_criteria, #dream_role { min-height: 56px; }
-    @media (min-width: 721px) { .in input, .in .pre, .ta textarea { font-size: 15px; } }
 
     /* Chips */
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-    .chip { display: inline-flex; align-items: center; min-height: 32px; padding: 0 11px; border: 1px solid var(--rule); border-radius: var(--radius); background: transparent; font-size: 13px; cursor: pointer; transition: border-color .15s ease, background-color .15s ease, color .15s ease; }
+    .chip { display: inline-flex; align-items: center; min-height: 32px; padding: 0 11px; border: 1px solid var(--rule); border-radius: var(--radius); background: transparent; font-size: var(--a-size); cursor: pointer; transition: border-color .15s ease, background-color .15s ease, color .15s ease; }
     .chip:hover { border-color: var(--ink-3); }
     .chip[aria-pressed="true"], .chip.wi.filled { background: var(--ink); border-color: var(--ink); color: var(--paper); }
     .chip.wi { cursor: text; border-style: dashed; }
-    .chip.wi input { all: unset; display: block; width: 116px; font-size: 13px; color: inherit; }
+    .chip.wi input { all: unset; display: block; width: 132px; font-size: var(--a-size); color: inherit; }
     .chip.wi input::placeholder { color: var(--ink-3); }
 
     /* Options: rows with a radio dot, separated by hairlines */
