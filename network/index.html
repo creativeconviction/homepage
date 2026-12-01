@@ -138,6 +138,21 @@
     .write textarea::placeholder { color: var(--ink-3); }
     .wf { display: flex; justify-content: space-between; align-items: center; }
     /* Network pages: the click dot uses the same pink as "Conviction" */
+    /* Phones and touch screens: 16px typing so iOS doesn't zoom in on tap, and bigger tap targets */
+    @media (max-width: 720px), (pointer: coarse) {
+      .in input, .in .pre, .ta textarea, .chip.wi input { font-size: 16px; }
+      .in, .ta { min-height: 44px; }
+      .ta textarea { height: 40px; }
+      .chips { gap: 8px; }
+      .chip { min-height: 40px; padding: 0 13px; }
+      .chip.wi input { width: 140px; }
+      .check { min-height: 44px; gap: 12px; }
+      .check input { width: 20px; height: 20px; }
+      .check input:checked::after { width: 9px; height: 5px; border-left-width: 2px; border-bottom-width: 2px; }
+      .back { min-height: 44px; padding: 0 8px 0 0; }
+      .next { height: 46px; }
+      .add, .linkish { padding: 12px 0; }
+    }
     @media (hover: hover) and (pointer: fine) { html body a[href], html body button:not(:disabled), html body [role="button"], html body [onclick], html body summary, html body label[for], html body select, html body input[type="submit"], html body input[type="checkbox"], html body input[type="radio"] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Ccircle cx='6' cy='6' r='4.3' fill='%23F37DB6'/%3E%3C/svg%3E") 6 6, pointer !important; } }
   </style>
 </head>
