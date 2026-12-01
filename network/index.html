@@ -75,7 +75,7 @@
     .in input::placeholder, .ta textarea::placeholder { color: var(--ink-3); opacity: .75; }
     .in .pre { flex: none; color: var(--ink-3); font-size: var(--a-size); }
     .ta { display: flex; min-height: 38px; border-bottom: 1px solid var(--rule); transition: border-color .2s ease; }
-    .ta textarea { all: unset; flex: 1; min-height: 0; height: 34px; overflow: hidden; resize: none; padding: 8px 0; color: var(--ink); font: inherit; font-size: var(--a-size); line-height: 1.5; white-space: pre-wrap; }
+    .ta textarea { all: unset; box-sizing: border-box; flex: 1; min-height: 0; height: 34px; overflow: hidden; resize: none; padding: 8px 0; color: var(--ink); font: inherit; font-size: var(--a-size); line-height: 1.5; white-space: pre-wrap; }
 
     /* Chips */
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
