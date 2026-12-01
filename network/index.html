@@ -76,7 +76,7 @@
     .in .pre { flex: none; color: var(--ink-3); font-size: var(--a-size); }
     .ta { display: flex; border-bottom: 1px solid var(--rule); transition: border-color .2s ease; }
     .ta textarea { all: unset; flex: 1; min-height: 84px; padding: 8px 0; color: var(--ink); font: inherit; font-size: var(--a-size); line-height: 1.5; white-space: pre-wrap; }
-    #problem, #decision, #proud_of, #project_criteria, #dream_role { min-height: 56px; }
+    #problem, #decision, #why_it_matters, #proud_of, #project_criteria, #dream_role { min-height: 56px; }
 
     /* Chips */
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
@@ -91,6 +91,10 @@
     .opts { display: flex; flex-direction: column; gap: 4px; }
     .big { display: flex; gap: 14px; align-items: baseline; text-align: left; width: 100%; padding: 12px 0; border: 0; background: none; cursor: pointer; }
     .big b { display: block; font-family: var(--serif); font-weight: 400; font-size: 21px; line-height: 1.2; transition: color .15s ease; }
+    .check { display: flex; align-items: center; gap: 10px; align-self: flex-start; cursor: pointer; font-size: var(--q-size); font-weight: 500; color: var(--ink-2); }
+    .check input { -webkit-appearance: none; appearance: none; flex: none; display: grid; place-content: center; width: 14px; height: 14px; margin: 0; border: 1px solid var(--ink-3); border-radius: 3px; background: transparent; cursor: pointer; }
+    .check input:checked { border-color: var(--magenta); background: var(--magenta); }
+    .check input:checked::after { content: ""; width: 7px; height: 4px; border-left: 1.5px solid var(--on-accent); border-bottom: 1.5px solid var(--on-accent); transform: translateY(-1px) rotate(-45deg); }
     .follow { display: flex; padding: 0 0 10px 26px; }
     .big small { display: block; margin-top: 2px; font-size: 13px; color: var(--ink-2); }
     .big:hover b { color: var(--magenta); }
@@ -368,16 +372,15 @@
         <h1>Who's behind it?</h1>
       </div>
       <div class="body">
-        <div class="row2">
-          <div class="field"><label class="lab" for="f_first_name">First name</label><div class="in"><input id="f_first_name" name="f_first_name" autocomplete="given-name" required></div></div>
-          <div class="field"><label class="lab" for="f_last_name">Last name</label><div class="in"><input id="f_last_name" name="f_last_name" autocomplete="family-name"></div></div>
-        </div>
-        <div class="field"><label class="lab" for="f_email">Work email</label><div class="in"><input id="f_email" name="f_email" type="email" inputmode="email" placeholder="you@company.com" autocomplete="email" required></div></div>
+        <label class="check"><input type="checkbox" id="is_founder"><span>Are you the founder/ co-founder?</span></label>
+        <div class="field" id="roleDecision"><label class="lab" for="decision">What is your role, and what is the decision making process?</label><div class="ta"><textarea id="decision" name="decision"></textarea></div></div>
+        <div class="field"><label class="lab" for="f_name">First and last name</label><div class="in"><input id="f_name" name="f_name" autocomplete="name" required></div></div>
+        <div class="field"><label class="lab" for="f_email">Email</label><div class="in"><input id="f_email" name="f_email" type="email" inputmode="email" placeholder="you@company.com" autocomplete="email" required></div></div>
         <div class="row2 stack">
           <div class="field"><label class="lab" for="company">Company website</label><div class="in"><input id="company" name="company" inputmode="url" placeholder="company.com" data-url required></div></div>
-          <div class="field"><label class="lab" for="f_social">Your LinkedIn or X</label><div class="in"><input id="f_social" name="f_social" inputmode="url" placeholder="x.com/you" data-url="x.com"></div></div>
+          <div class="field"><label class="lab" for="f_social">Your X (preferred) or Linkedin</label><div class="in"><input id="f_social" name="f_social" inputmode="url" placeholder="x.com/you" data-url="x.com"></div></div>
         </div>
-        <div class="field"><label class="lab" for="decision">Why does this matter to you, and how will you decide?</label><div class="ta"><textarea id="decision" name="decision" placeholder="I'm Head of Product. I review portfolios and take the first meeting, then introduce our founder."></textarea></div></div>
+        <div class="field"><label class="lab" for="why_it_matters">Why does solving this creative challenge matter to you? What do you want creatives to know and remember about you / the company that will make the conversation worth it for them?</label><div class="ta"><textarea id="why_it_matters" name="why_it_matters"></textarea></div></div>
       </div>
     </div>
     <div class="foot"><div class="foot-in"><button type="button" class="back" data-back>Back</button><p class="err" role="alert"></p><button type="button" class="next" data-submit="founder">Submit</button></div></div>
@@ -446,7 +449,7 @@
     const fields = {}; form.querySelectorAll("input[name], textarea[name]").forEach(i => { if (i.name !== "website" && i.value) fields[i.name] = i.value; });
     const pressedBy = {}; form.querySelectorAll("[data-multi], [data-single]").forEach(g => { const k = g.dataset.multi || g.dataset.single; pressedBy[k] = [...g.querySelectorAll('.chip[aria-pressed="true"]')].map(c => c.textContent.trim()); });
     const bigs = {}; form.querySelectorAll('.big[aria-pressed="true"]').forEach(b => bigs[b.dataset.pick] = b.dataset.value);
-    try { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), flow, step: cur.dataset.step, trail, fields, pressedBy, bigs, admireN })); } catch {}
+    try { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), flow, step: cur.dataset.step, trail, fields, pressedBy, bigs, admireN, isFounder: document.getElementById("is_founder").checked })); } catch {}
   }
   function loadDraft() { try { const d = JSON.parse(localStorage.getItem(KEY) || "null"); return d && Date.now() - d.at < 7 * 864e5 ? d : null; } catch { return null; } }
   function clearDraft() { try { localStorage.removeItem(KEY); } catch {} }
@@ -465,6 +468,7 @@
       document.getElementById("criteriaField").hidden = (d.bigs || {}).open_to !== "project";
       document.getElementById("dreamField").hidden = !["fulltime", "later"].includes((d.bigs || {}).open_to);
       document.getElementById("relocWhere").hidden = !((d.pressedBy || {}).relocate || []).includes("Yes");
+      document.getElementById("is_founder").checked = !!d.isFounder; document.getElementById("roleDecision").hidden = !!d.isFounder;
       flow = d.flow || "me"; trail = d.trail || [];
     } finally { restoring = false; }
     return true;
@@ -496,6 +500,8 @@
     if (b.dataset.pick === "who") flow = b.dataset.value;
     if (b.dataset.pick === "open_to") { document.getElementById("checkback").hidden = b.dataset.value !== "later"; document.getElementById("availability").hidden = b.dataset.value !== "project"; document.getElementById("roles").hidden = b.dataset.value !== "fulltime"; document.getElementById("jobSearch").hidden = b.dataset.value !== "fulltime"; document.getElementById("criteriaField").hidden = b.dataset.value !== "project"; document.getElementById("dreamField").hidden = !["fulltime", "later"].includes(b.dataset.value); }
   }));
+
+  document.getElementById("is_founder").addEventListener("change", e => { document.getElementById("roleDecision").hidden = e.target.checked; });
 
   // Add another admired creative
   let admireN = 1;
@@ -590,9 +596,10 @@
         engagement: pressed('[data-multi="engagement"]').join(", "), stages: pressed('[data-multi="stages"]').join(", "), budget: pressed('[data-single="budget"]').join(""),
         timeline: pressed('[data-single="timeline"]').join(""), capacity: pressed('[data-single="studio_capacity"]').join("") || val("studio_capacity_other"), clients: val("studio_clients") });
     } else if (type === "founder") {
-      Object.assign(d, { first_name: val("f_first_name"), last_name: val("f_last_name"), email: val("f_email"), company: toUrl(val("company")), social: toUrl(val("f_social"), "x.com"),
+      const nm = val("f_name").split(/\s+/), founder = document.getElementById("is_founder").checked;
+      Object.assign(d, { first_name: nm[0] || "", last_name: nm.slice(1).join(" "), is_founder: founder ? "Yes" : "No", email: val("f_email"), company: toUrl(val("company")), social: toUrl(val("f_social"), "x.com"),
         role: [...pressed('[data-multi="role"]'), val("role_other")].filter(Boolean).join(", "), shape: pressed('[data-single="shape"]').join("") || val("shape_other"), timing: pressed('[data-single="timing"]').join("") || val("timing_other"),
-        problem: val("problem"), decision: val("decision") });
+        problem: val("problem"), decision: founder ? "" : val("decision"), why_it_matters: val("why_it_matters") });
     }
     return d;
   };
