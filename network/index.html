@@ -389,7 +389,7 @@
   <section class="step" data-step="thanks">
     <div class="wrap">
       <div class="ty">
-        <h1 tabindex="-1">Thank you.</h1>
+        <h1 tabindex="-1" id="ty-head">Thank you.</h1>
         <p id="ty-promise">We'll read every profile. If we think you should meet someone, you'll hear from us directly.</p>
         <p>We started Creative Conviction to inspire creative technologists. We also publish <a href="/#interviews" target="_blank" rel="noopener">interviews</a> and <a href="/writing/" target="_blank" rel="noopener">writing</a>, and co-host <a href="/community/" target="_blank" rel="noopener">events</a>.</p>
         <button type="button" class="linkish" id="openLetter">Tell us what we could do better</button>
@@ -624,7 +624,8 @@
         ? "We read every request by hand. If we know someone great for you, you'll hear from us directly."
         : type === "studio" ? "We look at every studio's work by hand. When a startup needs what you do, we'll introduce you directly."
         : type === "nomination" ? "We'll look at their work and reach out to them first. Nothing gets shared without their yes."
-        : "We read every profile. If we think you should meet someone, you'll hear from us directly.";
+        : "Here's your profile. Keep it Live for startups, or Hidden until you opt in to a role.";
+      document.getElementById("ty-head").textContent = type === "creative" ? "You're in." : "Thank you.";
       trail = []; done = true; clearDraft(); show("thanks", false);
     } catch (e) {
       err(step, "Something went wrong. Please try again, or email libbiefrost@gmail.com.");
