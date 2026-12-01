@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="../assets/cursor.css" />
   <style>
     /* Creative Conviction Talent Network: one full-screen panel, three flows (creatives, referrals, founders). */
-    :root { --radius: 4px; --q-size: 12px; --a-size: 16px; --paper: var(--cc-paper, #F1EFEA); --ink: #161514; --ink-2: #4A4641; --ink-3: #6E6A63; --rule: #D9D3C8; --on-accent: #161514;
+    :root { --radius: 4px; --q-size: 12px; --a-size: var(--q-size); --paper: var(--cc-paper, #F1EFEA); --ink: #161514; --ink-2: #4A4641; --ink-3: #6E6A63; --rule: #D9D3C8; --on-accent: #161514;
       --magenta: var(--cc-pink, #F37DB6); --magenta-deep: color-mix(in srgb, var(--magenta) 82%, #161514); --pink: var(--magenta); --pink-tint: color-mix(in srgb, var(--magenta) 22%, var(--paper));
       --pink-text: color-mix(in srgb, var(--magenta) 55%, #161514);
       --serif: "EB Garamond", Garamond, "Iowan Old Style", Georgia, serif; --sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -30,7 +30,6 @@
     @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #151412; --ink: #F1EFEA; --ink-2: #C9C3B8; --ink-3: #9B958B; --rule: #3A362F; --pink-text: var(--magenta); color-scheme: dark; } }
     :root[data-theme="dark"] { --paper: #151412; --ink: #F1EFEA; --ink-2: #C9C3B8; --ink-3: #9B958B; --rule: #3A362F; --pink-text: var(--magenta); color-scheme: dark; }
     @media (max-width: 720px) { :root { --pad: 20px; } }
-    @media (min-width: 721px) { :root { --a-size: 15px; } }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
     html, body { margin: 0; background: var(--paper); color: var(--ink); }
