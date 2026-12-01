@@ -390,6 +390,7 @@
         <div class="field" id="roleDecision"><label class="lab" for="decision">What is your role, and what is the decision making process?</label><div class="ta"><textarea id="decision" name="decision"></textarea></div></div>
         <div class="field"><label class="lab" for="f_name">First and last name</label><div class="in"><input id="f_name" name="f_name" autocomplete="name" required></div></div>
         <div class="field"><label class="lab" for="f_email">Email</label><div class="in"><input id="f_email" name="f_email" type="email" inputmode="email" placeholder="you@company.com" autocomplete="email" required></div></div>
+        <div class="field"><label class="lab" for="company_name">Company name</label><div class="in"><input id="company_name" name="company_name" autocomplete="organization" required></div></div>
         <div class="row2 stack">
           <div class="field"><label class="lab" for="company">Company website</label><div class="in"><input id="company" name="company" inputmode="url" placeholder="company.com" data-url required></div></div>
           <div class="field"><label class="lab" for="f_social">Your X (preferred) or Linkedin</label><div class="in"><input id="f_social" name="f_social" inputmode="url" placeholder="x.com/you" data-url="x.com"></div></div>
@@ -617,7 +618,7 @@
         timeline: pressed('[data-single="timeline"]').join(""), capacity: pressed('[data-single="studio_capacity"]').join("") || val("studio_capacity_other"), clients: val("studio_clients") });
     } else if (type === "founder") {
       const nm = val("f_name").split(/\s+/), founder = document.getElementById("is_founder").checked;
-      Object.assign(d, { first_name: nm[0] || "", last_name: nm.slice(1).join(" "), is_founder: founder ? "Yes" : "No", email: val("f_email"), company: toUrl(val("company")), social: toUrl(val("f_social"), "x.com"),
+      Object.assign(d, { first_name: nm[0] || "", last_name: nm.slice(1).join(" "), is_founder: founder ? "Yes" : "No", email: val("f_email"), company_name: val("company_name"), company: toUrl(val("company")), social: toUrl(val("f_social"), "x.com"),
         role: [...pressed('[data-multi="role"]'), val("role_other")].filter(Boolean).join(", "), shape: pressed('[data-single="shape"]').join("") || val("shape_other"), timing: pressed('[data-single="timing"]').join("") || val("timing_other"),
         problem: val("problem"), decision: founder ? "" : val("decision"), why_it_matters: val("why_it_matters") });
     }
@@ -626,20 +627,28 @@
 
   const post = async d => {
     if (!ENDPOINT) throw new Error("not connected");
-    await fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(d) });
+    const res = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(d) });
+    try { return await res.json(); } catch (e) { return {}; }
   };
 
   const submit = async (type, btn) => {
     const step = btn.closest(".step");
     btn.disabled = true; const label = btn.textContent; btn.textContent = "Sending…";
     try {
-      const d = payload(type); await post(d);
+      const d = payload(type), r = await post(d) || {};
       submitted = { type, email: d.email || d.nominator_email || "", name: [d.first_name || d.nominator_name || "", d.last_name || ""].join(" ").trim() };
       document.getElementById("ty-promise").textContent = type === "founder"
         ? "We read every request by hand. If we know someone great for you, you'll hear from us directly."
         : type === "studio" ? "We look at every studio's work by hand. When a startup needs what you do, we'll introduce you directly."
         : type === "nomination" ? "We'll look at their work and reach out to them first. Nothing gets shared without their yes."
-        : "Here's your profile. Keep it Live for startups, or Hidden until you opt in to a role.";
+        : r.edit ? "Here's your profile. Keep it Live for startups, or Hidden until you opt in to a role."
+        : "We'll read every profile. If we think you should meet someone, you'll hear from us directly.";
+      // A new creative gets their own profile link (it opens with Edit and the Live/Hidden switch)
+      if (type === "creative" && /^https:\/\/creativeconviction\.ai\/network\/p\/\?id=/.test(r.edit || "")) {
+        const pr = document.getElementById("ty-promise"), a = document.createElement("a");
+        a.href = r.edit; a.textContent = "Here's your profile."; a.target = "_blank"; a.rel = "noopener";
+        pr.textContent = " Keep it Live for startups, or Hidden until you opt in to a role."; pr.prepend(a);
+      }
       document.getElementById("ty-head").textContent = type === "creative" ? "You're in." : "Thank you.";
       trail = []; done = true; clearDraft(); show("thanks", false);
     } catch (e) {
