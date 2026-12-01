@@ -352,10 +352,10 @@
       <div class="body">
         <div class="field"><span class="lab" id="role-lab">Role</span><div class="chips" data-multi="role" role="group" aria-labelledby="role-lab"><button type="button" class="chip" aria-pressed="false">Brand design</button><button type="button" class="chip" aria-pressed="false">Founding designer</button><button type="button" class="chip" aria-pressed="false">Design engineer</button><button type="button" class="chip" aria-pressed="false">Product design</button><button type="button" class="chip" aria-pressed="false">Comms and narrative</button><button type="button" class="chip" aria-pressed="false">Motion</button><label class="chip wi"><input name="role_other" placeholder="Something else" aria-label="Something else, write it in"></label></div></div>
         <div class="row2 stack">
-          <div class="field"><span class="lab" id="shape-lab">Shape</span><div class="chips" data-single="shape" role="group" aria-labelledby="shape-lab"><button type="button" class="chip" aria-pressed="false">Project</button><button type="button" class="chip" aria-pressed="false">Full time</button><button type="button" class="chip" aria-pressed="false">Either</button></div></div>
+          <div class="field"><span class="lab" id="shape-lab">Shape</span><div class="chips" data-single="shape" role="group" aria-labelledby="shape-lab"><button type="button" class="chip" aria-pressed="false">Project</button><button type="button" class="chip" aria-pressed="false">Full time</button><button type="button" class="chip" aria-pressed="false">Either</button><label class="chip wi"><input name="shape_other" placeholder="Something else" aria-label="Something else, write it in"></label></div></div>
           <div class="field"><span class="lab" id="when-lab">When</span><div class="chips" data-single="timing" role="group" aria-labelledby="when-lab"><button type="button" class="chip" aria-pressed="false">ASAP</button><button type="button" class="chip" aria-pressed="false">This quarter</button><label class="chip wi"><input name="timing_other" placeholder="Another time" aria-label="Another time, write it in"></label></div></div>
         </div>
-        <div class="field"><label class="lab" for="problem">What's the creative problem, and why now?</label><div class="ta"><textarea id="problem" name="problem" placeholder="We're 10 engineers, just raised our seed, and need to come out of stealth by June. We need brand and launch help." required></textarea></div></div>
+        <div class="field"><label class="lab" for="problem">What's the creative problem you're looking to solve, and why? Be as specific as possible so we can do our best to help!</label><div class="ta"><textarea id="problem" name="problem" required></textarea></div></div>
       </div>
     </div>
     <div class="foot"><div class="foot-in"><button type="button" class="back" data-back>Back</button><p class="err" role="alert"></p><button type="button" class="next" data-next>Next</button></div></div>
@@ -591,7 +591,7 @@
         timeline: pressed('[data-single="timeline"]').join(""), capacity: pressed('[data-single="studio_capacity"]').join("") || val("studio_capacity_other"), clients: val("studio_clients") });
     } else if (type === "founder") {
       Object.assign(d, { first_name: val("f_first_name"), last_name: val("f_last_name"), email: val("f_email"), company: toUrl(val("company")), social: toUrl(val("f_social"), "x.com"),
-        role: [...pressed('[data-multi="role"]'), val("role_other")].filter(Boolean).join(", "), shape: pressed('[data-single="shape"]').join(""), timing: pressed('[data-single="timing"]').join("") || val("timing_other"),
+        role: [...pressed('[data-multi="role"]'), val("role_other")].filter(Boolean).join(", "), shape: pressed('[data-single="shape"]').join("") || val("shape_other"), timing: pressed('[data-single="timing"]').join("") || val("timing_other"),
         problem: val("problem"), decision: val("decision") });
     }
     return d;
