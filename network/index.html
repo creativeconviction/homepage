@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="../assets/cursor.css" />
   <style>
     /* Creative Conviction Talent Network: one full-screen panel, three flows (creatives, referrals, founders). */
-    :root { --paper: var(--cc-paper, #F1EFEA); --ink: #161514; --ink-2: #4A4641; --ink-3: #6E6A63; --rule: #D9D3C8; --on-accent: #F8F6F2;
+    :root { --radius: 4px; --paper: var(--cc-paper, #F1EFEA); --ink: #161514; --ink-2: #4A4641; --ink-3: #6E6A63; --rule: #D9D3C8; --on-accent: #F8F6F2;
       --magenta: #D8016A; --magenta-deep: #B80059; --pink: #F37DB6; --pink-tint: #FBE0EC;
       --serif: "EB Garamond", Garamond, "Iowan Old Style", Georgia, serif; --sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
       --ease: cubic-bezier(.16, 1, .3, 1); --pad: 48px; color-scheme: light; }
@@ -36,7 +36,7 @@
       min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
     a { color: inherit; }
     button { font: inherit; color: inherit; }
-    :focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+    :focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; border-radius: var(--radius); }
 
     /* The top line comes from the homepage (topline.css); body.has-top leaves room for it */
     .cc-top { background: var(--paper); }
@@ -80,7 +80,7 @@
 
     /* Chips */
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-    .chip { display: inline-flex; align-items: center; min-height: 32px; padding: 0 11px; border: 1px solid var(--rule); background: transparent; font-size: 13px; cursor: pointer; transition: border-color .15s ease, background-color .15s ease, color .15s ease; }
+    .chip { display: inline-flex; align-items: center; min-height: 32px; padding: 0 11px; border: 1px solid var(--rule); border-radius: var(--radius); background: transparent; font-size: 13px; cursor: pointer; transition: border-color .15s ease, background-color .15s ease, color .15s ease; }
     .chip:hover { border-color: var(--ink-3); }
     .chip[aria-pressed="true"], .chip.wi.filled { background: var(--ink); border-color: var(--ink); color: var(--paper); }
     .chip.wi { cursor: text; border-style: dashed; }
@@ -91,6 +91,7 @@
     .opts { display: flex; flex-direction: column; gap: 4px; }
     .big { display: flex; gap: 14px; align-items: baseline; text-align: left; width: 100%; padding: 12px 0; border: 0; background: none; cursor: pointer; }
     .big b { display: block; font-family: var(--serif); font-weight: 400; font-size: 21px; line-height: 1.2; transition: color .15s ease; }
+    .follow { display: flex; padding: 0 0 10px 26px; }
     .big small { display: block; margin-top: 2px; font-size: 13px; color: var(--ink-2); }
     .big:hover b { color: var(--magenta); }
     .dot { flex: none; position: relative; top: 1px; width: 12px; height: 12px; border: 1px solid var(--ink-3); border-radius: 50%; }
@@ -107,7 +108,7 @@
     .back { font-size: 14px; background: none; border: 0; padding: 10px 0; color: var(--ink-2); cursor: pointer; }
     .back:hover { color: var(--ink); }
     .err { flex: 1; margin: 0; text-align: right; font-size: 13px; color: var(--magenta-deep); }
-    .next { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 22px; border: 0; background: var(--magenta); color: var(--on-accent); font-size: 14px; font-weight: 500; cursor: pointer; transition: background .2s ease; }
+    .next { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 22px; border: 0; border-radius: var(--radius); background: var(--magenta); color: var(--on-accent); font-size: 14px; font-weight: 500; cursor: pointer; transition: background .2s ease; }
     .next:hover { background: var(--magenta-deep); }
     .next[disabled] { opacity: .6; cursor: default; }
     .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
@@ -124,7 +125,7 @@
     /* The note slides up from the bottom */
     .veil { position: fixed; inset: 0; z-index: 40; background: color-mix(in srgb, var(--paper) 80%, transparent); opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s linear .35s; }
     .drawer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; height: min(560px, 80vh); height: min(560px, 80dvh); display: flex; flex-direction: column;
-      background: var(--paper); box-shadow: 0 -24px 48px -24px rgba(22,21,20,.12); transform: translateY(102%); visibility: hidden; transition: transform .7s var(--ease), visibility 0s linear .7s; }
+      background: var(--paper); border-radius: var(--radius) var(--radius) 0 0; box-shadow: 0 -24px 48px -24px rgba(22,21,20,.12); transform: translateY(102%); visibility: hidden; transition: transform .7s var(--ease), visibility 0s linear .7s; }
     body.letter .veil { opacity: 1; visibility: visible; transition: opacity .35s ease; }
     body.letter .drawer { transform: none; visibility: visible; transition: transform .7s var(--ease); }
     .write { flex: 1; min-height: 0; width: 100%; max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; padding: 32px var(--pad) max(20px, env(safe-area-inset-bottom)); }
@@ -200,9 +201,10 @@
       </div>
       <div class="body">
         <div class="opts" role="radiogroup" aria-label="What you're open to">
-          <button type="button" class="big" data-pick="open_to" data-value="project" aria-pressed="false"><span class="dot"></span><span><b>Project work with startups</b><small>Freelance or a defined project, with teams we vet.</small></span></button>
-          <button type="button" class="big" data-pick="open_to" data-value="fulltime" aria-pressed="false"><span class="dot"></span><span><b>The right full-time role</b><small>Not looking, but you'd take the call for something great.</small></span></button>
-          <button type="button" class="big" data-pick="open_to" data-value="later" aria-pressed="false"><span class="dot"></span><span><b>Nothing now, maybe later</b><small>Keep me close and check back.</small></span></button>
+          <button type="button" class="big" data-pick="open_to" data-value="project" aria-pressed="false"><span class="dot"></span><span><b>Freelance or defined project-based work with startups</b></span></button>
+          <button type="button" class="big" data-pick="open_to" data-value="fulltime" aria-pressed="false"><span class="dot"></span><span><b>The right full-time role</b></span></button>
+          <div class="follow" id="jobSearch" hidden><div class="chips" data-single="job_search" role="group" aria-label="Actively looking, or keeping an eye out"><button type="button" class="chip" aria-pressed="false">Actively looking</button><button type="button" class="chip" aria-pressed="false">Keeping an eye out</button></div></div>
+          <button type="button" class="big" data-pick="open_to" data-value="later" aria-pressed="false"><span class="dot"></span><span><b>Happy where I am now, but open. Check back with me later.</b></span></button>
         </div>
         <div class="field" id="availability" hidden>
           <span class="lab" id="cap-lab">What's your availability?</span>
@@ -211,7 +213,7 @@
           <div class="chips" data-single="start_when" role="group" aria-labelledby="start-lab"><button type="button" class="chip" aria-pressed="false">Now</button><button type="button" class="chip" aria-pressed="false">In a few weeks</button><button type="button" class="chip" aria-pressed="false">Next month</button><label class="chip wi"><input name="start_other" placeholder="Another date" aria-label="Another date, write it in"></label></div>
         </div>
         <div class="field" id="roles" hidden>
-          <span class="lab" id="ft-lab">What type of roles are you looking for?</span>
+          <span class="lab" id="ft-lab">What projects or roles would suit you best?</span>
           <div class="chips" data-multi="ft_roles" role="group" aria-labelledby="ft-lab"><button type="button" class="chip" aria-pressed="false">Founding designer</button><button type="button" class="chip" aria-pressed="false">Brand designer</button><button type="button" class="chip" aria-pressed="false">Product designer</button><button type="button" class="chip" aria-pressed="false">Design engineer</button><button type="button" class="chip" aria-pressed="false">Creative director</button><button type="button" class="chip" aria-pressed="false">Head of design</button><button type="button" class="chip" aria-pressed="false">Motion designer</button><button type="button" class="chip" aria-pressed="false">Writer or storyteller</button><label class="chip wi"><input name="ft_roles_other" placeholder="Something else" aria-label="Something else, write it in"></label></div>
         </div>
         <div class="field" id="checkback" hidden><span class="lab" id="cb-lab">When should we check back?</span>
@@ -454,6 +456,7 @@
       document.getElementById("checkback").hidden = (d.bigs || {}).open_to !== "later";
       document.getElementById("availability").hidden = (d.bigs || {}).open_to !== "project";
       document.getElementById("roles").hidden = (d.bigs || {}).open_to !== "fulltime";
+      document.getElementById("jobSearch").hidden = (d.bigs || {}).open_to !== "fulltime";
       document.getElementById("relocWhere").hidden = !((d.pressedBy || {}).relocate || []).includes("Yes");
       flow = d.flow || "me"; trail = d.trail || [];
     } finally { restoring = false; }
@@ -484,7 +487,7 @@
     form.querySelectorAll(`.big[data-pick="${b.dataset.pick}"]`).forEach(x => x.setAttribute("aria-pressed", "false"));
     b.setAttribute("aria-pressed", "true");
     if (b.dataset.pick === "who") flow = b.dataset.value;
-    if (b.dataset.pick === "open_to") { document.getElementById("checkback").hidden = b.dataset.value !== "later"; document.getElementById("availability").hidden = b.dataset.value !== "project"; document.getElementById("roles").hidden = b.dataset.value !== "fulltime"; }
+    if (b.dataset.pick === "open_to") { document.getElementById("checkback").hidden = b.dataset.value !== "later"; document.getElementById("availability").hidden = b.dataset.value !== "project"; document.getElementById("roles").hidden = b.dataset.value !== "fulltime"; document.getElementById("jobSearch").hidden = b.dataset.value !== "fulltime"; }
   }));
 
   // Add another admired creative
@@ -529,6 +532,7 @@
     const picked = (k, other) => step.querySelector(`[data-${k}] .chip[aria-pressed="true"]`) || (other && val(other));
     if (step.dataset.step === "open" && !document.getElementById("availability").hidden &&
         (!picked('single="capacity"') || !picked('single="start_when"', "start_other"))) { err(step, "Tell us your availability and when you could start."); return false; }
+    if (step.dataset.step === "open" && !document.getElementById("jobSearch").hidden && !picked('single="job_search"')) { err(step, "Tell us if you're actively looking or keeping an eye out."); return false; }
     if (step.dataset.step === "open" && !document.getElementById("roles").hidden && !picked('multi="ft_roles"', "ft_roles_other")) { err(step, "Pick the roles you're looking for, or write your own."); return false; }
     if (step.dataset.step === "studio" && !picked('multi="services"', "services_other")) { err(step, "Pick what your studio does, or write your own."); return false; }
     err(step, ""); return true;
@@ -559,6 +563,7 @@
         portfolio: toUrl(val("portfolio")), x: val("x") ? "https://x.com/" + val("x") : "", instagram: val("instagram") ? "https://instagram.com/" + val("instagram") : "",
         category: pressed('[data-multi="category"]').join(", "), category_other: val("category_other"),
         open_to: (form.querySelector('.big[data-pick="open_to"][aria-pressed="true"]') || {}).dataset?.value || "",
+        job_search: pressed('[data-single="job_search"]').join(""),
         check_back: pressed('[data-single="check_back"]').join("") || val("check_back_other"),
         location: pressed('[data-single="location"]').join("") || val("location"), current_role: val("current_role"), current_company: toUrl(val("current_company")),
         relocate: pressed('[data-single="relocate"]').join(""), relocate_where: val("relocate_where"),
