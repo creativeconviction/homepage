@@ -75,7 +75,7 @@
     .in .pre { flex: none; color: var(--ink-3); font-size: 16px; }
     .ta { display: flex; border-bottom: 1px solid var(--rule); transition: border-color .2s ease; }
     .ta textarea { all: unset; flex: 1; min-height: 84px; padding: 8px 0; color: var(--ink); font: inherit; font-size: 16px; line-height: 1.5; white-space: pre-wrap; }
-    #problem { min-height: 56px; }
+    #problem, #decision { min-height: 56px; }
     @media (min-width: 721px) { .in input, .in .pre, .ta textarea { font-size: 15px; } }
 
     /* Chips */
@@ -283,14 +283,13 @@
     <div class="wrap">
       <div class="head">
         <h1>Tell us about your studio</h1>
-        <p class="sub">We look at the work first.</p>
       </div>
       <div class="body">
         <div class="row2 stack">
           <div class="field"><label class="lab" for="studio_name">Studio name</label><div class="in"><input id="studio_name" name="studio_name" autocomplete="organization" required></div></div>
           <div class="field"><label class="lab" for="studio_site">Website</label><div class="in"><input id="studio_site" name="studio_site" inputmode="url" placeholder="studio.com" data-url autocapitalize="off" spellcheck="false" required></div></div>
         </div>
-        <div class="field"><label class="lab" for="studio_case">A project you're proudest of<span class="opt">Optional</span></label><div class="in"><input id="studio_case" name="studio_case" inputmode="url" placeholder="Link to a case study" data-url autocapitalize="off" spellcheck="false"></div></div>
+        <div class="field"><label class="lab" for="studio_case">A project you're proudest of</label><div class="in"><input id="studio_case" name="studio_case" inputmode="url" placeholder="Link to a case study" data-url autocapitalize="off" spellcheck="false"></div></div>
         <div class="field"><span class="lab" id="svc-lab">What do you do?</span><div class="chips" data-multi="services" role="group" aria-labelledby="svc-lab"><button type="button" class="chip" aria-pressed="false">Brand identity</button><button type="button" class="chip" aria-pressed="false">Product and UX</button><button type="button" class="chip" aria-pressed="false">Websites</button><button type="button" class="chip" aria-pressed="false">Motion</button><button type="button" class="chip" aria-pressed="false">Illustration</button><button type="button" class="chip" aria-pressed="false">Campaigns and launches</button><button type="button" class="chip" aria-pressed="false">Film</button><button type="button" class="chip" aria-pressed="false">Naming and narrative</button><label class="chip wi"><input name="services_other" placeholder="Something else" aria-label="Something else, write it in"></label></div></div>
         <div class="field"><span class="lab" id="size-lab">Team size</span><div class="chips" data-single="studio_size" role="group" aria-labelledby="size-lab"><button type="button" class="chip" aria-pressed="false">Just me</button><button type="button" class="chip" aria-pressed="false">2–5</button><button type="button" class="chip" aria-pressed="false">6–15</button><button type="button" class="chip" aria-pressed="false">16–50</button><button type="button" class="chip" aria-pressed="false">50+</button></div></div>
         <div class="field"><label class="lab" for="studio_location">Where is the team?</label><div class="in"><input id="studio_location" name="studio_location" placeholder="Brooklyn and Lisbon, fully remote"></div></div>
@@ -330,9 +329,9 @@
         </div>
         <div class="row2 stack">
           <div class="field"><label class="lab" for="s_email">Email</label><div class="in"><input id="s_email" name="s_email" type="email" inputmode="email" placeholder="you@studio.com" autocomplete="email" required></div></div>
-          <div class="field"><label class="lab" for="s_role">Your role<span class="opt">Optional</span></label><div class="in"><input id="s_role" name="s_role" placeholder="Founder, Creative Director" autocomplete="organization-title"></div></div>
+          <div class="field"><label class="lab" for="s_role">Your role</label><div class="in"><input id="s_role" name="s_role" placeholder="Founder, Creative Director" autocomplete="organization-title"></div></div>
         </div>
-        <div class="field"><label class="lab" for="studio_clients">Startups you've worked with<span class="opt">Optional</span></label><div class="ta"><textarea id="studio_clients" name="studio_clients" placeholder="Rebranded Acme at Series A, launch site for Nimbus."></textarea></div></div>
+        <div class="field"><label class="lab" for="studio_clients">Startups you've worked with</label><div class="ta"><textarea id="studio_clients" name="studio_clients" placeholder="Rebranded Acme at Series A, launch site for Nimbus."></textarea></div></div>
       </div>
     </div>
     <div class="foot"><div class="foot-in"><button type="button" class="back" data-back>Back</button><p class="err" role="alert"></p><button type="button" class="next" data-submit="studio">Submit</button></div></div>
@@ -370,9 +369,9 @@
         <div class="field"><label class="lab" for="f_email">Work email</label><div class="in"><input id="f_email" name="f_email" type="email" inputmode="email" placeholder="you@company.com" autocomplete="email" required></div></div>
         <div class="row2 stack">
           <div class="field"><label class="lab" for="company">Company website</label><div class="in"><input id="company" name="company" inputmode="url" placeholder="company.com" data-url required></div></div>
-          <div class="field"><label class="lab" for="f_social">Your LinkedIn or X<span class="opt">Optional</span></label><div class="in"><input id="f_social" name="f_social" inputmode="url" placeholder="x.com/you" data-url="x.com"></div></div>
+          <div class="field"><label class="lab" for="f_social">Your LinkedIn or X</label><div class="in"><input id="f_social" name="f_social" inputmode="url" placeholder="x.com/you" data-url="x.com"></div></div>
         </div>
-        <div class="field"><label class="lab" for="decision">Why does this matter to you, and how will you decide?<span class="opt">Optional</span></label><div class="ta"><textarea id="decision" name="decision" placeholder="I'm Head of Product. I review portfolios and take the first meeting, then introduce our founder."></textarea></div></div>
+        <div class="field"><label class="lab" for="decision">Why does this matter to you, and how will you decide?</label><div class="ta"><textarea id="decision" name="decision" placeholder="I'm Head of Product. I review portfolios and take the first meeting, then introduce our founder."></textarea></div></div>
       </div>
     </div>
     <div class="foot"><div class="foot-in"><button type="button" class="back" data-back>Back</button><p class="err" role="alert"></p><button type="button" class="next" data-submit="founder">Submit</button></div></div>
