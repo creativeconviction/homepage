@@ -76,7 +76,7 @@
     .in .pre { flex: none; color: var(--ink-3); font-size: 16px; }
     .ta { display: flex; border-bottom: 1px solid var(--rule); transition: border-color .2s ease; }
     .ta textarea { all: unset; flex: 1; min-height: 84px; padding: 8px 0; color: var(--ink); font: inherit; font-size: 16px; line-height: 1.5; white-space: pre-wrap; }
-    #problem, #decision { min-height: 56px; }
+    #problem, #decision, #proud_of, #project_criteria, #dream_role { min-height: 56px; }
     @media (min-width: 721px) { .in input, .in .pre, .ta textarea { font-size: 15px; } }
 
     /* Chips */
@@ -191,6 +191,7 @@
           <span class="lab" id="sp-lab">What's your superpower?</span>
           <div class="chips" data-multi="category" role="group" aria-labelledby="sp-lab"><button type="button" class="chip" aria-pressed="false">Brand design</button><button type="button" class="chip" aria-pressed="false">Product design</button><button type="button" class="chip" aria-pressed="false">Design engineering</button><button type="button" class="chip" aria-pressed="false">Motion</button><button type="button" class="chip" aria-pressed="false">Illustration</button><button type="button" class="chip" aria-pressed="false">Creative direction</button><button type="button" class="chip" aria-pressed="false">Writing and narrative</button><button type="button" class="chip" aria-pressed="false">Social media</button><button type="button" class="chip" aria-pressed="false">Film</button><label class="chip wi"><input id="category_other" name="category_other" placeholder="Something else" aria-label="Something else, write it in"></label></div>
         </div>
+        <div class="field"><label class="lab" for="proud_of">What's something you're most proud of, or what's special about how you work that you'd want someone to remember about you?</label><div class="ta"><textarea id="proud_of" name="proud_of"></textarea></div></div>
       </div>
     </div>
     <div class="foot"><div class="foot-in"><button type="button" class="back" data-back>Back</button><p class="err" role="alert"></p><button type="button" class="next" data-next>Next</button></div></div>
@@ -222,6 +223,8 @@
         <div class="field" id="checkback" hidden><span class="lab" id="cb-lab">When should we check back?</span>
           <div class="chips" data-single="check_back" role="group" aria-labelledby="cb-lab"><button type="button" class="chip" aria-pressed="false">In 3 months</button><button type="button" class="chip" aria-pressed="false">In 6 months</button><label class="chip wi"><input name="check_back_other" placeholder="Another time" aria-label="Another time, write it in"></label></div>
         </div>
+        <div class="field" id="criteriaField" hidden><label class="lab" for="project_criteria">Describe the criteria in kind of company or founder and project that would be worth a conversation.</label><div class="ta"><textarea id="project_criteria" name="project_criteria"></textarea></div></div>
+        <div class="field" id="dreamField" hidden><label class="lab" for="dream_role">Describe your dream in team, company, and role that would be worth a conversation. What are you maximizing most? Be as specific as possible so we can do our best to help. :)</label><div class="ta"><textarea id="dream_role" name="dream_role"></textarea></div></div>
         <div class="field"><span class="lab" id="loc-lab">Where are you based?</span><div class="chips" data-single="location" role="group" aria-labelledby="loc-lab"><button type="button" class="chip" aria-pressed="false">San Francisco</button><button type="button" class="chip" aria-pressed="false">New York</button><button type="button" class="chip" aria-pressed="false">Los Angeles</button><button type="button" class="chip" aria-pressed="false">Seattle</button><button type="button" class="chip" aria-pressed="false">Austin</button><button type="button" class="chip" aria-pressed="false">Boston</button><button type="button" class="chip" aria-pressed="false">London</button><button type="button" class="chip" aria-pressed="false">Paris</button><button type="button" class="chip" aria-pressed="false">Berlin</button><button type="button" class="chip" aria-pressed="false">Toronto</button><label class="chip wi"><input id="location" name="location" placeholder="Somewhere else" aria-label="Somewhere else, write it in" autocomplete="address-level2"></label></div></div>
         <div class="field"><span class="lab" id="rel-lab">Open to other locations?</span><div class="chips" data-single="relocate" role="group" aria-labelledby="rel-lab"><button type="button" class="chip" aria-pressed="false">Yes</button><button type="button" class="chip" aria-pressed="false">No</button></div></div>
         <div class="field" id="relocWhere" hidden><label class="lab" for="relocate_where">Where?</label><div class="in"><input id="relocate_where" name="relocate_where" placeholder="SF, London, anywhere in Europe"></div></div>
@@ -460,6 +463,8 @@
       document.getElementById("availability").hidden = (d.bigs || {}).open_to !== "project";
       document.getElementById("roles").hidden = (d.bigs || {}).open_to !== "fulltime";
       document.getElementById("jobSearch").hidden = (d.bigs || {}).open_to !== "fulltime";
+      document.getElementById("criteriaField").hidden = (d.bigs || {}).open_to !== "project";
+      document.getElementById("dreamField").hidden = !["fulltime", "later"].includes((d.bigs || {}).open_to);
       document.getElementById("relocWhere").hidden = !((d.pressedBy || {}).relocate || []).includes("Yes");
       flow = d.flow || "me"; trail = d.trail || [];
     } finally { restoring = false; }
@@ -490,7 +495,7 @@
     form.querySelectorAll(`.big[data-pick="${b.dataset.pick}"]`).forEach(x => x.setAttribute("aria-pressed", "false"));
     b.setAttribute("aria-pressed", "true");
     if (b.dataset.pick === "who") flow = b.dataset.value;
-    if (b.dataset.pick === "open_to") { document.getElementById("checkback").hidden = b.dataset.value !== "later"; document.getElementById("availability").hidden = b.dataset.value !== "project"; document.getElementById("roles").hidden = b.dataset.value !== "fulltime"; document.getElementById("jobSearch").hidden = b.dataset.value !== "fulltime"; }
+    if (b.dataset.pick === "open_to") { document.getElementById("checkback").hidden = b.dataset.value !== "later"; document.getElementById("availability").hidden = b.dataset.value !== "project"; document.getElementById("roles").hidden = b.dataset.value !== "fulltime"; document.getElementById("jobSearch").hidden = b.dataset.value !== "fulltime"; document.getElementById("criteriaField").hidden = b.dataset.value !== "project"; document.getElementById("dreamField").hidden = !["fulltime", "later"].includes(b.dataset.value); }
   }));
 
   // Add another admired creative
@@ -566,7 +571,9 @@
         portfolio: toUrl(val("portfolio")), x: val("x") ? "https://x.com/" + val("x") : "", instagram: val("instagram") ? "https://instagram.com/" + val("instagram") : "",
         category: pressed('[data-multi="category"]').join(", "), category_other: val("category_other"),
         open_to: (form.querySelector('.big[data-pick="open_to"][aria-pressed="true"]') || {}).dataset?.value || "",
-        job_search: pressed('[data-single="job_search"]').join(""),
+        job_search: pressed('[data-single="job_search"]').join(""), proud_of: val("proud_of"),
+        project_criteria: !document.getElementById("criteriaField").hidden ? val("project_criteria") : "",
+        dream_role: !document.getElementById("dreamField").hidden ? val("dream_role") : "",
         check_back: pressed('[data-single="check_back"]').join("") || val("check_back_other"),
         location: pressed('[data-single="location"]').join("") || val("location"), current_role: val("current_role"), current_company: toUrl(val("current_company")),
         relocate: pressed('[data-single="relocate"]').join(""), relocate_where: val("relocate_where"),
