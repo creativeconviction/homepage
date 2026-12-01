@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png" />
+  <title>Profile — Creative Conviction</title>
+  <meta name="theme-color" content="#F8F6F2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Inter:wght@400..700&display=swap" />
+  <script>document.documentElement.setAttribute("data-bg","paper")</script>
+  <!-- The homepage's own top line, paper, print colours, grain and cursor -->
+  <link rel="stylesheet" href="../../assets/topline.css" />
+  <link rel="stylesheet" href="../../assets/cursor.css" />
+  <style>
+    /* A Talent Network profile: a creative's or a startup's answers, laid out as a quiet printed page.
+       Anyone with the link can read it. The owner's link (#edit=...) adds Edit, and for creatives the Live/Hidden switch. */
+    :root { --radius: 4px; --q-size: 12px; --paper: var(--cc-paper, #F1EFEA); --ink: #161514; --ink-2: #4A4641; --ink-3: #6E6A63; --rule: #D9D3C8;
+      --pink: var(--cc-pink, #F37DB6); --pink-deep: color-mix(in srgb, var(--pink) 82%, #161514); --pink-wash: color-mix(in srgb, var(--pink) 34%, transparent);
+      --pink-tint: color-mix(in srgb, var(--pink) 14%, var(--paper));
+      --serif: "EB Garamond", Garamond, "Iowan Old Style", Georgia, serif; --sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --pad: max(48px, env(safe-area-inset-left, 0px)); color-scheme: light; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #151412; --ink: #F1EFEA; --ink-2: #C9C3B8; --ink-3: #9B958B; --rule: #3A362F; --pink-tint: color-mix(in srgb, var(--pink) 12%, #151412); color-scheme: dark; } }
+    :root[data-theme="dark"] { --paper: #151412; --ink: #F1EFEA; --ink-2: #C9C3B8; --ink-3: #9B958B; --rule: #3A362F; --pink-tint: color-mix(in srgb, var(--pink) 12%, #151412); color-scheme: dark; }
+    @media (max-width: 720px) { :root { --pad: max(20px, env(safe-area-inset-left, 0px)); } }
+    * { box-sizing: border-box; min-width: 0; }
+    [hidden] { display: none !important; }
+    html, body { margin: 0; background: var(--paper); color: var(--ink); }
+    body { font-family: var(--sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; }
+    :focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; border-radius: var(--radius); }
+    .cc-top { background: var(--paper); }
+    .cc-top .cc-top-mark { color: var(--ink); }
+
+    /* the Live/Hidden switch and the small Edit / Cancel / Save (owner's link only) */
+    .who { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; min-height: 28px; }
+    .vis { position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 28px; padding: 0; border: 0; background: none; font-size: var(--q-size); font-weight: 500; color: var(--ink); cursor: pointer; }
+    .sw { position: relative; width: 26px; height: 15px; border: 1.5px solid var(--pink); border-radius: 999px; background: var(--pink); transition: background-color .2s ease; }
+    .sw::after { content: ""; position: absolute; top: 1.5px; left: 12.5px; width: 9px; height: 9px; border-radius: 50%; background: var(--paper); transition: left .2s ease, background-color .2s ease; }
+    .vis[aria-checked="false"] .sw { background: transparent; }
+    .vis[aria-checked="false"] .sw::after { left: 1.5px; background: var(--pink); }
+    .tip { position: absolute; left: calc(100% + 10px); top: 50%; z-index: 5; width: max-content; max-width: min(240px, calc(100vw - 150px)); padding: 6px 9px; border-radius: var(--radius); background: var(--ink); color: var(--paper); font-weight: 400; line-height: 1.4; text-align: left; opacity: 0; visibility: hidden; transform: translate(-3px, -50%); transition: opacity .15s ease, transform .15s ease, visibility 0s linear .15s; pointer-events: none; }
+    .vis:hover .tip, .vis:focus-visible .tip, .vis.show .tip { opacity: 1; visibility: visible; transform: translate(0, -50%); transition: opacity .15s ease, transform .15s ease; }
+    .acts { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+    .btn { height: 26px; padding: 0 10px; border: 1px solid var(--rule); border-radius: var(--radius); background: transparent; font-size: var(--q-size); font-weight: 500; cursor: pointer; transition: border-color .15s ease, background-color .15s ease; }
+    .btn:hover { border-color: var(--ink-3); }
+    .btn:disabled { opacity: .5; cursor: default; }
+    .btn.save { border-color: var(--pink); background: var(--pink); color: #161514; }
+    .btn.save:hover { background: var(--pink-deep); }
+    .saved { font-size: var(--q-size); color: var(--ink-3); }
+
+    /* the profile */
+    .wrap { max-width: 816px; margin: 0 auto; padding: 48px var(--pad) 80px; }
+    .note { font-size: var(--q-size); color: var(--ink-3); margin: 0; }
+    h1 { font-family: var(--serif); font-weight: 400; font-size: 56px; line-height: 1.02; letter-spacing: -.02em; margin: 0 0 24px; overflow-wrap: anywhere; }
+    @media (max-width: 720px) { h1 { font-size: 42px; margin-bottom: 28px; } }
+    body:not(.editing) h1 [data-f]:empty, body.editing h1 .fb, h1 [data-f]:not(:empty) + .fb { display: none; }
+    section { padding: 20px 0 4px; }
+    h2 { font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.2; margin: 0 0 8px; }
+    .row { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 2px 12px; padding: 6px 0; }
+    @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+    .lab { font-size: var(--q-size); font-weight: 500; color: var(--ink-2); }
+    .ans { font-size: var(--q-size); line-height: 1.6; text-wrap: pretty; overflow-wrap: anywhere; white-space: pre-line; }
+    .ans a { text-decoration-color: var(--pink); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    .ans a:hover { background: var(--pink-wash); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; white-space: normal; }
+    .tag { display: inline-flex; align-items: center; gap: 6px; min-height: 26px; padding: 0 9px; border: 1px solid var(--rule); border-radius: var(--radius); font-size: var(--q-size); }
+    .x, .add { display: none; border: 0; background: none; padding: 0; cursor: pointer; color: var(--ink-3); font-size: var(--q-size); }
+    .x:hover, .add:hover { color: var(--ink); }
+    .add { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+
+    /* view mode hides empty answers and empty sections; edit mode shows every field */
+    body:not(.editing) .row.empty, body:not(.editing) section.empty { display: none; }
+    body.editing .x, body.editing .add { display: inline; }
+    body.editing [data-f], body.editing .tag span { outline: none; background: var(--pink-tint); border-radius: 2px; padding: 0 3px; cursor: text; }
+    body.editing [data-f]:focus, body.editing .tag span:focus { background: var(--pink-wash); }
+    body.editing [data-f]:empty::before { content: attr(data-ph); color: var(--ink-3); }
+    body.editing .ans a { text-decoration: none; }
+    /* phones: no iOS zoom while typing (16px fields), easy taps */
+    @media (max-width: 720px), (pointer: coarse) {
+      body.editing .ans[data-f], body.editing .ans [data-f], body.editing .tag span { font-size: 16px; }
+      .btn { height: 32px; }
+      .x { font-size: 18px; padding: 8px 4px 8px 2px; line-height: 1; }
+      .add { font-size: 14px; padding: 12px 4px; }
+    }
+    @media (max-width: 720px) { .wrap { padding-top: 32px; } }
+    @media (hover: hover) and (pointer: fine) { html body a[href], html body button:not(:disabled) { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Ccircle cx='6' cy='6' r='4.3' fill='%23F37DB6'/%3E%3C/svg%3E") 6 6, pointer !important; } }
+  </style>
+</head>
+<body class="has-top no-hero">
+<div class="cc-top" id="topline">
+  <button class="cc-index-btn" type="button" aria-expanded="false" aria-controls="cc-index-menu"><i aria-hidden="true"></i>Index</button>
+  <a class="cc-top-mark" href="../../#interviews">Creative <em>Conviction</em></a>
+  <div class="cc-index-menu" id="cc-index-menu" role="navigation" aria-label="Site" hidden>
+    <div class="cc-index-list">
+      <a href="../../#interviews"><span>Interviews</span></a>
+      <a href="../../writing/"><span>Writing</span></a>
+      <a href="../../community/"><span>Community</span></a>
+      <a href="../../#library"><span>Library</span></a>
+      <a href="../../about/"><span>About</span></a>
+    </div>
+  </div>
+</div>
+
+<pre id="log" style="position:fixed;left:8px;bottom:8px;z-index:99;max-width:60vw;white-space:pre-wrap;font:11px monospace;background:#fff;color:#000;padding:4px;margin:0"></pre>
+<script>
+(() => {
+  const C = { name: "Sam Rivera", x: "@samrivera", portfolio: "https://samrivera.studio/", instagram: "https://instagram.com/samr", role: "Product designer", company: "https://linear.app", based: "Brooklyn, NY", open: "The right full-time role", roles: "", proud: "Led the redesign of a payments app.\nShipped it in six weeks.", tags: "Brand, Product, Motion" };
+  const F = { cname: "Fernway", company: "https://fernway.co", social: "https://x.com/mayachen", founder: "Maya Chen", isfounder: "Yes", decision: "", tags: "Brand design, Founding designer", shape: "Project based", when: "Q1-2027", problem: "We look like every other fintech tool.", why: "" };
+  const real = window.fetch;
+  window.fetch = async (url, opt) => {
+    if (!String(url).includes("script.google.com")) return real(url, opt);
+    const log = document.getElementById("log");
+    if (opt && opt.method === "POST") { log.textContent += "POST " + String(opt.body) + "\n"; return new Response(JSON.stringify({ ok: true })); }
+    const q = new URL(url).searchParams, id = q.get("p"), ed = q.get("t") === "k";
+    log.textContent += "GET " + id + (ed ? " (edit)" : "") + "\n";
+    const map = { testcrtv: ["creative", C, false], teststrt: ["founder", F, true], teststr2: ["founder", Object.assign({}, F, { cname: "" }), true] };
+    const m = map[id];
+    return new Response(JSON.stringify(m ? { ok: true, kind: m[0], fields: m[1], live: m[2], editable: ed } : { ok: false, error: "not_found" }));
+  };
+})();
+</script>
+<main class="wrap" id="main">
+  <p class="note" id="status" role="status">Loading…</p>
+  <div class="who" id="who" hidden>
+    <button type="button" class="vis" id="vis" role="switch" aria-checked="true" aria-describedby="tip" hidden><span class="sw" aria-hidden="true"></span><span id="vis-l">Live</span><span class="tip" id="tip" role="tooltip"></span></button>
+    <div class="acts">
+      <span class="saved" id="saved" role="status"></span>
+      <button type="button" class="btn" id="edit">Edit</button>
+      <button type="button" class="btn" id="cancel" hidden>Cancel</button>
+      <button type="button" class="btn save" id="save" hidden>Save</button>
+    </div>
+  </div>
+  <div id="profile"></div>
+</main>
+
+<script>
+(() => {
+  const ENDPOINT = "https://script.google.com/macros/s/AKfycbx3VTr3_rSWWKqctYFgMja1MKDT3zo7fgAPg7LNGKwgOQnb19O-5E5viY29oSQ1eR1KSA/exec";
+  const TIPS = { true: "Visible to startups", false: "Hidden - only shown to startups I opt into first" };
+  // Each page's layout: the big name, then sections of rows. "link" fields show without https:// and link out.
+  const LAYOUT = {
+    creative: {
+      title: { f: "name", ph: "Your name" },
+      sections: [
+        ["Links", [["Portfolio", "portfolio", "yoursite.com", "url"], ["X", "x", "handle", "x"], ["Instagram", "instagram", "handle", "ig"]]],
+        ["Background", [["Current role", "role", "Product Designer"], ["Company", "company", "linear.app", "url"], ["Based in", "based", "City"]]],
+        ["Open to", [["Looking for", "open", "Full-time, project work, or later"], ["Roles that suit you", "roles", "Founding designer, Head of design"]]],
+        ["Proudest of", [["Most proud of", "proud", "What you'd want someone to remember about your work", "long"]]],
+        ["Strengths", [["Superpower", "tags", "", "tags"]]]
+      ]
+    },
+    founder: {
+      title: { f: "cname", ph: "Company name", fallback: "founder" },
+      sections: [
+        ["Links", [["Company website", "company", "company.com", "url"], ["X or LinkedIn", "social", "x.com/you", "url"]]],
+        ["Who's behind it", [["Name", "founder", "First and last name"], ["Founder or co-founder", "isfounder", "Yes or no"], ["Role and decision process", "decision", "Your role, and who decides", "long"]]],
+        ["Looking for", [["Role", "tags", "", "tags"], ["Shape", "shape", "Project, full time, or either"], ["When", "when", "ASAP, this quarter, or another time"]]],
+        ["The creative problem", [["The problem, and why", "problem", "Be as specific as possible", "long"]]],
+        ["Why it matters", [["What creatives should know", "why", "What will make the conversation worth it for them", "long"]]]
+      ]
+    }
+  };
+  const LINK_BASE = { url: "https://", x: "https://x.com/", ig: "https://instagram.com/" };
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const bare = v => String(v || "").trim().replace(/^https?:\/\//i, "").replace(/^www\./i, "").replace(/\/$/, "");
+  // what a link field shows: no https://, and just the handle for X and Instagram
+  const shown = (type, v) => { v = bare(v); return type === "url" ? v : v.replace(/^(x|twitter|instagram)\.com\//i, "").replace(/^@/, "").replace(/[\/?#].*$/, ""); };
+  const id = new URLSearchParams(location.search).get("id") || "";
+  const key = (/[#&]edit=([\w-]+)/.exec(location.hash) || [])[1] || "";
+  const editing = () => document.body.classList.contains("editing");
+  let kind = "", orig = {}, tags = [], tagsBefore = [], fields = [], tipTimer = 0;
+
+  const say = t => { $("status").hidden = false; $("status").textContent = t; };
+
+  const draw = d => {
+    const L = LAYOUT[kind];
+    const kindOf = {};
+    let html = `<h1><span data-f="${L.title.f}" data-ph="${L.title.ph}"></span>${L.title.fallback ? `<span class="fb">${esc(d[L.title.fallback] || "")}</span>` : ""}</h1>`;
+    L.sections.forEach(([head, rows], si) => {
+      html += `<section aria-labelledby="h-${si}"><h2 id="h-${si}">${esc(head)}</h2>`;
+      rows.forEach(([lab, f, ph, type]) => {
+        kindOf[f] = type || "text";
+        const inner = type === "tags" ? `<span class="ans tags" id="tags"></span>`
+          : LINK_BASE[type] ? `<span class="ans"><a data-f="${f}" data-ph="${esc(ph)}" data-type="${type}" target="_blank" rel="noopener noreferrer"></a></span>`
+          : `<span class="ans" data-f="${f}" data-ph="${esc(ph)}" data-type="${type || "text"}"></span>`;
+        html += `<div class="row"><span class="lab">${esc(lab)}</span>${inner}</div>`;
+      });
+      html += `</section>`;
+    });
+    $("profile").innerHTML = html;
+    fields = [...$("profile").querySelectorAll("[data-f]")];
+    fields.forEach(f => {
+      const t = f.dataset.type;
+      f.textContent = LINK_BASE[t] ? shown(t, d[f.dataset.f]) : String(d[f.dataset.f] || "").trim();
+    });
+    tags = String(d.tags || "").split(/\s*,\s*/).filter(Boolean);
+    orig = snapshot();
+    drawTags(); fixLinks(); markEmpty();
+  };
+
+  const drawTags = () => {
+    const box = $("tags"); if (!box) return;
+    box.innerHTML = tags.map((t, i) => `<span class="tag"><span data-i="${i}">${esc(t)}</span><button type="button" class="x" data-x="${i}" aria-label="Remove ${esc(t)}">×</button></span>`).join("") +
+      `<button type="button" class="add" id="add">Add</button>`;
+    box.querySelectorAll(".tag span").forEach(s => s.contentEditable = editing());
+  };
+  const markEmpty = () => {
+    fields.forEach(f => f.closest(".row") && f.closest(".row").classList.toggle("empty", !f.textContent.trim()));
+    const box = $("tags"); if (box) box.closest(".row").classList.toggle("empty", !tags.length);
+    $("profile").querySelectorAll("section").forEach(s => s.classList.toggle("empty", !s.querySelector(".row:not(.empty)")));
+  };
+  const fixLinks = () => fields.filter(f => LINK_BASE[f.dataset.type]).forEach(f => {
+    const v = shown(f.dataset.type, f.textContent);
+    f.textContent = v;
+    if (v) f.href = LINK_BASE[f.dataset.type] + v; else f.removeAttribute("href");
+  });
+  const read = f => f.dataset.type === "long" ? f.innerText : f.textContent;
+  const clean = (f, v) => { v = String(v || "").trim(); return LINK_BASE[f.dataset.type] ? shown(f.dataset.type, v) : v; };
+  const snapshot = () => { const d = { tags: tags.map(t => t.trim()).filter(Boolean).join(", ") }; fields.forEach(f => d[f.dataset.f] = clean(f, read(f))); return d; };
+
+  const post = async body => {
+    const res = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(body) });
+    const j = await res.json();
+    if (!j.ok) throw new Error(j.error || "failed");
+    return j;
+  };
+  const flash = t => { $("saved").textContent = t; clearTimeout(flash.t); flash.t = setTimeout(() => $("saved").textContent = "", 2400); };
+
+  const setLive = on => { $("vis").setAttribute("aria-checked", String(on)); $("vis-l").textContent = on ? "Live" : "Hidden"; $("tip").textContent = TIPS[on]; };
+  const setMode = on => {
+    document.body.classList.toggle("editing", on);
+    $("edit").hidden = on; $("cancel").hidden = !on; $("save").hidden = !on;
+    fields.forEach(f => f.contentEditable = on);
+    drawTags(); markEmpty();
+  };
+
+  $("vis").addEventListener("click", async () => {
+    const on = $("vis").getAttribute("aria-checked") !== "true";
+    setLive(on);
+    $("vis").classList.add("show"); clearTimeout(tipTimer);
+    tipTimer = setTimeout(() => $("vis").classList.remove("show"), 2600);
+    try { await post({ action: "save", id, t: key, visibility: on ? "Live" : "Hidden" }); flash("Saved"); }
+    catch (e) { setLive(!on); flash("Couldn't save. Try again."); }
+  });
+  $("edit").addEventListener("click", () => { tagsBefore = tags.slice(); $("saved").textContent = ""; setMode(true); });
+  $("cancel").addEventListener("click", () => {
+    tags = tagsBefore.slice();
+    fields.forEach(f => f.textContent = orig[f.dataset.f] || "");
+    setMode(false); fixLinks(); markEmpty();
+  });
+  $("save").addEventListener("click", async () => {
+    tags = tags.map(t => t.trim()).filter(Boolean);
+    const now = snapshot(), changes = {};
+    Object.keys(now).forEach(k => {
+      if (now[k] === (orig[k] || "")) return;
+      const f = fields.find(x => x.dataset.f === k);
+      changes[k] = f && f.dataset.type === "url" && now[k] ? "https://" + now[k] : now[k];
+    });
+    setMode(false); fixLinks(); markEmpty();
+    if (!Object.keys(changes).length) return;
+    $("save").disabled = $("edit").disabled = true; flash("Saving…");
+    try { await post({ action: "save", id, t: key, fields: JSON.stringify(changes) }); orig = now; flash("Saved"); }
+    catch (e) { flash("Couldn't save. Try again."); setMode(true); }
+    finally { $("save").disabled = $("edit").disabled = false; }
+  });
+
+  document.addEventListener("click", e => {
+    const box = $("tags");
+    if (box && box.contains(e.target)) {
+      if (e.target.dataset.x) { tags.splice(+e.target.dataset.x, 1); drawTags(); }
+      if (e.target.id === "add") { tags.push(""); drawTags(); box.querySelector(`[data-i="${tags.length - 1}"]`).focus(); }
+    }
+    if (editing() && e.target.closest(".ans a")) e.preventDefault();
+  });
+  document.addEventListener("input", e => { if (e.target.dataset && e.target.dataset.i) tags[+e.target.dataset.i] = e.target.textContent; });
+  document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.isContentEditable && e.target.dataset.type !== "long") { e.preventDefault(); e.target.blur(); } });
+  document.addEventListener("paste", e => { if (!e.target.isContentEditable) return; e.preventDefault(); document.execCommand("insertText", false, (e.clipboardData || window.clipboardData).getData("text/plain")); });
+
+  (async () => {
+    if (!/^[a-z0-9]{6,16}$/.test(id)) { say("This profile link doesn't look right. Check the link you were sent."); return; }
+    try {
+      const res = await fetch(ENDPOINT + "?p=" + encodeURIComponent(id) + (key ? "&t=" + encodeURIComponent(key) : ""));
+      const j = await res.json();
+      if (!j.ok) { say(j.error === "not_found" ? "We couldn't find this profile. Check the link you were sent." : "This profile couldn't load. Try again in a moment."); return; }
+      kind = LAYOUT[j.kind] ? j.kind : "creative";
+      draw(j.fields || {});
+      const name = (j.fields && (j.fields.name || j.fields.cname || j.fields.founder)) || "Profile";
+      document.title = name + " — Creative Conviction";
+      $("status").hidden = true;
+      if (j.editable) {
+        $("who").hidden = false;
+        if (kind === "creative") { $("vis").hidden = false; setLive(j.live !== false); }
+      }
+    } catch (e) { say("This profile couldn't load. Try again in a moment."); }
+  })();
+})();
+</script>
+<script src="../../assets/topline.js"></script>
+</body>
+</html>
