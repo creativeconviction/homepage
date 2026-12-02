@@ -157,7 +157,7 @@ body { overflow-x: clip; }
 ::selection { background: #F6DE3D; color: #161514; }
 
 /* the prototype rail */
-.pb { position: sticky; top: 0; z-index: 30; background: #161514; color: #F1EFEA; font-size: 13px; padding-top: env(safe-area-inset-top, 0px); }
+.pb { position: sticky; top: 0; z-index: 70; background: #161514; color: #F1EFEA; font-size: 13px; padding-top: env(safe-area-inset-top, 0px); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pb { background: #26231F; } }
 :root[data-theme="dark"] .pb { background: #26231F; }
 .pb-in { max-width: 1200px; margin: 0 auto; padding: 10px var(--pad) 10px; display: flex; flex-direction: column; gap: 8px; }
@@ -192,7 +192,7 @@ body { overflow-x: clip; }
 .pb-note:empty { display: none; }
 .pb-note b { color: #F1EFEA; font-weight: 500; }
 @media (max-width: 720px), (pointer: coarse) { .pb { font-size: 14px; } .pb-side, .pb-step, .pb-nav button { min-height: 38px; } .pb-state { min-height: 36px; } .pb-states { overflow-x: auto; max-width: 100%; } }
-@media (max-width: 600px) { .pb-sample { display: none; } .pb-nav { margin-left: 0; width: 100%; justify-content: space-between; } .pb-steps { flex-basis: 100%; } }
+@media (max-width: 600px) { .pb { position: relative; } .pb-sample, .pb-count { display: none; } .pb-steps { flex-basis: 100%; } }
 
 /* the site's own top line, kept in the page flow under the rail */
 .cc-top { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 14px var(--pad); font-size: 14px; background: var(--paper); }
