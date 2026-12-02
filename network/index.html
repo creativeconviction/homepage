@@ -138,9 +138,11 @@
     .write textarea::placeholder { color: var(--ink-3); }
     .wf { display: flex; justify-content: space-between; align-items: center; }
     /* Network pages: the click dot uses the same pink as "Conviction" */
-    /* Phones and touch screens: 16px typing so iOS doesn't zoom in on tap, and bigger tap targets */
+    /* Phones and touch screens: every line of sans text is one size, 16px (the size iOS needs so it doesn't zoom on tap),
+       questions, answers, choices, hints, links and buttons alike; Garamond headings keep their sizes. Bigger tap targets too */
     @media (max-width: 720px), (pointer: coarse) {
-      .in input, .in .pre, .ta textarea, .chip.wi input { font-size: 16px; }
+      :root { --q-size: 16px; }
+      body, .sub, .lab, .in input, .in .pre, .ta textarea, .chip, .chip.wi input, .check, .big small, .add, .linkish, .ty .linkish, .back, .err, .next, .sentline { font-size: 16px; }
       .in, .ta { min-height: 44px; }
       .ta textarea { height: 40px; }
       .chips { gap: 8px; }

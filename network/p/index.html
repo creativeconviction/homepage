@@ -83,11 +83,13 @@
     body.editing [data-f]:empty::before { content: attr(data-ph); color: var(--ink-3); }
     body.editing .ans a { text-decoration: none; }
     /* phones: no iOS zoom while typing (16px fields), easy taps */
+    /* phones and touch screens: all sans text one size, 16px, matching the network form (Garamond headings keep theirs) */
     @media (max-width: 720px), (pointer: coarse) {
+      :root { --q-size: 16px; }
       body.editing .ans[data-f], body.editing .ans [data-f], body.editing .tag span { font-size: 16px; }
       .btn { height: 32px; }
       .x { font-size: 18px; padding: 8px 4px 8px 2px; line-height: 1; }
-      .add { font-size: 14px; padding: 12px 4px; }
+      .add { font-size: 16px; padding: 12px 4px; }
     }
     @media (max-width: 720px) { .wrap { padding-top: 32px; } }
     @media (hover: hover) and (pointer: fine) { html body a[href], html body button:not(:disabled) { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Ccircle cx='6' cy='6' r='4.3' fill='%23F37DB6'/%3E%3C/svg%3E") 6 6, pointer !important; } }
