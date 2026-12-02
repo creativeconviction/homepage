@@ -188,7 +188,8 @@ body { overflow-x: clip; }
 .pb-nav button:disabled { opacity: .35; cursor: default; }
 .pb-nav .pb-next { background: #F37DB6; border-color: #F37DB6; color: #161514; font-weight: 500; }
 .pb-count { color: #9B958B; font-variant-numeric: tabular-nums; min-width: 3.2em; text-align: center; }
-.pb-note { margin: 0; color: #C9C3B8; min-height: 1.5em; }
+.pb-note { margin: 0; color: #C9C3B8; }
+.pb-note:empty { display: none; }
 .pb-note b { color: #F1EFEA; font-weight: 500; }
 @media (max-width: 720px), (pointer: coarse) { .pb { font-size: 14px; } .pb-side, .pb-step, .pb-nav button { min-height: 38px; } .pb-state { min-height: 36px; } .pb-states { overflow-x: auto; max-width: 100%; } }
 @media (max-width: 600px) { .pb-sample { display: none; } .pb-nav { margin-left: 0; width: 100%; justify-content: space-between; } .pb-steps { flex-basis: 100%; } }
@@ -531,7 +532,7 @@ body { overflow-x: clip; }
       { id: "work", name: "Work", states: FORM_STATES },
       { id: "open", name: "Open to", states: FORM_STATES, note: "The questions below change with the answer you pick." },
       { id: "you", name: "About you", states: FORM_STATES },
-      { id: "thanks", name: "You're in", states: TY_STATES, soon: "Profile link", note: "The profile link line is <b>coming soon</b>. It opens the creative profile." }
+      { id: "thanks", name: "You're in", states: TY_STATES, soon: "Profile link soon", note: "The profile link line is <b>coming soon</b>. It opens the creative profile." }
     ] },
     referral: { label: "Referral", who: "friend", kind: "nomination", steps: [
       { id: "start", name: "Start", note: "Everyone starts here." },
@@ -612,7 +613,7 @@ body { overflow-x: clip; }
   const stateOf = s => chosen[side + s.id] || (s.states ? s.states[0][0] : "");
 
   /* ---------- form helpers ---------- */
-  const fit = t => { t.style.height = "auto"; t.style.height = Math.max(t.scrollHeight, 34) + "px"; };
+  const fit = t => { t.style.height = "0px"; t.style.height = Math.max(t.scrollHeight, 34) + "px"; };
   const reveal = () => {
     const open = (form.querySelector('[data-pick="open_to"][aria-pressed="true"]') || {}).dataset?.value || "";
     $("checkback").hidden = open !== "later"; $("availability").hidden = open !== "project"; $("roles").hidden = open !== "fulltime";
@@ -802,6 +803,8 @@ body { overflow-x: clip; }
     go(m[1], i); return true;
   };
   window.addEventListener("hashchange", fromHash);
+  try { document.fonts.ready.then(() => form.querySelectorAll(".step.on textarea").forEach(fit)); } catch (e) {}
+  addEventListener("resize", () => form.querySelectorAll(".step.on textarea").forEach(fit));
   if (!fromHash()) go("creative", 0);
 }
 
