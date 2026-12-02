@@ -286,15 +286,10 @@
     <div class="wrap">
       <div class="head">
         <h1>Who are you referring?</h1>
-        <p class="sub">We reach out to them first. Nothing is shared without their yes.</p>
       </div>
       <div class="body">
-        <div class="row2 stack">
-          <div class="field"><label class="lab" for="nominee_name">Their name</label><div class="in"><input id="nominee_name" name="nominee_name" required></div></div>
-          <div class="field"><label class="lab" for="nominee_social">Their X, Instagram, or LinkedIn<span class="opt">Optional</span></label><div class="in"><input id="nominee_social" name="nominee_social" inputmode="url" placeholder="x.com/them" data-url="x.com"></div></div>
-        </div>
         <div class="field"><label class="lab" for="nominee_work">Link to their work</label><div class="in"><input id="nominee_work" name="nominee_work" inputmode="url" placeholder="theirsite.com" data-url required></div></div>
-        <div class="field"><label class="lab" for="nominee_why">Why them? <span class="hint">The more specific, the better.</span></label><div class="ta"><textarea id="nominee_why" name="nominee_why" placeholder="She researches HCI, plays drums in a rock band, and writes about her songwriting process."></textarea></div></div>
+        <div class="field"><label class="lab" for="nominee_why">Why nominate?</label><div class="ta"><textarea id="nominee_why" name="nominee_why" placeholder="She researches HCI, plays drums in a rock band, and writes about her songwriting process."></textarea></div></div>
         <div class="row2 stack">
           <div class="field"><label class="lab" for="nominator_name">Your name</label><div class="in"><input id="nominator_name" name="nominator_name" autocomplete="name" required></div></div>
           <div class="field"><label class="lab" for="nominator_email">Your email</label><div class="in"><input id="nominator_email" name="nominator_email" type="email" inputmode="email" placeholder="you@email.com" autocomplete="email" required></div></div>
@@ -610,7 +605,7 @@
         admire: [...Array(admireN)].map((_, k) => [val("admire_name_" + (k + 1)), toUrl(val("admire_link_" + (k + 1)))].filter(Boolean).join(" — ")).filter(Boolean).join("\n")
       });
     } else if (type === "nomination") {
-      Object.assign(d, { nominee_name: val("nominee_name"), nominee_social: toUrl(val("nominee_social"), "x.com"), nominee_work: toUrl(val("nominee_work")),
+      Object.assign(d, { nominee_work: toUrl(val("nominee_work")),
         nominee_why: val("nominee_why"), nominator_name: val("nominator_name"), nominator_email: val("nominator_email") });
     } else if (type === "studio") {
       Object.assign(d, { first_name: val("s_first_name"), last_name: val("s_last_name"), email: val("s_email"), role: val("s_role"),
