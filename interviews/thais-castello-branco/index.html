@@ -1,0 +1,994 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../../favicon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png" />
+  <script>document.documentElement.setAttribute("data-bg","paper")</script>
+
+  <link rel="stylesheet" href="../../assets/topline.css?v=30902637" />
+  <title>Thais Castello Branco &mdash; Creative Conviction</title>
+  <meta name="cc-person" content="Thais Castello Branco">
+  <meta name="cc-role" content="Founder and CEO, Taste Labs">
+  <meta name="description" content="Decoding the subjective. An interview with Thais Castello Branco, founder and CEO of Taste Labs." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Creative Conviction" />
+  <meta property="og:title" content="Thais Castello Branco &mdash; Decoding the subjective" />
+  <meta property="og:description" content="Decoding the subjective. An interview with Thais Castello Branco, founder and CEO of Taste Labs." />
+  <meta property="og:url" content="https://creativeconviction.ai/interviews/thais-castello-branco/" />
+  <meta property="og:image" content="https://creativeconviction.ai/interviews/images/thais-castello-branco.jpg?v=ink2" />
+  <meta property="og:image:width" content="546" />
+  <meta property="og:image:height" content="546" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://creativeconviction.ai/interviews/images/thais-castello-branco.jpg?v=ink2" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Inter:wght@400..700&display=swap" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --cc-magenta:   #D8016A;
+      --cc-orange:    #FF6514;
+      --cc-blue:      #1A0AE6;
+      --cc-indigo:    #361C76;
+      --cc-magenta-tint: #FBE0EC;
+
+      --cc-paper:        #F1EFEA;
+      --cc-paper-soft:   #EAE6DE;
+      --cc-white:        #F8F6F2;
+
+      --cc-ink:    #161514;
+      --cc-ink-2:  #33302C;
+      --cc-ink-3:  #6E6A63;
+      --cc-ink-4:  #9D978D;
+      --cc-rule:        #D6D0C5;
+      --cc-rule-soft:   #E3DED4;
+
+      --fg-1: var(--cc-ink);
+      --fg-2: var(--cc-ink-2);
+      --fg-3: var(--cc-ink-3);
+
+      --font-serif: "EB Garamond", "Iowan Old Style", Charter, Georgia, serif;
+      --font-sans:  "Inter", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+      --ease: cubic-bezier(.2,.6,.2,1);
+      --dur-1: 120ms;
+      --dur-2: 220ms;
+
+      --sidebar-w: 220px;
+    }
+
+    body {
+      background: var(--cc-paper);
+      color: var(--fg-1);
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      min-height: 100vh;
+    }
+
+    a { color: var(--cc-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; transition: text-decoration-thickness var(--dur-1) var(--ease); }
+    a:hover { text-decoration-thickness: 2px; }
+    em { font-style: normal; }
+
+    .cc-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 40px 80px;
+    }
+    .cc-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-bottom: 22px;
+      margin-bottom: 64px;
+    }
+    .cc-mark {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--cc-ink);
+      text-decoration: none;
+      line-height: 1;
+    }
+    .cc-mark em { font-style: italic; color: var(--cc-magenta); font-family: var(--font-serif); }
+    .cc-nav { display: flex; gap: 28px; }
+    .cc-nav-link {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      color: var(--fg-2);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      transition: color var(--dur-1) var(--ease), text-decoration-thickness var(--dur-1) var(--ease);
+    }
+    .cc-nav-link:hover { color: var(--cc-ink); text-decoration-thickness: 2px; }
+    .cc-nav-link--subscribe { color: var(--cc-magenta); }
+    .cc-nav-link--subscribe:hover { color: var(--cc-magenta); }
+
+    .cc-article-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      align-items: start;
+    }
+    @media (min-width: 1060px) {
+      .cc-article-layout {
+        grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+        gap: 56px;
+      }
+    }
+
+    .cc-sidebar { display: none; }
+    @media (min-width: 1060px) {
+      .cc-sidebar {
+        display: block;
+        position: sticky;
+        top: 40px;
+        align-self: start;
+        opacity: 0;
+        transform: translateX(-8px);
+        transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+      }
+    }
+    .cc-sidebar.is-visible { opacity: 1; transform: translateX(0); }
+
+    .cc-sidebar-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--fg-3);
+      margin-bottom: 18px;
+    }
+
+    .cc-sidebar-nav { display: flex; align-items: flex-start; gap: 14px; }
+    .cc-sidebar-track {
+      position: relative;
+      width: 1px;
+      flex-shrink: 0;
+      align-self: stretch;
+      background: var(--cc-rule-soft);
+    }
+    .cc-sidebar-track-indicator {
+      position: absolute;
+      width: 100%;
+      background: var(--cc-ink);
+      height: 14px; top: 0;
+      transition: top 0.22s var(--ease), height 0.12s var(--ease);
+    }
+
+    .cc-sidebar-links { display: flex; flex-direction: column; gap: 4px; }
+    .cc-sidebar-link {
+      background: none; border: none; cursor: pointer; padding: 2px 0;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--fg-3);
+      text-align: left;
+      transition: color var(--dur-1) var(--ease);
+    }
+    .cc-sidebar-link:hover { color: var(--cc-ink); }
+    .cc-sidebar-link.is-active { color: var(--cc-ink); font-weight: 500; }
+
+    .cc-article { max-width: 640px; margin: 0 auto; }
+    @media (min-width: 1060px) { .cc-article { margin: 0; } }
+
+    .cc-article-header { margin-bottom: 56px; }
+    .cc-article-thumb {
+      display: block;
+      width: 168px;
+      height: 168px;
+      object-fit: cover;
+      margin: 0 0 28px;
+    }
+    .cc-article-eyebrow {
+      margin: 0 0 14px;
+      line-height: 1.5;
+      font-family: var(--font-sans);
+      font-style: normal;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      color: var(--fg-3);
+    }
+    .cc-article-title {
+      font-family: var(--font-serif);
+      font-size: clamp(34px, 4.4vw, 48px);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--cc-ink);
+      margin: 0 0 14px;
+    }
+    .cc-article-title em { font-style: normal; }
+    .cc-article-date {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--fg-3);
+      letter-spacing: 0.02em;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .cc-article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 32px;
+    }
+    .cc-article-meta span { color: var(--fg-3); }
+    .cc-article-substack {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      line-height: 1.5;
+      margin: 0;
+    }
+    .cc-article-substack a.cc-highlight {
+      color: var(--cc-ink);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .cc-article-substack a.cc-highlight:hover { background: var(--cc-magenta-tint); color: var(--cc-magenta); }
+
+    .cc-article-dek {
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--fg-2);
+      margin: 32px 0 56px;
+    }
+    .cc-article-dek p + p { margin-top: 16px; }
+    .cc-article-dek a { color: inherit; }
+    .cc-dek-disclosure { font-size: 15px; color: var(--fg-3); }
+    .cc-article-dek ul { margin: 12px 0 0 22px; padding: 0; }
+    .cc-article-dek li + li { margin-top: 8px; }
+    .cc-article-dek ul + p { margin-top: 16px; }
+
+    .cc-plate {
+      display: flex;
+      align-items: stretch;
+      margin: 34px 0;
+    }
+    .cc-plate-tab {
+      flex: 0 0 62px;
+      background: var(--cc-paper-soft, #EAE6DE);
+      border-radius: 16px 0 0 16px;
+      margin-right: -10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 18px 0;
+    }
+    .cc-plate-label {
+      writing-mode: vertical-rl;
+      text-orientation: sideways;
+      transform: rotate(180deg);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      color: var(--fg-3);
+      white-space: nowrap;
+    }
+    .cc-plate-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-width: 0;
+      border: 6px solid #121111;
+      border-radius: 0;
+    }
+    .cc-plate.is-portrait {
+      justify-content: center;
+      padding-left: 10px;   /* offsets the tab so the photo centres on the text column */
+    }
+    .cc-plate.is-portrait .cc-plate-img { width: 50%; }
+
+
+    .cc-section-banner {
+      display: inline-block;
+      align-self: flex-start;
+      margin: 0 0 0 -41px;
+      padding: 9px 20px 9px 41px;
+      background: var(--cc-paper-soft, #EAE6DE);
+      border-left: 3px solid var(--cc-rule);
+      border-radius: 0 6px 6px 0;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      color: var(--fg-3);
+    }
+
+    .scroll-anchor { scroll-margin-top: 48px; }
+
+    .cc-qa-list { display: flex; flex-direction: column; gap: 28px; margin-bottom: 80px; }
+    .cc-qa { display: grid; grid-template-columns: 56px 1fr; gap: 0 16px; align-items: start; }
+    .cc-speaker {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding-top: 6px;
+      line-height: 1.3;
+    }
+    .cc-speaker.is-interviewer { color: var(--fg-3); }
+    .cc-speaker.is-guest { color: var(--cc-ink); }
+
+    .cc-qa-body {
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--fg-2);
+    }
+    .cc-qa-body p { margin-bottom: 14px; }
+    .cc-qa-body p:last-child { margin-bottom: 0; }
+    .cc-qa-body em { font-style: normal; }
+    .cc-qa-body.is-question { color: var(--cc-ink); font-weight: 500; }
+    .cc-qa-body.is-response { font-weight: 400; }
+    .cc-qa-body a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+    .cc-highlight {
+      background: rgba(22, 21, 20, .06);
+      color: var(--cc-ink);
+      padding: 1px 4px;
+      transition: background var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
+      cursor: default;
+    }
+    .cc-highlight:hover { background: var(--cc-magenta-tint); color: var(--cc-magenta); }
+    .cc-highlight.is-on { background: var(--cc-magenta-tint); color: var(--cc-magenta); }
+
+    .cc-refs { padding-top: 32px; }
+    .cc-refs-list { list-style: disc; margin: 18px 0 0; padding: 0 0 0 22px; }
+    .cc-refs-list li { padding: 4px 0; font-size: 15px; line-height: 1.5; }
+    .cc-refs-list li span { color: var(--cc-ink, #161514); }
+    .cc-refs-list li span::after { content: ":"; }
+    .cc-refs-list li a { margin-left: 4px; color: inherit; opacity: .75; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
+    .cc-refs-list li a:hover { opacity: 1; color: var(--cc-magenta); }
+    .cc-hot-takes { padding-top: 32px; }
+    .cc-hot-takes-title {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--cc-ink);
+      margin: 0 0 32px;
+    }
+    .cc-hot-takes-list { display: flex; flex-direction: column; gap: 32px; }
+    .cc-hot-take { display: grid; grid-template-columns: 56px 1fr; gap: 0 16px; align-items: start; }
+    .cc-hot-take-num {
+      font-family: var(--font-serif);
+      font-style: normal;
+      font-size: 17px;
+      color: var(--fg-3);
+      padding-top: 4px;
+    }
+    .cc-hot-take-q {
+      font-family: var(--font-sans);
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--cc-ink);
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+    .cc-hot-take-a {
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--fg-2);
+    }
+    .cc-hot-take-a p { margin-bottom: 12px; }
+    .cc-hot-take-a p:last-child { margin-bottom: 0; }
+    .cc-hot-take-a a { color: inherit; }
+
+    .cc-footer { padding: 48px 0 32px; margin-top: 96px; }
+    .cc-footer-meta {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--fg-3);
+      letter-spacing: 0.02em;
+    }
+
+    @media (max-width: 640px) {
+      .cc-shell { padding: 24px 24px 64px; }
+      .cc-header { margin-bottom: 48px; }
+      .cc-article-header { margin-bottom: 40px; }
+      .cc-qa { grid-template-columns: 1fr; gap: 6px; }
+      .cc-speaker { padding-top: 0; }
+      .cc-speaker:empty { display: none; }
+      .cc-hot-take { grid-template-columns: 1fr; gap: 6px; }
+      .cc-hot-take-num { padding-top: 0; }
+      .cc-plate { margin-left: 0; flex-direction: column; }
+      .cc-plate-tab {
+        flex: none;
+        background: none;
+        border-radius: 0;
+        margin: 0 0 7px;
+        padding: 0;
+        align-items: flex-start;
+      }
+      .cc-plate-label {
+        writing-mode: horizontal-tb;
+        text-orientation: mixed;
+        transform: none;
+        font-size: 12px;
+      }
+      .cc-plate-img { border-width: 5px; }
+      .cc-section-banner { margin: 0; padding: 8px 14px; font-size: 12px; }
+      .cc-plate.is-portrait { padding-left: 0; }
+      .cc-plate.is-portrait .cc-plate-img { width: 65%; }
+    
+      /* header: consistent across the site on mobile */
+      .cc-header {
+        position: sticky;
+        top: 0;
+        background: var(--cc-paper);
+        z-index: 10;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 14px 0 12px;
+        margin-bottom: 32px;
+        border-bottom: none;
+      }
+      .cc-mark { font-size: 20px; white-space: nowrap; }
+      .cc-nav { gap: 14px; }
+      .cc-nav-link { font-size: 13px; text-decoration: none; }
+}
+    /* very narrow phones: keep the wordmark on one line */
+    @media (max-width: 400px) {
+      .cc-mark { font-size: 18px; }
+      .cc-nav { gap: 11px; }
+      .cc-nav-link { font-size: 12px; }
+    }
+    .cc-embed { margin: 34px 0; }
+    .cc-embed .twitter-tweet { margin-left: auto; margin-right: auto; }
+    .cc-figure { margin: 34px 0; }
+    .cc-figure .cc-plate-img { width: 100%; height: auto; border-color: #1F1C18; border-width: 4px; }
+    @media (max-width: 640px) { .cc-figure .cc-plate-img { border-width: 3px; } }
+    .cc-figure figcaption {
+      margin-top: 10px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--fg-3);
+    }
+    .cc-figure.is-small { width: 60%; margin-left: auto; margin-right: auto; }
+    @media (max-width: 640px) { .cc-figure.is-small { width: 80%; } }
+    .cc-figure-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .cc-figure-pair .cc-plate-img { width: 100%; height: auto; }
+    .cc-figure-label { display: block; color: var(--fg-2); font-weight: 500; }
+    .cc-figure-note { display: block; margin-top: 2px; }
+  </style>
+  <link rel="stylesheet" href="../../assets/cursor.css?v=edf361c7" />
+  <link rel="stylesheet" href="../../assets/listen.css?v=76ebd210" />
+</head>
+
+<body class="has-top">
+  <div class="cc-shell">
+  <div class="cc-top" id="topline">
+    <button class="cc-index-btn" type="button" aria-expanded="false" aria-controls="cc-index-menu"><i aria-hidden="true"></i>Contents</button>
+    <a class="cc-top-mark" href="../../#interviews">Creative <em>Conviction</em></a>
+    <div class="cc-right">
+      <a class="cc-act cc-top-sub" href="https://creativeconvictionpress.substack.com/" target="_blank" rel="noopener">Subscribe</a>
+    </div>
+    <div class="cc-index-menu" id="cc-index-menu" role="navigation" aria-label="Site" hidden>
+      <div class="cc-index-list">
+        <a href="../../#interviews"><span>Interviews</span></a>
+        <a href="../../writing/"><span>Writing</span></a>
+        <a href="../../community/"><span>Community</span></a>
+        <a href="../../#library"><span>Library</span></a>
+        <a href="../../about/"><span>About</span></a>
+      </div>
+    </div>
+  </div>
+
+    <div class="cc-article-layout">
+
+      <aside class="cc-sidebar" id="cc-sidebar">
+        <div class="cc-sidebar-eyebrow">Contents</div>
+        <div class="cc-sidebar-nav">
+          <div class="cc-sidebar-track">
+            <div class="cc-sidebar-track-indicator" id="cc-track-indicator"></div>
+          </div>
+          <div class="cc-sidebar-links" id="cc-sidebar-links">
+            <button class="cc-sidebar-link is-active" data-target="between-two-worlds">Between two worlds</button>
+            <button class="cc-sidebar-link" data-target="tool-for-creativity">A tool for creativity</button>
+            <button class="cc-sidebar-link" data-target="judgment-before-making">Judgment before making</button>
+            <button class="cc-sidebar-link" data-target="tastemakers">Tastemakers and the work</button>
+            <button class="cc-sidebar-link" data-target="taste-as-choice">Taste as choice</button>
+            <button class="cc-sidebar-link" data-target="where-taste-comes-from">Where taste comes from</button>
+            <button class="cc-sidebar-link" data-target="lab-meets-gallery">Lab meets gallery</button>
+            <button class="cc-sidebar-link" data-target="dont-be-in-the-middle">Don&rsquo;t be in the middle</button>
+            <button class="cc-sidebar-link" data-target="hiring-for-obsession">Hiring for obsession</button>
+            <button class="cc-sidebar-link" data-target="rapid-fire">Rapid fire</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="cc-article">
+
+        <div class="cc-article-header">
+          <img class="cc-article-thumb" src="../images/thais-castello-branco.jpg?v=ink2" alt="" width="168" height="168" />
+          <p class="cc-article-eyebrow">An interview with Thais Castello Branco<span class="cc-eb-c">,</span><br class="cc-eb-br"> Founder and CEO of Taste Labs</p>
+          <h1 class="cc-article-title">Decoding the subjective</h1>
+          <p class="cc-article-substack cc-article-meta"><a href="https://creativeconvictionpress.substack.com/" target="_blank" rel="noopener" class="cc-highlight">Substack version</a><span>Recorded Nov 2026</span><span>Published Dec 2026</span></p>
+        </div>
+
+        <div class="cc-article-dek">
+          <p>AI is making remarkable progress in domains like coding and mathematics, where success can often be measured against an objective standard. But in domains like design where quality is subjective, progress is harder to define&hellip; let alone evaluate. What exactly makes something beautiful, compelling, or simply <em>good</em>? And how do you teach a model to recognize the difference?</p>
+          <p>Our conversation with <a href="https://x.com/thaiscbranco_" target="_blank" rel="noopener">Thais Castello Branco</a> explores these questions. She is the founder of <a href="https://tastelabs.com" target="_blank" rel="noopener">Taste Labs</a>, building the data and infrastructure layer for taste in AI.</p>
+          <p>Thais&rsquo;s fascination with this problem predates Taste. She was part of the founding team at <a href="https://exa.ai" target="_blank" rel="noopener">Exa</a>, building for a future full of agents, and yet watched her feed begin to average into the same thing. She didn&rsquo;t want to live in that world.</p>
+          <p>We sat down with Thais at her office to discuss how taste can be translated into something models can learn, why the role of the tastemaker remains essential as AI advances, and what it takes to develop good judgment. We also ask Thais about her personal taste, especially how Brazil, Chicago and New York each shaped her eye.</p>
+          <p class="cc-dek-disclosure">Disclosure: Rayouf works at Taste Labs</p>
+        </div>
+
+        <div id="between-two-worlds" class="scroll-anchor"></div>
+
+        <div class="cc-qa-list">
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>What is your story, and did you consider yourself a creative as a kid?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Thais</span>
+            <div class="cc-qa-body is-response">
+              <p>It&rsquo;s funny, half my family are architects and musicians and designers and artists, and the other half are engineers and science. So I grew up in between these two worlds, and Taste felt like a product of all of that.</p>
+              <p>I was part of the founding team at <a href="https://exa.ai" target="_blank" rel="noopener">Exa</a> before starting Taste. At Exa, I was trying to figure out how to build for this world of agents. But I was very frustrated by the slop that was taking over, and seeing my feed, the Internet, be this homogenous feed of repetition. I said I don&rsquo;t want to live in this world. We&rsquo;re creating AI that can solve <a href="https://www.claymath.org/millennium-problems/" target="_blank" rel="noopener">millennium math problems</a>, so how can we also turn this into a tool for creativity? That spite of slop was a lot of what inspired the early days.</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>Was there a specific light bulb moment when you realized this was a big problem?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Thais</span>
+            <div class="cc-qa-body is-response">
+              <p>Before deciding to start the company, I went down this rabbit hole of talking to every single PhD and AI researcher and designer and philosopher that I could. A lot of the researchers kept making jokes to me of, &ldquo;Why do you think these models are great at math and coding? I&rsquo;m great at math and coding. There&rsquo;s no benchmark that&rsquo;s really clear that I can hill climb for design or writing.&rdquo;</p>
+              <p>The people responsible for training these models are obviously incredibly smart, but they&rsquo;re expected to be experts in all of these domains that they themselves are not experts in. And all the people that I knew that were really creative were building products for creatives. Think, what&rsquo;s the next <a href="https://www.figma.com" target="_blank" rel="noopener">Figma</a>? There was this real gap of no one looking at the in between, of how to measure this, how to grade it, how to transform this into the right data.</p>
+            </div>
+          </div>
+
+          <div id="tool-for-creativity" class="scroll-anchor"></div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>How would you describe Taste&rsquo;s mission?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Thais</span>
+            <div class="cc-qa-body is-response">
+              <p>I always say we&rsquo;re on a mission to end AI slop, but I think it&rsquo;s maybe deeper than that. If we&rsquo;re gonna expect AI to be such a generation-defining technology, how do we make it feel right? How do we make it encompass more of this humanity, instead of just feeling like this really smart thing that doesn&rsquo;t get us?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>How does Taste work to solve that?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Thais</span>
+            <div class="cc-qa-body is-response">
+              <p>We decode these subjective domains. Ultimately what this means is how do we turn design into a domain that we can judge and grade and understand.</p>
+              <p>Half of what we do is work with frontier labs on how do we evaluate their models, benchmark their models, create the right post-training data, create the right RL environments. A lot of our work with tastemakers is in that process. Giving judgment on, this thing is good, this thing is bad, this is why. Or creating something from scratch as a golden example.</p>
+              <p>On the other half, there&rsquo;s things that we don&rsquo;t believe will be solved at the model layer. They&rsquo;re almost more problems of context and personalization. The first product we launched on that side is <a href="https://tastelabs.com/api" target="_blank" rel="noopener">a brand adherence API</a>. We heard from a lot of agent companies that they wanted their agents to be more creative, but also to follow rules better.</p>
+            </div>
+          </div>
+
+          <div id="judgment-before-making" class="scroll-anchor"></div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>Some companies collect preference data, where designers pick which design are better, but there are other data shapes in design. What kinds of data move the needle to improving models&rsquo; design ability?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Thais</span>
+            <div class="cc-qa-body is-response">
+              <p>There&rsquo;s the model&rsquo;s ability to create and the model&rsquo;s ability to judge itself. In a context of RL, you need a really good judge in that system, or a really good rubric, so that you can judge against it and train your model to produce better and better things. The judgment is the thing that needs to be incredible before the making becomes good. And a lot of the issue is still that models are really bad at judging all of these things.</p>
+              <p>So we try to figure out what parts can we already deterministically judge, and what things do we believe we can&rsquo;t do yet, and therefore require data to train a better judge.</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>What falls into the deterministic category?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Thais</span>
+            <div class="cc-qa-body is-response">
+              <p>Things that most experts would agree on, like alignment or contrast or bugs, are easier to turn into these deterministic criteria. Versus if you&rsquo;re trying to judge something like style or creativity, of course experts are going to disagree. A lot of the study of design is almost figuring out what there should be high agreement on, versus where we should expect disagreement and then need to build for that world where you have multiple answers.</p>
+            </div>
+          </div>
+
+          <div id="tastemakers" class="scroll-anchor"></div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>Taste has a tastemaker community. How did you get craftful people, many of them skeptical of AI, to buy in?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Thais</span>
+            <div class="cc-qa-body is-response">
+              <p>A lot of the creative community hates AI, which I understand. The first 100 to 150 people, <a href="https://www.linkedin.com/in/mariateixierabastos/" target="_blank" rel="noopener">Maria</a> and I personally spoke to and convinced to join. This is an opportunity for them to make money in the short term, to be part of a big change in the long term. There is a financial aspect to this that we just need to acknowledge.</p>
+              <p>But I also found it very inspiring how many of them were motivated to join because of the intellectual challenge, and aligning with the same mission. Let me be part of the solution rather than just being frustrated by the problem. It&rsquo;s a very meta thing, where your job doesn&rsquo;t necessarily become just designing, but it&rsquo;s about understanding design as a field and as a concept and as a problem. The ability to articulate why things are good or bad became equally as important as being able to create something that is beautiful.</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>Some designers now break their portfolio layouts on purpose so it&rsquo;s clear they&rsquo;re not using AI. What does it mean to build with designers in mind?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Thais</span>
+            <div class="cc-qa-body is-response">
+              <p>I don&rsquo;t think that even when AI is really good, the role of the tastemaker disappears. They are the people that are defining what&rsquo;s the next thing that&rsquo;s going to be considered good. You&rsquo;re seeing everything be taken over by this templated AI generation, and so tastemakers naturally are pushing the boundary of, okay, what is considered good?</p>
+              <p>I don&rsquo;t think any of us would expect or would even want a model behavior that is randomly creative every time. You want a model that&rsquo;s incredibly capable of producing things that are great and listening to you and steering to the feedback that you&rsquo;re giving, so that you can guide it rather than it making all the creative decisions.</p>
+              <p>I also find it inspiring that AI is allowing anyone to become a maker. I even see my dad, who works in real estate development, vibe coding. He&rsquo;s become obsessed. But we haven&rsquo;t built for this world where the average person who&rsquo;s not a tastemaker, not an expert, is going to have these tools at their disposal.</p>
+            </div>
+          </div>
+
+          <div id="taste-as-choice" class="scroll-anchor"></div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>So will the role of the designer go away? How does it shift over time?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Thais</span>
+            <div class="cc-qa-body is-response">
+              <p>Maybe to take a step back, to even define what the hell does taste mean. This word gets thrown around a lot. The role of a tastemaker is judgment. It&rsquo;s how do you learn, in a domain where there is no clear answer, how to choose right consistently, or how to push the boundary of what is considered good. This role of choice, of actively breaking a rule or actively following something when that&rsquo;s needed.</p>
+              <p>I still think it&rsquo;s going to be a very human thing. The better you are as a creative, the more you&rsquo;ll be able to exercise that judgment. And maybe you&rsquo;ll just be more efficient at creating the things that you&rsquo;re judging anyway.</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>What does Taste, as a company, doing a really good job look like?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Thais</span>
+            <div class="cc-qa-body is-response">
+              <p>I want a world where everything can be personalized to each individual&rsquo;s taste, that is high quality. The issue right now, if we jump straight to something like personalization, would be that you&rsquo;re personalizing a set of bad stuff. So it&rsquo;s both: how can we raise the floor and the ceiling of what we can achieve, and how can we make it feel more us in that process? Make it feel right, make it feel more human.</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>While the models aren&rsquo;t perfect yet, any tips for how anyone using AI can get better output?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Thais</span>
+            <div class="cc-qa-body is-response">
+              <p>Context. I still think prompting incredibly well and giving good references are by far the main thing that changes model output quality. You being able to more clearly articulate what you want just allows the model to be more creative in that process and not default to the very obvious, mode-collapsed things.</p>
+            </div>
+          </div>
+
+          <div id="where-taste-comes-from" class="scroll-anchor"></div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>How much of someone&rsquo;s taste is nature versus nurture?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Thais</span>
+            <div class="cc-qa-body is-response">
+              <p>This process of developing one&rsquo;s taste requires a lot of work. Just like you put in the reps, it&rsquo;s a skill you&rsquo;re going to build up. It&rsquo;s this process of exposure. You need to see many things. Pattern recognition, so you start noticing trends between things. Point of view, developing the opinion of the things you like. And down selection too, the things that you actively don&rsquo;t want. Saying no a lot of the time is harder than saying yes.</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>How did growing up in Brazil and moving to the US for college shape your own taste?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Thais</span>
+            <div class="cc-qa-body is-response">
+              <p>Brazil is a very lively country, with so much culture, so much heritage, so much history. Everyone really cares about aesthetics in terms of how they dress, how they decorate their house. My personal taste was very influenced by growing up there. There&rsquo;s this really interesting mix of color and natural materials in Brazil.</p>
+              <p>It was a very stark contrast to moving to winter polar vortex at UChicago. I know it has that branding of where fun goes to die, but I was always a nerd at heart. This intellectual rigor, of how do you truly think from first principles about things, was something that Chicago really drilled into me.</p>
+              <p>I ended up moving to New York afterwards, which truly feels like where tastemaking is happening. And SF too. Since I&rsquo;ve moved, I&rsquo;ve gone all in on SF.</p>
+            </div>
+          </div>
+
+          <figure class="cc-figure is-small">
+            <img class="cc-plate-img" src="images/brasil.jpg" alt="A Brasil sticker: a green diamond with a blue circle, yellow stars and the word Brasil, with blue and green stars around it" width="420" height="420" loading="lazy" decoding="async" />
+          </figure>
+
+          <div id="lab-meets-gallery" class="scroll-anchor"></div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>How did you define the brand identity of Taste?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Thais</span>
+            <div class="cc-qa-body is-response">
+              <p>It was really hard. We stand for taste as a company, so it has to be really good. You can&rsquo;t afford the typical startup thing of, oh, let&rsquo;s just ship something and then iterate over time. And we can&rsquo;t be so opinionated that we represent one taste and turn off most people, but we can&rsquo;t be so unopinionated that it looks like we don&rsquo;t have taste.</p>
+              <p>The one-liner is I wanted it to feel like a lab meets gallery. Our customers are researchers or engineers, so it has to feel like a very technical brand. Things like the thin lines, and there&rsquo;s always this little decoding parentheses thing, and the glitches sometimes that we have intentionally, that almost feel like you&rsquo;re in this old school, analog type lab.</p>
+              <p>The gallery part comes alive in these windows to show different styles. Also it&rsquo;s where we opted for a brand that has very clean base colors. It&rsquo;s not exactly black, it&rsquo;s this really dark charcoal. And it&rsquo;s not white-white, it&rsquo;s a slight off-white. Then we wanted to leave a lot of space to add color and style in specific moments.</p>
+              <p>By the way, I&rsquo;m still not 100% happy with it. We have to keep pushing the bar of what we consider good.</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>Everyone is sick of the word taste. Why name the company Taste?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Thais</span>
+            <div class="cc-qa-body is-response">
+              <p>I named the company over a year and a half ago. So it was before the word popped off. I also considered other names, like Subjective or Caliber. But at the end of the day, Taste really did represent what we were trying to do. It&rsquo;s judgment and being able to choose things. I knew it was going to ruffle some feathers, but I think it did cut through the noise.</p>
+              <p>We saw this at our <a href="https://x.com/thaiscbranco_/status/2066912871649574945" target="_blank" rel="noopener">launch</a>, which went so viral. There were so many opinions. Every time I&rsquo;m at a dinner, it becomes a hot topic of conversation. Half the people are like, you can&rsquo;t solve this. The other half are like, it&rsquo;s already solved. And I love that, because I think it means it matters.</p>
+            </div>
+          </div>
+
+          <div id="dont-be-in-the-middle" class="scroll-anchor"></div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>What would you tell founders who know brand matters but don&rsquo;t consider it their core competency?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Thais</span>
+            <div class="cc-qa-body is-response">
+              <p>The role of the founder is being this soul of the company. So even if you&rsquo;re not a design founder, having the clarity of who you are as a company, why you exist, and these principles of what you stand for, is the most important thing. If you don&rsquo;t have clarity about who you are, it&rsquo;s going to show up in your brand as something that&rsquo;s either cliche or bland, or that&rsquo;s going to feel a little soulless.</p>
+              <p>I notice a lot of people in SF that very actively choose to opt out, and their website almost feels like this very basic, white, Times New Roman, but it is intentional. The bad thing is when it doesn&rsquo;t feel intentional. So you land on this cliche, bland, forgettable thing. Don&rsquo;t be in the middle.</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>Many of the companies we see are B2B, but that doesn&rsquo;t excuse anyone from caring about brand. Would you agree?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Thais</span>
+            <div class="cc-qa-body is-response">
+              <p>Exactly. It&rsquo;s even easier to stand out, because most people aren&rsquo;t even trying. <a href="https://www.primeintellect.ai" target="_blank" rel="noopener">Prime Intellect</a>, love their brand. <a href="https://ramp.com" target="_blank" rel="noopener">Ramp</a>, I think, has an incredibly strong brand and very consistent execution of design, but they constantly push their branding in these fun ways. <a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a>, too. They <a href="https://vercel.com/font" target="_blank" rel="noopener">made a font</a>. They didn&rsquo;t have to do that, but they did.</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p><a href="https://www.nyc.gov/assets/globalpartners/downloads/pdf/Sao%20Paulo_CleanCityAct.pdf" target="_blank" rel="noopener">S&atilde;o Paulo banned billboards in 2007</a>, which is interesting given your iconic billboard for <a href="https://exa.ai" target="_blank" rel="noopener">Exa</a>. Did growing up without them push you to make really good ones?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Thais</span>
+            <div class="cc-qa-body is-response">
+              <p>I do think billboards can be such a good brand tool. A lot of CFOs or founders would be like, oh, but you can&rsquo;t measure the ROI. Which, don&rsquo;t get me wrong. But if well done, it makes such a difference. Especially if your audience is in a concentrated place. If you&rsquo;re in New York and marketing to consumers, or if you&rsquo;re in SF and marketing B2B, it makes total sense. It can really carry through your brand, especially if you engineer it to go viral.</p>
+            </div>
+          </div>
+
+          <figure class="cc-figure is-small">
+            <img class="cc-plate-img" src="images/exa-billboard.jpg" alt="Exa&rsquo;s blue billboard reading 10 to the 18 is greater than 10 to the 100, exa.ai, seen through power lines" width="800" height="896" loading="lazy" decoding="async" />
+          </figure>
+
+          <div id="hiring-for-obsession" class="scroll-anchor"></div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>You&rsquo;re a solo founder, and Taste has doubled to 40 people in a year&rsquo;s time. How do you keep the culture as you scale?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Thais</span>
+            <div class="cc-qa-body is-response">
+              <p>Over 50% of the team came inbound. It&rsquo;s people that self-selected to the problem. If you can find people that obsess over the problem and that like working with each other and collaborating, that&rsquo;s where magic happens. So screening for low ego as well is something I really try to seek. This is going to be very hard. No one&rsquo;s going to have the right answer at first.</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>Who are you hiring for?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Thais</span>
+            <div class="cc-qa-body is-response">
+              <p>Anyone in the audience, everything. But right now there&rsquo;s two roles I&rsquo;m very excited about. We&rsquo;re trying to bring on another <a href="https://tastelabs.com/careers" target="_blank" rel="noopener">senior designer</a>, someone that also is excited about this meta problem of design. We also have a role that is a <a href="https://tastelabs.com/careers" target="_blank" rel="noopener">design research engineer</a>, which I joke is basically unicorn hunting. <a href="https://www.linkedin.com/in/elianagelman/" target="_blank" rel="noopener">Eliana</a> on our team is that person. She comes from a background in CS and HCI and is a designer. It does take this very polymath type brain of understanding the world of model training and engineering and also design.</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>Are there red or green flags you look for in a designer&rsquo;s portfolio?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Thais</span>
+            <div class="cc-qa-body is-response">
+              <p>Someone that is opinionated, but not so opinionated that they become unable to shape-shift into the brand that they&rsquo;re a part of now. Their personal style can&rsquo;t be stronger than the brand. They need to have seen a lot. They need to have done a lot in terms of brand and product design. I love people that also come from designing things in the physical world, like fashion or physical goods.</p>
+            </div>
+          </div>
+
+          <div id="rapid-fire" class="scroll-anchor"></div>
+
+          <h2 class="cc-hot-takes-title" style="margin: 32px 0 4px">Rapid fire</h2>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>Where do you go when you&rsquo;re stuck and looking for inspiration?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Thais</span>
+            <div class="cc-qa-body is-response">
+              <p>Online, I love <a href="https://www.are.na" target="_blank" rel="noopener">Are.na</a>. I think <a href="https://www.pinterest.com" target="_blank" rel="noopener">Pinterest</a>, if prompted well, can still have really interesting references. In New York I used to just walk around and go into different stores. I get a little bit less of that in SF, but there&rsquo;s this <a href="https://stoutbooks.com" target="_blank" rel="noopener">design bookstore in Jackson Square</a> that I love going to on weekends.</p>
+            </div>
+          </div>
+
+          <figure class="cc-figure">
+            <img class="cc-plate-img" src="images/jackson-square-bookstore.jpg" alt="A line of people outside a bookstore with tall arched windows in Jackson Square, San Francisco" width="842" height="555" loading="lazy" decoding="async" />
+          </figure>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>What&rsquo;s your favorite brand outside of B2B?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Thais</span>
+            <div class="cc-qa-body is-response">
+              <p>I love <a href="https://www.loewe.com" target="_blank" rel="noopener">Loewe</a>. I love how they have such classical elements, very chic and elevated, but also so playful. I got one as a gift, I think it was a <a href="https://www.perfumesloewe.com/int/en_US/home-scents/tomato-leaves/tomato-leaves-candle-LWCandleTomatoLeaves.html" target="_blank" rel="noopener">tomato candle</a>, and the box itself is so beautiful, I want to keep it.</p>
+            </div>
+          </div>
+
+          <figure class="cc-figure is-small">
+            <img class="cc-plate-img" src="images/loewe-tomato-candle.jpg" alt="Loewe&rsquo;s red Tomato Leaves candle beside its red box printed with tomatoes and leaves" width="861" height="708" loading="lazy" decoding="async" />
+          </figure>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>What sources have influenced your own taste?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Thais</span>
+            <div class="cc-qa-body is-response">
+              <p>My brother. He has impeccable music taste, which I do not claim to have, but he pushes it.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </main>
+
+
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('cc-sidebar');
+      var indicator = document.getElementById('cc-track-indicator');
+      var links = Array.prototype.slice.call(document.querySelectorAll('.cc-sidebar-link'));
+      if (!sidebar || !indicator || !links.length) return;
+
+      setTimeout(function () { sidebar.classList.add('is-visible'); }, 180);
+
+      links.forEach(function (link, idx) {
+        link.addEventListener('click', function () {
+          var id = link.getAttribute('data-target');
+          var el = document.getElementById(id);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+          setActive(idx);
+        });
+      });
+
+
+      function setActive(idx) {
+        links.forEach(function (l, i) { l.classList.toggle('is-active', i === idx); });
+        var activeLink = links[idx];
+        var linksBox = document.getElementById('cc-sidebar-links');
+        if (!activeLink || !linksBox) return;
+        var top = activeLink.getBoundingClientRect().top - linksBox.getBoundingClientRect().top;
+        indicator.style.top = top + 'px';
+        indicator.style.height = activeLink.getBoundingClientRect().height + 'px';
+      }
+
+
+      function update() {
+        var activeIdx = 0;
+        for (var i = links.length - 1; i >= 0; i--) {
+          var el = document.getElementById(links[i].getAttribute('data-target'));
+          if (el && el.getBoundingClientRect().top <= 130) { activeIdx = i; break; }
+        }
+        if (window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 4) activeIdx = links.length - 1;
+        setActive(activeIdx);
+      }
+
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+  </script>
+  <script src="../../share-quote.js?v=d66940bf"></script>
+  <script>
+    (function () {
+      if (!window.matchMedia || !window.matchMedia('(hover: none)').matches) return;
+      Array.prototype.forEach.call(document.querySelectorAll('.cc-highlight'), function (el) {
+        el.addEventListener('click', function () { el.classList.toggle('is-on'); });
+      });
+    })();
+  </script>
+  <script src="../../assets/listen.js?v=229272e2"></script>
+  <script src="../../assets/topline.js?v=6977ae48"></script>
+</body>
+</html>

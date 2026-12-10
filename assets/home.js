@@ -37,9 +37,11 @@
   }
 
   // One row style for everything
+  // Each interview row keeps its guest's print colour (the colour of their portrait), counted as in topline.js
+  const GUEST_INK = ["pink", "yellow", "blue-print", "orange-print", "green", "lilac", "red", "sky"];
   // Writing and Community use the same list as Interviews: big numbers in print colours, the title, who and what, a picture
   const rows = (items, id = "") => `<section class="interviews"${id ? ` id="${id}"` : ""}><ul class="list spines v-contents show">${items.map((x, i) => `
-    <li class="row" style="--i:${i}"><a${x.soon ? ' class="soon" aria-disabled="true" tabindex="-1"' : ` href="${x.url}"`}${x.ext ? ' target="_blank" rel="noopener"' : ""}>
+    <li class="row" style="--i:${i}${x.g ? `;--g:var(--cc-${x.g})${x.g === "yellow" ? ";--gt:#A98B00" : x.g === "sky" ? ";--gt:#3B88B8" : `;--gt:var(--cc-${x.g})`}` : ""}"><a${x.soon ? ' class="soon" aria-disabled="true" tabindex="-1"' : ` href="${x.url}"`}${x.ext ? ' target="_blank" rel="noopener"' : ""}>
       <img class="ph" src="${x.img}" alt="" width="56" height="56" loading="lazy" />
       <span class="sp-label" aria-hidden="true"><b>${String(items.length - i).padStart(2, "0")}</b></span>
       <span class="sp-open">
@@ -49,7 +51,7 @@
       </span>
     </a></li>`).join("")}</ul></section>`;
   // A page can bring its own rows (Writing, Community) and keep the same frame, pictures and type as Interviews
-  const listHTML = () => window.PAGE ? rows(PAGE.items, "interviews") : rows(CC.interviews.map(x => ({ url: x.url, img: PORTS[x.slug], title: x.headline, line1: x.name, line2: x.role, accent: x.company, date: x.date, soon: x.soon })), "interviews");
+  const listHTML = () => window.PAGE ? rows(PAGE.items, "interviews") : rows(CC.interviews.map((x, i) => ({ g: GUEST_INK[((i + 15 - CC.interviews.length) % 8 + 8) % 8], url: x.url, img: PORTS[x.slug], title: x.headline, line1: x.name, line2: x.role, accent: x.company, date: x.date, soon: x.soon })), "interviews");
   const page = document.getElementById("page"), peek = document.getElementById("peek");
   // Phones, and the Interviews / Writing / Community pages at any size, get one drifting ribbon of pictures across the top instead of the side rails
   const isMobile = () => matchMedia("(max-width: 720px)").matches;

@@ -5,11 +5,14 @@
 
   // Each guest keeps one of the eight print colours, in interview order (the same order as the home list and the films).
   // On an interview page it becomes --guest, which colours that interview's highlighted lines.
-  var GUESTS = ["surya", "steve-ruiz", "jacob-thornton", "mihika-kapoor", "adam-ho", "liz-dorman", "colin-daymond-hanna", "noah-kerner",
+  // Colours were set when there were 15 guests (Surya pink). A new guest goes on top of the list and takes the colour
+  // before the newest one, so nobody else's colour (or their printed portrait) changes.
+  var GUESTS = ["thais-castello-branco", "surya", "steve-ruiz", "jacob-thornton", "mihika-kapoor", "adam-ho", "liz-dorman", "colin-daymond-hanna", "noah-kerner",
     "diego-segura", "quinten-farmer", "paul-jun", "ben-and-zubin-raindrop", "nir-zicherman", "stephen-haney", "dylan-babbs"];
   var PRINT = ["pink", "yellow", "blue-print", "orange-print", "green", "lilac", "red", "sky"];
   var m = location.pathname.match(/\/interviews\/([^\/]+)/), slug = m && (m[1] === "ben-hylak" ? "ben-and-zubin-raindrop" : m[1]);
   var gi = slug ? GUESTS.indexOf(slug) : -1;
+  if (gi > -1) gi = ((gi + 15 - GUESTS.length) % 8 + 8) % 8;
   if (gi > -1) document.documentElement.style.setProperty("--guest", "var(--cc-" + PRINT[gi % 8] + ")");
   var HEX = ["#F37DB6", "#F6DE3D", "#4A8FE7", "#F39B47", "#43B86E", "#B99AE8", "#EF5B3E", "#9FD3F2"];
 
