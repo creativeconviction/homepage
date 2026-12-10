@@ -7,7 +7,7 @@
   // On an interview page it becomes --guest, which colours that interview's highlighted lines.
   // Colours were set when there were 15 guests (Surya pink). A new guest goes on top of the list and takes the colour
   // before the newest one, so nobody else's colour (or their printed portrait) changes.
-  var GUESTS = ["thais-castello-branco", "surya", "steve-ruiz", "jacob-thornton", "mihika-kapoor", "adam-ho", "liz-dorman", "colin-daymond-hanna", "noah-kerner",
+  var GUESTS = ["kelin-carolyn-zhang", "surya", "steve-ruiz", "jacob-thornton", "mihika-kapoor", "adam-ho", "liz-dorman", "colin-daymond-hanna", "noah-kerner",
     "diego-segura", "quinten-farmer", "paul-jun", "ben-and-zubin-raindrop", "nir-zicherman", "stephen-haney", "dylan-babbs"];
   var PRINT = ["pink", "yellow", "blue-print", "orange-print", "green", "lilac", "red", "sky"];
   var m = location.pathname.match(/\/interviews\/([^\/]+)/), slug = m && (m[1] === "ben-hylak" ? "ben-and-zubin-raindrop" : m[1]);

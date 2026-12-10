@@ -17,10 +17,10 @@
     c.style.transform = `translate(${(Math.random() - .5) * innerWidth * .9}px, ${(Math.random() - .5) * innerHeight * .8}px) rotate(${(Math.random() - .5) * 80}deg) scale(${.4 + Math.random() * 1.3})`;
   });
 
-  // The list, one row per guest in their print colour: on a wide screen a magazine contents page (big coloured numbers, titles, faces);
+  // The list, one row per guest in their print colour (counted as in topline.js, so the number matches the portrait): on a wide screen a magazine contents page (big coloured numbers, titles, faces);
   // on a phone stacked colour bands. Each face from the opening lands in its row.
   main.innerHTML = `<section class="interviews" id="interviews"><ul class="list spines v-contents" id="list">${CC.interviews.map((x, i) => `
-    <li class="row" style="--i:${i}"><a${x.soon ? ' class="soon" aria-disabled="true" tabindex="-1"' : ` href="${x.url}"`}>
+    <li class="row" style="--i:${i};${(g => `--g:var(--cc-${g})${g === "yellow" ? ";--gt:#A98B00" : g === "sky" ? ";--gt:#3B88B8" : `;--gt:var(--cc-${g})`}`)(["pink", "yellow", "blue-print", "orange-print", "green", "lilac", "red", "sky"][((i + 15 - CC.interviews.length) % 8 + 8) % 8])}"><a${x.soon ? ' class="soon" aria-disabled="true" tabindex="-1"' : ` href="${x.url}"`}>
       <img class="ph" src="${PORTS[x.slug]}" alt="" width="56" height="56" data-slug="${x.slug}" />
       <span class="sp-label" aria-hidden="true"><b>${String(CC.interviews.length - i).padStart(2, "0")}</b>${esc(x.name)}</span>
       <span class="sp-open">

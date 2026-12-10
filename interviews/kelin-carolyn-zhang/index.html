@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../../favicon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png" />
+  <script>document.documentElement.setAttribute("data-bg","paper")</script>
+
+  <link rel="stylesheet" href="../../assets/topline.css?v=2cd72850" />
+  <title>Kelin Carolyn Zhang &mdash; Creative Conviction</title>
+  <meta name="cc-person" content="Kelin Carolyn Zhang">
+  <meta name="cc-role" content="Founder, tenderworld">
+  <meta name="description" content="Small slices of me. An interview with Kelin Carolyn Zhang, founder of tenderworld and co-creator of Poetry Camera." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Creative Conviction" />
+  <meta property="og:title" content="Kelin Carolyn Zhang &mdash; Small slices of me" />
+  <meta property="og:description" content="Small slices of me. An interview with Kelin Carolyn Zhang, founder of tenderworld and co-creator of Poetry Camera." />
+  <meta property="og:url" content="https://creativeconviction.ai/interviews/kelin-carolyn-zhang/" />
+  <meta property="og:image" content="https://creativeconviction.ai/interviews/images/kelin-carolyn-zhang.jpg?v=ink1" />
+  <meta property="og:image:width" content="546" />
+  <meta property="og:image:height" content="546" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://creativeconviction.ai/interviews/images/kelin-carolyn-zhang.jpg?v=ink1" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Inter:wght@400..700&display=swap" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --cc-magenta:   #D8016A;
+      --cc-orange:    #FF6514;
+      --cc-blue:      #1A0AE6;
+      --cc-indigo:    #361C76;
+      --cc-magenta-tint: #FBE0EC;
+
+      --cc-paper:        #F1EFEA;
+      --cc-paper-soft:   #EAE6DE;
+      --cc-white:        #F8F6F2;
+
+      --cc-ink:    #161514;
+      --cc-ink-2:  #33302C;
+      --cc-ink-3:  #6E6A63;
+      --cc-ink-4:  #9D978D;
+      --cc-rule:        #D6D0C5;
+      --cc-rule-soft:   #E3DED4;
+
+      --fg-1: var(--cc-ink);
+      --fg-2: var(--cc-ink-2);
+      --fg-3: var(--cc-ink-3);
+
+      --font-serif: "EB Garamond", "Iowan Old Style", Charter, Georgia, serif;
+      --font-sans:  "Inter", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+      --ease: cubic-bezier(.2,.6,.2,1);
+      --dur-1: 120ms;
+      --dur-2: 220ms;
+
+      --sidebar-w: 220px;
+    }
+
+    body {
+      background: var(--cc-paper);
+      color: var(--fg-1);
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      min-height: 100vh;
+    }
+
+    a { color: var(--cc-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; transition: text-decoration-thickness var(--dur-1) var(--ease); }
+    a:hover { text-decoration-thickness: 2px; }
+    em { font-style: normal; }
+
+    .cc-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 40px 80px;
+    }
+    .cc-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-bottom: 22px;
+      margin-bottom: 64px;
+    }
+    .cc-mark {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--cc-ink);
+      text-decoration: none;
+      line-height: 1;
+    }
+    .cc-mark em { font-style: italic; color: var(--cc-magenta); font-family: var(--font-serif); }
+    .cc-nav { display: flex; gap: 28px; }
+    .cc-nav-link {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      color: var(--fg-2);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      transition: color var(--dur-1) var(--ease), text-decoration-thickness var(--dur-1) var(--ease);
+    }
+    .cc-nav-link:hover { color: var(--cc-ink); text-decoration-thickness: 2px; }
+    .cc-nav-link--subscribe { color: var(--cc-magenta); }
+    .cc-nav-link--subscribe:hover { color: var(--cc-magenta); }
+
+    .cc-article-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      align-items: start;
+    }
+    @media (min-width: 1060px) {
+      .cc-article-layout {
+        grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+        gap: 56px;
+      }
+    }
+
+    .cc-sidebar { display: none; }
+    @media (min-width: 1060px) {
+      .cc-sidebar {
+        display: block;
+        position: sticky;
+        top: 40px;
+        align-self: start;
+        opacity: 0;
+        transform: translateX(-8px);
+        transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+      }
+    }
+    .cc-sidebar.is-visible { opacity: 1; transform: translateX(0); }
+
+    .cc-sidebar-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--fg-3);
+      margin-bottom: 18px;
+    }
+
+    .cc-sidebar-nav { display: flex; align-items: flex-start; gap: 14px; }
+    .cc-sidebar-track {
+      position: relative;
+      width: 1px;
+      flex-shrink: 0;
+      align-self: stretch;
+      background: var(--cc-rule-soft);
+    }
+    .cc-sidebar-track-indicator {
+      position: absolute;
+      width: 100%;
+      background: var(--cc-ink);
+      height: 14px; top: 0;
+      transition: top 0.22s var(--ease), height 0.12s var(--ease);
+    }
+
+    .cc-sidebar-links { display: flex; flex-direction: column; gap: 4px; }
+    .cc-sidebar-link {
+      background: none; border: none; cursor: pointer; padding: 2px 0;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--fg-3);
+      text-align: left;
+      transition: color var(--dur-1) var(--ease);
+    }
+    .cc-sidebar-link:hover { color: var(--cc-ink); }
+    .cc-sidebar-link.is-active { color: var(--cc-ink); font-weight: 500; }
+
+    .cc-article { max-width: 640px; margin: 0 auto; }
+    @media (min-width: 1060px) { .cc-article { margin: 0; } }
+
+    .cc-article-header { margin-bottom: 56px; }
+    .cc-article-thumb {
+      display: block;
+      width: 168px;
+      height: 168px;
+      object-fit: cover;
+      margin: 0 0 28px;
+    }
+    .cc-article-eyebrow {
+      margin: 0 0 14px;
+      line-height: 1.5;
+      font-family: var(--font-sans);
+      font-style: normal;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      color: var(--fg-3);
+    }
+    .cc-article-title {
+      font-family: var(--font-serif);
+      font-size: clamp(34px, 4.4vw, 48px);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--cc-ink);
+      margin: 0 0 14px;
+    }
+    .cc-article-title em { font-style: normal; }
+    .cc-article-date {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--fg-3);
+      letter-spacing: 0.02em;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .cc-article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 32px;
+    }
+    .cc-article-meta span { color: var(--fg-3); }
+    .cc-article-substack {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      line-height: 1.5;
+      margin: 0;
+    }
+    .cc-article-substack a.cc-highlight {
+      color: var(--cc-ink);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .cc-article-substack a.cc-highlight:hover { background: var(--cc-magenta-tint); color: var(--cc-magenta); }
+
+    .cc-article-dek {
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--fg-2);
+      margin: 32px 0 56px;
+    }
+    .cc-article-dek p + p { margin-top: 16px; }
+    .cc-article-dek a { color: inherit; }
+    .cc-dek-disclosure { font-size: 15px; color: var(--fg-3); }
+    .cc-article-dek ul { margin: 12px 0 0 22px; padding: 0; }
+    .cc-article-dek li + li { margin-top: 8px; }
+    .cc-article-dek ul + p { margin-top: 16px; }
+
+    .cc-plate {
+      display: flex;
+      align-items: stretch;
+      margin: 34px 0;
+    }
+    .cc-plate-tab {
+      flex: 0 0 62px;
+      background: var(--cc-paper-soft, #EAE6DE);
+      border-radius: 16px 0 0 16px;
+      margin-right: -10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 18px 0;
+    }
+    .cc-plate-label {
+      writing-mode: vertical-rl;
+      text-orientation: sideways;
+      transform: rotate(180deg);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      color: var(--fg-3);
+      white-space: nowrap;
+    }
+    .cc-plate-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-width: 0;
+      border: 6px solid #121111;
+      border-radius: 0;
+    }
+    .cc-plate.is-portrait {
+      justify-content: center;
+      padding-left: 10px;   /* offsets the tab so the photo centres on the text column */
+    }
+    .cc-plate.is-portrait .cc-plate-img { width: 50%; }
+
+
+    .cc-section-banner {
+      display: inline-block;
+      align-self: flex-start;
+      margin: 0 0 0 -41px;
+      padding: 9px 20px 9px 41px;
+      background: var(--cc-paper-soft, #EAE6DE);
+      border-left: 3px solid var(--cc-rule);
+      border-radius: 0 6px 6px 0;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      color: var(--fg-3);
+    }
+
+    .scroll-anchor { scroll-margin-top: 48px; }
+
+    .cc-qa-list { display: flex; flex-direction: column; gap: 28px; margin-bottom: 80px; }
+    .cc-qa { display: grid; grid-template-columns: 56px 1fr; gap: 0 16px; align-items: start; }
+    .cc-speaker {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding-top: 6px;
+      line-height: 1.3;
+    }
+    .cc-speaker.is-interviewer { color: var(--fg-3); }
+    .cc-speaker.is-guest { color: var(--cc-ink); }
+
+    .cc-qa-body {
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--fg-2);
+    }
+    .cc-qa-body p { margin-bottom: 14px; }
+    .cc-qa-body p:last-child { margin-bottom: 0; }
+    .cc-qa-body em { font-style: normal; }
+    .cc-qa-body.is-question { color: var(--cc-ink); font-weight: 500; }
+    .cc-qa-body.is-response { font-weight: 400; }
+    .cc-qa-body a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+    .cc-highlight {
+      background: rgba(22, 21, 20, .06);
+      color: var(--cc-ink);
+      padding: 1px 4px;
+      transition: background var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
+      cursor: default;
+    }
+    .cc-highlight:hover { background: var(--cc-magenta-tint); color: var(--cc-magenta); }
+    .cc-highlight.is-on { background: var(--cc-magenta-tint); color: var(--cc-magenta); }
+
+    .cc-refs { padding-top: 32px; }
+    .cc-refs-list { list-style: disc; margin: 18px 0 0; padding: 0 0 0 22px; }
+    .cc-refs-list li { padding: 4px 0; font-size: 15px; line-height: 1.5; }
+    .cc-refs-list li span { color: var(--cc-ink, #161514); }
+    .cc-refs-list li span::after { content: ":"; }
+    .cc-refs-list li a { margin-left: 4px; color: inherit; opacity: .75; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
+    .cc-refs-list li a:hover { opacity: 1; color: var(--cc-magenta); }
+    .cc-hot-takes { padding-top: 32px; }
+    .cc-hot-takes-title {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--cc-ink);
+      margin: 0 0 32px;
+    }
+    .cc-hot-takes-list { display: flex; flex-direction: column; gap: 32px; }
+    .cc-hot-take { display: grid; grid-template-columns: 56px 1fr; gap: 0 16px; align-items: start; }
+    .cc-hot-take-num {
+      font-family: var(--font-serif);
+      font-style: normal;
+      font-size: 17px;
+      color: var(--fg-3);
+      padding-top: 4px;
+    }
+    .cc-hot-take-q {
+      font-family: var(--font-sans);
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--cc-ink);
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+    .cc-hot-take-a {
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--fg-2);
+    }
+    .cc-hot-take-a p { margin-bottom: 12px; }
+    .cc-hot-take-a p:last-child { margin-bottom: 0; }
+    .cc-hot-take-a a { color: inherit; }
+
+    .cc-footer { padding: 48px 0 32px; margin-top: 96px; }
+    .cc-footer-meta {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--fg-3);
+      letter-spacing: 0.02em;
+    }
+
+    @media (max-width: 640px) {
+      .cc-shell { padding: 24px 24px 64px; }
+      .cc-header { margin-bottom: 48px; }
+      .cc-article-header { margin-bottom: 40px; }
+      .cc-qa { grid-template-columns: 1fr; gap: 6px; }
+      .cc-speaker { padding-top: 0; }
+      .cc-speaker:empty { display: none; }
+      .cc-hot-take { grid-template-columns: 1fr; gap: 6px; }
+      .cc-hot-take-num { padding-top: 0; }
+      .cc-plate { margin-left: 0; flex-direction: column; }
+      .cc-plate-tab {
+        flex: none;
+        background: none;
+        border-radius: 0;
+        margin: 0 0 7px;
+        padding: 0;
+        align-items: flex-start;
+      }
+      .cc-plate-label {
+        writing-mode: horizontal-tb;
+        text-orientation: mixed;
+        transform: none;
+        font-size: 12px;
+      }
+      .cc-plate-img { border-width: 5px; }
+      .cc-section-banner { margin: 0; padding: 8px 14px; font-size: 12px; }
+      .cc-plate.is-portrait { padding-left: 0; }
+      .cc-plate.is-portrait .cc-plate-img { width: 65%; }
+    
+      /* header: consistent across the site on mobile */
+      .cc-header {
+        position: sticky;
+        top: 0;
+        background: var(--cc-paper);
+        z-index: 10;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 14px 0 12px;
+        margin-bottom: 32px;
+        border-bottom: none;
+      }
+      .cc-mark { font-size: 20px; white-space: nowrap; }
+      .cc-nav { gap: 14px; }
+      .cc-nav-link { font-size: 13px; text-decoration: none; }
+}
+    /* very narrow phones: keep the wordmark on one line */
+    @media (max-width: 400px) {
+      .cc-mark { font-size: 18px; }
+      .cc-nav { gap: 11px; }
+      .cc-nav-link { font-size: 12px; }
+    }
+    .cc-embed { margin: 34px 0; }
+    .cc-embed .twitter-tweet { margin-left: auto; margin-right: auto; }
+    .cc-figure { margin: 34px 0; }
+    .cc-figure .cc-plate-img { width: 100%; height: auto; border-color: #1F1C18; border-width: 4px; }
+    @media (max-width: 640px) { .cc-figure .cc-plate-img { border-width: 3px; } }
+    .cc-figure figcaption {
+      margin-top: 10px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--fg-3);
+    }
+    .cc-figure.is-small { width: 60%; margin-left: auto; margin-right: auto; }
+    @media (max-width: 640px) { .cc-figure.is-small { width: 80%; } }
+    .cc-figure-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .cc-figure-pair .cc-plate-img { width: 100%; height: auto; }
+    .cc-figure-label { display: block; color: var(--fg-2); font-weight: 500; }
+    .cc-figure-note { display: block; margin-top: 2px; }
+  </style>
+  <link rel="stylesheet" href="../../assets/cursor.css?v=edf361c7" />
+  <link rel="stylesheet" href="../../assets/listen.css?v=76ebd210" />
+</head>
+
+<body class="has-top">
+  <div class="cc-shell">
+  <div class="cc-top" id="topline">
+    <button class="cc-index-btn" type="button" aria-expanded="false" aria-controls="cc-index-menu"><i aria-hidden="true"></i>Contents</button>
+    <a class="cc-top-mark" href="../../#interviews">Creative <em>Conviction</em></a>
+    <div class="cc-right">
+      <a class="cc-act cc-top-sub" href="https://creativeconvictionpress.substack.com/" target="_blank" rel="noopener">Subscribe</a>
+    </div>
+    <div class="cc-index-menu" id="cc-index-menu" role="navigation" aria-label="Site" hidden>
+      <div class="cc-index-list">
+        <a href="../../#interviews"><span>Interviews</span></a>
+        <a href="../../writing/"><span>Writing</span></a>
+        <a href="../../community/"><span>Community</span></a>
+        <a href="../../#library"><span>Library</span></a>
+        <a href="../../about/"><span>About</span></a>
+      </div>
+    </div>
+  </div>
+
+    <div class="cc-article-layout">
+
+      <aside class="cc-sidebar" id="cc-sidebar">
+        <div class="cc-sidebar-eyebrow">Contents</div>
+        <div class="cc-sidebar-nav">
+          <div class="cc-sidebar-track">
+            <div class="cc-sidebar-track-indicator" id="cc-track-indicator"></div>
+          </div>
+          <div class="cc-sidebar-links" id="cc-sidebar-links">
+            <button class="cc-sidebar-link is-active" data-target="post-agi-job">A post-AGI job</button>
+            <button class="cc-sidebar-link" data-target="teaching-software">Teaching software after AI</button>
+            <button class="cc-sidebar-link" data-target="shape-vs-consequences">Shape vs. consequences</button>
+            <button class="cc-sidebar-link" data-target="camera-with-a-voice">A camera with a voice</button>
+            <button class="cc-sidebar-link" data-target="software-to-hardware">From software to hardware</button>
+            <button class="cc-sidebar-link" data-target="shenzhen-and-heritage">Shenzhen and heritage</button>
+            <button class="cc-sidebar-link" data-target="what-wont-let-go">What won&rsquo;t let go</button>
+            <button class="cc-sidebar-link" data-target="how-much-time">How much time we have</button>
+            <button class="cc-sidebar-link" data-target="rapid-fire">Rapid fire</button>
+            <button class="cc-sidebar-link" data-target="links">Links</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="cc-article">
+
+        <div class="cc-article-header">
+          <img class="cc-article-thumb" src="../images/kelin-carolyn-zhang.jpg?v=ink1" alt="" width="168" height="168" />
+          <p class="cc-article-eyebrow">An interview with Kelin Carolyn Zhang<span class="cc-eb-c">,</span><br class="cc-eb-br"> Founder of tenderworld</p>
+          <h1 class="cc-article-title">Small slices of me</h1>
+          <p class="cc-article-substack cc-article-meta"><a href="https://creativeconvictionpress.substack.com/" target="_blank" rel="noopener" class="cc-highlight">Substack version</a><span>Recorded Oct 2026</span><span>Published Dec 2026</span></p>
+        </div>
+
+        <div class="cc-article-dek">
+          <p><a href="https://kelin.online/" target="_blank" rel="noopener">Kelin Carolyn Zhang</a> is a designer who left software for hardware. She designed products at Ueno, Twitter, taught <a href="https://kelin.online/risd-ai-studio/" target="_blank" rel="noopener">a RISD course</a> on building software with AI before &ldquo;vibe coding&rdquo; was a thing, and co-created <a href="https://poetry.camera/" target="_blank" rel="noopener">Poetry Camera</a>, an instant camera that prints a poem instead of a photo. Today she splits her time between a studio in Williamsburg and the factories of Shenzhen, making cameras and lamps under one new name, <a href="https://tenderworld.co/" target="_blank" rel="noopener">tenderworld</a>.</p>
+          <p>We&rsquo;ve been fans of Kelin&rsquo;s ever since she <a href="https://x.com/kelin_online/status/1825575469934059754" target="_blank" rel="noopener">imported the viral Olympic Village muffins from Paris</a> for a pop-up in New York, and even more so after she shared her RISD syllabus while the impact of AI on design was still taking shape in 2024. So it was a treat to finally sit down with her, and to shoot photos in her studio she shares with other creative technologists in the city. This interview explores Kelin&rsquo;s creative philosophy, especially post-AGI, her humble learnings about building in hardware, and the journey to starting tenderworld.</p>
+          <p class="cc-dek-disclosure">P.S. Kelin is having a studio sale this Saturday, Dec 12, for some perfectly imperfect lamps that are up to 50% off :) Check it out <a href="https://x.com/kelin_online/status/2130418171622650295" target="_blank" rel="noopener">here</a>.</p>
+        </div>
+
+        <figure class="cc-figure">
+            <img class="cc-plate-img" src="images/studio-cameras-and-lamps.jpg" alt="Kelin standing in her dim studio behind a workbench of white Poetry Cameras and glowing stacking lamps" width="1536" height="1030" loading="lazy" decoding="async" />
+            <figcaption><span class="cc-figure-label">Kelin in her studio with Poetry Camera and the stacking lamps (Moonstone &amp; Autumn Moon). Photo shot on film.</span></figcaption>
+          </figure>
+
+        <div class="cc-qa-list">
+
+          <div id="post-agi-job" class="scroll-anchor"></div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>Who are you, and what&rsquo;s your story? You studied computer science, so what pulled you into design?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Kelin</span>
+            <div class="cc-qa-body is-response">
+              <p>I like to say now that I&rsquo;m making my own post-AGI job. I used to design software. I worked at design studios like <a href="https://techcrunch.com/2021/01/06/twitter-acquihires-creative-agency-ueno-to-help-design-new-products/" target="_blank" rel="noopener">Ueno</a>, at a political tech startup called Mobilize that did campaign organizing, and at big companies like Twitter. Twitter was my last full-time job. I worked there through the Elon Musk acquisition, and after that I was so done with working for anyone else.</p>
+              <p>It was one of the most ridiculous experiences of my career. Everyone got increasingly weird in the six months leading up to the acquisition, and after it closed it was like a hockey stick of weirdness. <span class="cc-highlight">It made me realize that the people who run the world really don&rsquo;t know any more than you or I.</span> That was very empowering. I thought, I should just do my own thing. I&rsquo;ve got what it takes too.</p>
+              <p>ChatGPT came out right around the time I left. Clearly, AI was going to be a big deal. Everything I knew about making software went out the window, because LLMs allowed for non-deterministic ways to interact with computers, and the computer can talk back to you now.</p>
+              <p>So I gave myself a one-year sabbatical to think about how people would be working five years from now. I figured designers, engineers and PMs would become much more hybrid, so I should start doing that now: learn to code again, build my own products, market them. After a year of doing that, I didn&rsquo;t want to stop and the sabbatical never ended.</p>
+            </div>
+          </div>
+
+          <figure class="cc-figure is-small">
+            <img class="cc-plate-img" src="images/williamsburg-studio.jpg" alt="Kelin in her studio wearing a lanyard, holding the pole of a tall yellow lamp" width="1030" height="1536" loading="lazy" decoding="async" />
+            <figcaption><span class="cc-figure-label">Kelin in her Williamsburg studio. Photo shot on film.</span></figcaption>
+          </figure>
+
+          <div id="teaching-software" class="scroll-anchor"></div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>The first time we became fans was seeing your syllabus for RISD. It was such a cool approach to teaching software. Tell us more about that experience.</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Kelin</span>
+            <div class="cc-qa-body is-response">
+              <p>That class was such a creative act for me. I was asked to teach digital product design in fall 2024, and I thought, it feels pointless to teach digital product design when AI is going to change the way we make software, so let me just teach students how to code with AI instead. This was before vibe coding was even coined as a term. It was a fun way to express my point of view on how software should be made outside the bounds of a traditional startup or company or job. One of my studio assistants now is actually a student from that class.</p>
+            </div>
+          </div>
+
+          <div id="shape-vs-consequences" class="scroll-anchor"></div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>You once wrote about letting go of the shape of your work to focus on its consequences. What did you mean?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Kelin</span>
+            <div class="cc-qa-body is-response">
+              <p>That came from my political tech work, which was really transformative for me as a designer. I&rsquo;d just come from a fancy design agency with big budgets where everything was so polished and beautiful. That polish was my understanding of design. Then I went into an environment with no time, money, or resources. We needed to build something that converted people into signing up for volunteer events so we could try to win an election, and you can&rsquo;t move the election date.</p>
+              <p>So I hyper-focused on conversion, and I made some really ugly-looking stuff because there wasn&rsquo;t time to make it look right and it just had to be effective. That was the complete opposite set of values from my design agency experience, and it helped me grow up as a maker: to focus on the end result rather than be high on my own supply, seeking status or approval for how good I was at something.</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>There&rsquo;s value in bad work. How do you think about bad starting versions as part of your process?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Kelin</span>
+            <div class="cc-qa-body is-response">
+              <p><span class="cc-highlight">I can always tell in my work when I&rsquo;m trying too hard to make something other people would approve of.</span> I&rsquo;m a recovering people pleaser. Poetry Camera was the first project of my sabbatical, and I truly did not care what the outcome was. I&rsquo;d never done hardware before and I just wanted to try. The first software prototype was literally me asking GPT-3.5 how to go from image to poem. It recommended all these outdated models, and I was copy-pasting and piecing everything together. I was just focused on whether I could make something exist at all.</p>
+            </div>
+          </div>
+
+          <figure class="cc-figure">
+            <img class="cc-plate-img" src="images/early-prototype-and-v4.jpg" alt="Kelin holding a cardboard Poetry Camera prototype labeled v4.1 next to the finished white and red camera" width="1200" height="742" loading="lazy" decoding="async" />
+            <figcaption><span class="cc-figure-label">An early Poetry Camera prototype next to version 4.0. Source: <a href="https://joinreboot.org/p/kelin-zhang" target="_blank" rel="noopener">Reboot</a></span></figcaption>
+          </figure>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Kelin</span>
+            <div class="cc-qa-body is-response">
+              <p>It was me and the models, which is part of why it was so bad. A human would have helped me figure it out much faster, but I was curious how far I could get, and I was too embarrassed to ask. I studied computer science in college and felt so bad at it that I decided I&rsquo;d be a designer instead. Coding made me feel really dumb, so being able to troubleshoot on my own with ChatGPT felt like freedom.</p>
+            </div>
+          </div>
+
+          <div id="camera-with-a-voice" class="scroll-anchor"></div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>What was your goal at the time? Learning, or selling something?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Kelin</span>
+            <div class="cc-qa-body is-response">
+              <p>Definitely not selling. People asked hundreds of times if they could buy a Poetry Camera before I even thought about making a version people could buy. Playing with ChatGPT, I knew tech was going to change forever, and coming off Twitter I felt a huge desire to make it on my own and see around the corner. I asked myself: if I were graduating college again, knowing ChatGPT exists and knowing nothing about how software is made, what would I want to follow?</p>
+              <p>What excited me was the idea of a programmable camera. It seems mundane now, but at the time I thought, whoa, what if a camera could capture something that isn&rsquo;t the photo? What if it could be synesthetic?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>How did you connect the dots to a camera whose output is a poem?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Kelin</span>
+            <div class="cc-qa-body is-response">
+              <p>The specific idea came from my friend <a href="https://ryancan.build/" target="_blank" rel="noopener">Ryan Mather</a>. It was day two of my sabbatical, we were DMing about AI art projects, and he said one he wanted to make was a poetry camera: you take a picture and it writes a poem about what it sees.</p>
+              <p>What captured my imagination was that a camera could subvert your expectations and have a voice of its own, the same way ChatGPT gave the computer a voice of its own. From there I thought, what if I could talk to the camera and it could write anything? An inanimate object becomes animate, kind of like in Beauty and the Beast. Photo to poem was just a starting point that people could easily understand.</p>
+            </div>
+          </div>
+
+          <figure class="cc-figure">
+            <img class="cc-plate-img" src="images/sequoia-talk.jpg" alt="Kelin and Ryan Mather presenting on stage in front of a screen showing Poetry Camera sketches" width="1200" height="675" loading="lazy" decoding="async" />
+            <figcaption><span class="cc-figure-label">Kelin and Ryan Mather giving a talk at Sequoia NYC. Source: <a href="https://joinreboot.org/p/kelin-zhang" target="_blank" rel="noopener">Reboot</a></span></figcaption>
+          </figure>
+
+          <figure class="cc-figure">
+            <img class="cc-plate-img" src="images/poetry-camera.jpg" alt="A white and red Poetry Camera hanging among blossoming branches" width="1000" height="500" loading="lazy" decoding="async" />
+            <figcaption><span class="cc-figure-label">Poetry Camera. Source: <a href="https://poetry.camera/" target="_blank" rel="noopener">poetry.camera</a></span></figcaption>
+          </figure>
+
+          <div id="software-to-hardware" class="scroll-anchor"></div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>Somebody recently tweeted that you&rsquo;re either AI-pilled or whimsy-maxxing, and you&rsquo;re somewhere in the middle. Walk us through the jump from software to hardware, which is in many ways its foil.</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Kelin</span>
+            <div class="cc-qa-body is-response">
+              <p>I didn&rsquo;t identify with having left software until maybe a year and a half ago. For the first two years I thought I&rsquo;d be designing AI interfaces. Hardware was just something I was curious about. In 2023 and 2024, AI coding wasn&rsquo;t taken seriously, so that was the thing I was gung-ho about. Then in 2025 everyone was doing it, and when everyone catches on to something, I&rsquo;m looking for the next thing that&rsquo;s different and interesting.</p>
+              <p>By the end of 2025, when I was fulfilling our first batch of Poetry Camera pre-orders, the models and harnesses had improved so much that I wasn&rsquo;t worried about the software at all. Claude Opus 4.5 had just dropped and really unlocked Claude Code for everyone. I could update the software in a day. I was focused on printing shipping labels and getting the cameras to stop having printer jams. We had a 50% failure rate on the cameras I was building, and it was terrifying.</p>
+            </div>
+          </div>
+
+          <figure class="cc-figure is-small">
+            <img class="cc-plate-img" src="images/assembling-cameras.jpg" alt="Kelin at a cluttered workbench assembling Poetry Cameras" width="1200" height="1600" loading="lazy" decoding="async" />
+            <figcaption><span class="cc-figure-label">Kelin assembling Poetry Cameras in the studio. Source: <a href="https://tenderworld.substack.com/p/poetry-cam-batch-2-we-almost-quit" target="_blank" rel="noopener">tenderworld Substack</a></span></figcaption>
+          </figure>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Kelin</span>
+            <div class="cc-qa-body is-response">
+              <p><span class="cc-highlight">That&rsquo;s when I realized that relative to hardware, software is just so easy to make now.</span> And this year, with engineers dictating to their computers what code the AI should write, that belief has only intensified. It&rsquo;s an emotionally trying path to stick to. It&rsquo;s not scalable the way software is, and it&rsquo;s so humbling.</p>
+            </div>
+          </div>
+
+          <figure class="cc-figure">
+            <img class="cc-plate-img" src="images/desk-with-lamp-prototypes.jpg" alt="A Poetry Camera on a desk surrounded by white and red stacking lamp prototypes" width="1536" height="1030" loading="lazy" decoding="async" />
+            <figcaption><span class="cc-figure-label">Poetry Camera alongside lamp prototypes on Kelin&rsquo;s desk. Photo shot on film.</span></figcaption>
+          </figure>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>Do you still scratch your software itch?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Kelin</span>
+            <div class="cc-qa-body is-response">
+              <p>I make software all the time, just not as my creative expression. I vibe-coded an inventory tracking app for the lamps I&rsquo;m producing. I&rsquo;m setting up an agent to monitor my 3D printers: it knows my inventory and what I&rsquo;m short on, so once a plate clears it decides what to print next and sends it to the printers. That&rsquo;s software automating the operations of everything I make.</p>
+              <p>Going back to shape versus consequences: the consequence I care about is bringing an idea in my head out into the real world. Software helps me do that more efficiently, but it&rsquo;s no longer the only surface on which I can express my creativity.</p>
+            </div>
+          </div>
+
+          <div id="shenzhen-and-heritage" class="scroll-anchor"></div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>You&rsquo;re based in New York but spend time in Shenzhen. How does where you spend time shape you and your creativity?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Kelin</span>
+            <div class="cc-qa-body is-response">
+              <p>Starting in January 2026, I began working with factories in China, and it&rsquo;s been completely life-changing. Some context: Kelin is my Chinese name. I was born in the US to parents from China, and I grew up speaking Chinglish at home. I never imagined I&rsquo;d be working in Chinese or with vendors in East Asia. When I visited China with family, I was shuttled around by the adults and regressed to being a little kid. This year was the first time I brought my fully formed adult brain there and tried to get work done.</p>
+              <p>In January we moved Poetry Camera production from me making it in New York to a factory in Shenzhen, and I spent six weeks setting that up. Then this summer, <a href="https://angelaloh.com" target="_blank" rel="noopener">Angela Loh</a> and I went to Shenzhen to source materials and iterate on the lamps. We make the lamps ourselves in New York, but we wanted to see what iterating could look like with access to the Shenzhen ecosystem: materials, expertise and assembly help we can&rsquo;t get in the US.</p>
+            </div>
+          </div>
+
+          <figure class="cc-figure">
+            <div class="cc-figure-pair">
+            <img class="cc-plate-img" style="aspect-ratio: 3 / 4; object-fit: cover" src="images/injection-molding-factory.jpg" alt="Rows of injection molding machines on a factory floor in Shenzhen" width="1200" height="1600" loading="lazy" decoding="async" />
+            <img class="cc-plate-img" style="aspect-ratio: 3 / 4; object-fit: cover" src="images/huaqiangbei-cables.jpg" alt="Bundles of cables hanging floor to ceiling at a stall in Huaqiangbei" width="912" height="1600" loading="lazy" decoding="async" />
+            </div>
+            <figcaption><span class="cc-figure-label">An injection molding factory visit in Shenzhen. Cables at Huaqiangbei, Shenzhen&rsquo;s electronics market. Source: <a href="https://tenderworld.substack.com/p/poetry-cam-batch-2-we-almost-quit" target="_blank" rel="noopener">tenderworld Substack</a></span></figcaption>
+          </figure>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>When we made a documentary in Shanghai, it was operationally the easiest thing we&rsquo;ve ever done. People were on top of it. What did you notice about how work gets done there?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Kelin</span>
+            <div class="cc-qa-body is-response">
+              <p>Everyone was eager to get things done and proud of how quickly they could do it. In Silicon Valley people talk about executing quickly, and with AI you can run a billion agents and ship so much software, but you can&rsquo;t do that in hardware. <span class="cc-highlight">In China you get much closer, because all the physical infrastructure is in place. Instead of fighting gravity, you&rsquo;re surrounded by people who just want to ship.</span></p>
+              <p>It was also a very personal journey. I got to develop a deeper, more well-rounded relationship with my heritage and understand more of what modern China is about. I work bilingually now. The factories have ChatGPT open all the time to translate documents, and I lean on it for technical terms, but I get really far with my ABC Chinese and I&rsquo;m always stretching my brain to express things in another language.</p>
+              <p>So much of making software has gotten easier that I want to challenge myself with physical things and with working in a different language. Both were maybe too hard to do on my own before, and AI lowered the barrier. And so much of manufacturing is about relationships. How can I make someone laugh in another language so I can build a relationship? That&rsquo;s something AI can&rsquo;t replicate. Learning to sweet-talk a factory boss into a last-minute favor is something I wouldn&rsquo;t even have considered doing in English.</p>
+            </div>
+          </div>
+
+          <figure class="cc-figure is-small">
+            <img class="cc-plate-img" src="images/steve-jobs-mannequin.jpg" alt="A selfie of Kelin next to a lifelike Steve Jobs mannequin wearing a black turtleneck and a name badge" width="1200" height="1600" loading="lazy" decoding="async" />
+            <figcaption><span class="cc-figure-label">&ldquo;Me with an uncanny Steve Jobs mannequin.&rdquo; Source: <a href="https://tenderworld.substack.com/p/poetry-cam-batch-2-we-almost-quit" target="_blank" rel="noopener">tenderworld Substack</a></span></figcaption>
+          </figure>
+
+          <div id="what-wont-let-go" class="scroll-anchor"></div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>You started with Poetry Camera, you&rsquo;ve launched lamps, and you work with clients. When you have an idea, how do you decide whether to make it for its own sake or turn it into a business?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Kelin</span>
+            <div class="cc-qa-body is-response">
+              <p>I don&rsquo;t have a very satisfying answer. I&rsquo;m so intuitively led, potentially to my detriment. When I talked about Poetry Camera and the lamps, business-minded designers and people who went from art school into VC were very dismissive: it&rsquo;s not scalable, that&rsquo;s cute, why spend your time on this unimportant thing?</p>
+              <p>For me it&rsquo;s a compulsion. I have to make it. I know it can seem unimportant next to all the AI agents everyone is building. But I think it&rsquo;s so important to reflect the perspective of the creator in what we make. <span class="cc-highlight">When a machine can make anything now, what is the most ridiculous, most uniquely you thing you can make that nobody else would put in the time or effort to do?</span></p>
+              <p>I&rsquo;d love to make all of this financially sustainable, and I&rsquo;m very ambitious about what I build. I have a feeling in my gut that I can&rsquo;t rationally explain that it&rsquo;s all going to work out. The lamps started because I got burned out on Poetry Camera. I set up production in Shenzhen and thought, okay, now what? I needed to change context.</p>
+            </div>
+          </div>
+
+          <figure class="cc-figure">
+            <img class="cc-plate-img" src="images/arranging-cameras-and-lamps.jpg" alt="Kelin arranging Poetry Cameras and glowing stacking lamps on a studio table" width="1536" height="1030" loading="lazy" decoding="async" />
+            <figcaption><span class="cc-figure-label">Arranging cameras and lamps in the studio. Photo shot on film.</span></figcaption>
+          </figure>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Kelin</span>
+            <div class="cc-qa-body is-response">
+              <p>Client work pulls me back to reality. My own projects are such a weird context: hybrid software, hardware, local production, ten million very different tasks. That&rsquo;s what I imagine more jobs of the future will look like. Talking with a business about something familiar, like a confusing website navigation, is grounding.</p>
+              <p>Now I&rsquo;m bringing all of it under one externally visible umbrella, a consistent studio name: <a href="https://tenderworld.co/" target="_blank" rel="noopener">tenderworld</a>. It&rsquo;s not a change in what I do, just a single thing people can point to. <span class="cc-highlight">Between business and the things I have to do, I&rsquo;m very heavily oriented toward the things that won&rsquo;t let go of me.</span></p>
+            </div>
+          </div>
+
+          <figure class="cc-figure is-small">
+            <img class="cc-plate-img" src="images/moonstone-lamp.jpg" alt="A Moonstone lamp: three glowing white stones stacked on a walnut base" width="1000" height="1250" loading="lazy" decoding="async" />
+            <figcaption><span class="cc-figure-label">Moonstone lamp, 3-stone edition, made with <a href="https://angelaloh.com" target="_blank" rel="noopener">Angela Loh</a>. Source: <a href="https://tenderworld.co/products/moonstone-lamp-3-stone" target="_blank" rel="noopener">tenderworld.co</a></span></figcaption>
+          </figure>
+
+          <figure class="cc-figure">
+            <img class="cc-plate-img" src="images/tenderworld.jpg" alt="The tenderworld wordmark glowing over a blurred photo of a person running through flowers" width="1200" height="630" loading="lazy" decoding="async" />
+            <figcaption><span class="cc-figure-label">tenderworld. Source: <a href="https://tenderworld.co/" target="_blank" rel="noopener">tenderworld.co</a></span></figcaption>
+          </figure>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>So many people do what seems strategic and set aside a deep misalignment, and it bubbles up later as resentment. Refusing to do what you&rsquo;re not aligned with is a rare trait.</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Kelin</span>
+            <div class="cc-qa-body is-response">
+              <p>Part of my deeper sense that it&rsquo;s all going to make sense in the long run is that when machines are making so much of what we see around us, the human element of what drove someone to make something strikes a chord we don&rsquo;t necessarily have the words for. I have faith in that.</p>
+            </div>
+          </div>
+
+          <div id="how-much-time" class="scroll-anchor"></div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>Where did you grow up by the way?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Kelin</span>
+            <div class="cc-qa-body is-response">
+              <p>I grew up in LA, in a Chinese-speaking household. Another big cornerstone of who I am is that my dad passed away unexpectedly in a car accident when I was 15. It completely changed my understanding of how much time we have and what&rsquo;s worth spending it on. I&rsquo;m 34 now. At any point it could all go away, and you have no idea when. I didn&rsquo;t want to not bet on myself to the fullest extent. I&rsquo;ve always wanted to leave things behind that feel like small slices of me that people could understand.</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>Is there anything from your dad that you bring into your work?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Kelin</span>
+            <div class="cc-qa-body is-response">
+              <p>I haven&rsquo;t even been able to look at that directly yet. But my mom tells me about the ways she sees him in me. I love being offline for long stretches, and I switch to a flip phone once a year if I can. She says it reminds her of when my dad brought home a giant cardboard box to cover the TV so he wouldn&rsquo;t be distracted while writing his PhD thesis. He also came home really late from work, and now whenever I get home at 11, I think, this is when my dad used to get home.</p>
+              <p>My dad always wanted to start something of his own, but he worked for someone else his whole career. It feels like I have the chance to take the bets he wasn&rsquo;t able to. Not in his stead, but I recognize how valuable that is and how grateful I am for the opportunity.</p>
+            </div>
+          </div>
+
+          <div id="rapid-fire" class="scroll-anchor"></div>
+
+          <h2 class="cc-hot-takes-title" style="margin: 32px 0 4px">Rapid fire</h2>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>Where and when do you feel the most creative?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Kelin</span>
+            <div class="cc-qa-body is-response">
+              <p>Hanging out with my creative friends. I share a studio space in Williamsburg with them, and we finally put up a public website: <a href="https://87r.net/" target="_blank" rel="noopener">87R.net</a>. They&rsquo;re all very independently minded, doing the thing that feels true to them even if it&rsquo;s weird and people don&rsquo;t get it. I&rsquo;m often so focused on executing that I don&rsquo;t feel creative at all, so I pick up their sense of play and flow, where ideas are everywhere and we could pick them like fruit from a tree.</p>
+            </div>
+          </div>
+
+          <figure class="cc-figure is-small">
+            <img class="cc-plate-img" src="images/87r-studio.jpg" alt="The 87R logo in red, black and blue boxes above the words A studio space in Brooklyn" width="1200" height="630" loading="lazy" decoding="async" />
+            <figcaption><span class="cc-figure-label">The studio space in Williamsburg Kelin shares with friends. Source: <a href="https://87r.net/" target="_blank" rel="noopener">87R.net</a></span></figcaption>
+          </figure>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Kelin</span>
+            <div class="cc-qa-body is-response">
+              <p>I also love being in completely different contexts, like China, where the norms I&rsquo;m used to are inverted. It reminds me how different the world could be.</p>
+            </div>
+          </div>
+
+          <figure class="cc-figure">
+            <img class="cc-plate-img" src="images/studio-with-friends.jpg" alt="Kelin standing in the shared studio under a red tulip-shaped lamp, surrounded by shelves of objects" width="1536" height="1030" loading="lazy" decoding="async" />
+            <figcaption><span class="cc-figure-label">Kelin in the studio she shares with friends. Photo shot on film.</span></figcaption>
+          </figure>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>Anything you&rsquo;d like to share before we wrap?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Kelin</span>
+            <div class="cc-qa-body is-response">
+              <p>The tenderworld website is at <a href="https://tenderworld.co/" target="_blank" rel="noopener">tenderworld.co</a>. I haven&rsquo;t bought the .com yet. I feel like I have to earn the right to buy it. So if anyone wants to help, I&rsquo;m looking for $5,000 to buy tenderworld.com.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <section class="cc-refs" id="links">
+          <h2 class="cc-hot-takes-title">Links</h2>
+          <ul class="cc-refs-list">
+            <li><span>Kelin&rsquo;s site</span><a href="https://kelin.online/" target="_blank" rel="noopener">kelin.online</a></li>
+            <li><span>Kelin on X</span><a href="https://x.com/kelin_online" target="_blank" rel="noopener">x.com/kelin_online</a></li>
+            <li><span>tenderworld</span><a href="https://tenderworld.co/" target="_blank" rel="noopener">tenderworld.co</a></li>
+            <li><span>tenderworld Substack</span><a href="https://tenderworld.substack.com/" target="_blank" rel="noopener">tenderworld.substack.com</a></li>
+            <li><span>Poetry Camera</span><a href="https://poetry.camera/" target="_blank" rel="noopener">poetry.camera</a></li>
+            <li><span>Moonstone lamp</span><a href="https://tenderworld.co/products/moonstone-lamp-3-stone" target="_blank" rel="noopener">tenderworld.co/products/moonstone-lamp-3-stone</a></li>
+            <li><span>RISD AI Software Design Studio</span><a href="https://kelin.online/risd-ai-studio/" target="_blank" rel="noopener">kelin.online/risd-ai-studio</a></li>
+            <li><span>Poetry cam batch 2: we almost quit</span><a href="https://tenderworld.substack.com/p/poetry-cam-batch-2-we-almost-quit" target="_blank" rel="noopener">tenderworld.substack.com/p/poetry-cam-batch-2-we-almost-quit</a></li>
+            <li><span>Kelin on Reboot</span><a href="https://joinreboot.org/p/kelin-zhang" target="_blank" rel="noopener">joinreboot.org/p/kelin-zhang</a></li>
+            <li><span>Ryan Mather</span><a href="https://ryancan.build/" target="_blank" rel="noopener">ryancan.build</a></li>
+            <li><span>Angela Loh</span><a href="https://angelaloh.com" target="_blank" rel="noopener">angelaloh.com</a></li>
+            <li><span>87R</span><a href="https://87r.net/" target="_blank" rel="noopener">87r.net</a></li>
+          </ul>
+        </section>
+
+      </main>
+
+
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('cc-sidebar');
+      var indicator = document.getElementById('cc-track-indicator');
+      var links = Array.prototype.slice.call(document.querySelectorAll('.cc-sidebar-link'));
+      if (!sidebar || !indicator || !links.length) return;
+
+      setTimeout(function () { sidebar.classList.add('is-visible'); }, 180);
+
+      links.forEach(function (link, idx) {
+        link.addEventListener('click', function () {
+          var id = link.getAttribute('data-target');
+          var el = document.getElementById(id);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+          setActive(idx);
+        });
+      });
+
+
+      function setActive(idx) {
+        links.forEach(function (l, i) { l.classList.toggle('is-active', i === idx); });
+        var activeLink = links[idx];
+        var linksBox = document.getElementById('cc-sidebar-links');
+        if (!activeLink || !linksBox) return;
+        var top = activeLink.getBoundingClientRect().top - linksBox.getBoundingClientRect().top;
+        indicator.style.top = top + 'px';
+        indicator.style.height = activeLink.getBoundingClientRect().height + 'px';
+      }
+
+
+      function update() {
+        var activeIdx = 0;
+        for (var i = links.length - 1; i >= 0; i--) {
+          var el = document.getElementById(links[i].getAttribute('data-target'));
+          if (el && el.getBoundingClientRect().top <= 130) { activeIdx = i; break; }
+        }
+        if (window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 4) activeIdx = links.length - 1;
+        setActive(activeIdx);
+      }
+
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+  </script>
+  <script src="../../share-quote.js?v=d66940bf"></script>
+  <script>
+    (function () {
+      if (!window.matchMedia || !window.matchMedia('(hover: none)').matches) return;
+      Array.prototype.forEach.call(document.querySelectorAll('.cc-highlight'), function (el) {
+        el.addEventListener('click', function () { el.classList.toggle('is-on'); });
+      });
+    })();
+  </script>
+  <script src="../../assets/listen.js?v=229272e2"></script>
+  <script src="../../assets/topline.js?v=22dc6894"></script>
+</body>
+</html>
