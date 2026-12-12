@@ -111,7 +111,7 @@
     .list.spines .row .sp-label { display: block; grid-column: 1; grid-row: 1 / span 2; font-size: 0; }
     .list.spines .row .sp-label b { font-family: var(--serif); font-weight: 400; font-size: 31px; line-height: .9; color: var(--g); font-variant-numeric: lining-nums tabular-nums; }
     .list.spines .row a:active .sp-label b { color: #161514; }
-    .list.spines .row .t { grid-column: 2; grid-row: 1; font-size: 19px; line-height: 1.2; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; text-wrap: balance; }
+    .list.spines .row .t { grid-column: 2; grid-row: 1; font-size: 19px; line-height: 1.15; letter-spacing: -.01em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; text-wrap: balance; }
     .list.spines .row .w { grid-column: 2; grid-row: 2; align-self: start; font-size: 0; line-height: 1.35; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .list.spines .row .w b, .list.spines .row .w em { font-size: 13px; }   /* the role is left out on a phone */
     .list.spines .row .w b { font-weight: 400; color: var(--ink-2); }
@@ -130,14 +130,14 @@
   @media (min-width: 900px) {
     /* Contents: a magazine contents page; big numbers in each guest's colour, a soft wash on the row you point at */
     .list.spines.v-contents { max-width: 1100px; }
-    .list.spines.v-contents .row a { display: grid; grid-template-columns: 110px minmax(0, 1fr) minmax(0, 230px) 64px; column-gap: 24px; align-items: center; padding: 12px 16px; background: none; transition: background-color .25s ease; }
+    .list.spines.v-contents .row a { display: grid; grid-template-columns: 96px minmax(0, 1fr) minmax(0, 230px) 56px; column-gap: 24px; align-items: center; padding: 8px 16px; background: none; transition: background-color .25s ease; }
     .list.spines.v-contents .sp-label { display: block; font-size: 0; }
-    .list.spines.v-contents .sp-label b { font-family: var(--serif); font-weight: 400; font-size: 64px; line-height: 1; color: var(--g); font-variant-numeric: lining-nums tabular-nums; }
-    .list.spines.v-contents .t { grid-column: 2; font-size: 30px; line-height: 1.1; }
+    .list.spines.v-contents .sp-label b { font-family: var(--serif); font-weight: 400; font-size: 56px; line-height: 1; letter-spacing: -.03em; color: var(--g); font-variant-numeric: lining-nums tabular-nums; }
+    .list.spines.v-contents .t { grid-column: 2; font-size: 28px; line-height: 1.08; letter-spacing: -.015em; text-wrap: balance; }
     .list.spines.v-contents .w { grid-column: 3; }
     .list.spines.v-contents .w, .list.spines.v-contents .w b, .list.spines.v-contents .w em { color: var(--ink-2); }
     .list.spines.v-contents .d { display: none; }
-    .list.spines.v-contents .ph { grid-column: 4; grid-row: 1; width: 64px; height: 64px; }
+    .list.spines.v-contents .ph { grid-column: 4; grid-row: 1; width: 56px; height: 56px; }
 
     /* the row you point at fills with the guest's colour; its number and company turn to ink */
     .list.spines.v-contents .row a .w em { font-style: normal; color: var(--gt, var(--g)); transition: color .25s ease; }  /* yellow and sky are darkened for small text */

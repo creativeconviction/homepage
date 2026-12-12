@@ -44,3 +44,33 @@ body.opening .list { pointer-events: none; }
 .row .t, .row .w, .row .d, .row .sp-label { opacity: 0; transform: translateY(6px); }
 .list.show .row .t, .list.show .row .w, .list.show .row .d, .list.show .row .sp-label { opacity: 1; transform: none; transition: opacity .45s ease, transform .55s var(--ease); transition-delay: calc(var(--i, 0) * 35ms); }
 @media (prefers-reduced-motion: reduce) { .intro, .intro .ch, .intro .tag, .board, .board.in, .board .tile, .board .tile img, .board .tile.pic, .board .tile.face.fly, .row .t, .row .w, .row .d, .cue i, .grain { transition: none !important; animation: none !important; } }
+/* Above the list: a title and one line on what these are, then filter chips (kind of guest, topic) and a search for a name or company */
+.ix-head { max-width: 1100px; margin: 8px auto 20px; padding: 0 16px; display: grid; gap: 18px; }
+.ix-intro { display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.ix-intro h2 { font-family: var(--serif); font-weight: 400; font-size: 40px; line-height: 1; letter-spacing: -.02em; }
+.ix-intro p { color: var(--ink-2); font-size: 14px; line-height: 1.4; max-width: 60ch; }
+.ix-n { color: var(--ink-3); margin-left: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ix-filter { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ix-chip { font-size: 13px; line-height: 1; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink-2); background: transparent; transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+.ix-chip:hover { border-color: var(--ink-3); color: var(--ink); }
+.ix-chip.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.ix-search { margin-left: auto; }
+.ix-search input { font: inherit; font-size: 13px; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--rule); padding: 7px 2px; width: 180px; outline: none; transition: border-color .2s ease; }
+.ix-search input:focus { border-color: var(--ink); }
+.ix-search input::placeholder { color: var(--ink-3); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ix-empty { max-width: 1100px; margin: 24px auto; padding: 0 16px; color: var(--ink-3); font-size: 14px; }
+.ix-empty button { text-decoration: underline; text-underline-offset: 3px; color: var(--ink); }
+.list .row[hidden] { display: none; }
+.ix-head { opacity: 0; transform: translateY(6px); }
+body:not(.opening) .ix-head { opacity: 1; transform: none; transition: opacity .5s ease, transform .6s var(--ease); }
+@media (max-width: 899px) {
+  .ix-head { padding: 0; margin-top: 0; gap: 14px; }
+  .ix-intro { display: block; }
+  .ix-intro h2 { font-size: 32px; margin-bottom: 6px; }
+  .ix-filter { flex-wrap: nowrap; overflow-x: auto; margin: 0 -24px; padding: 0 24px 2px; scrollbar-width: none; }
+  .ix-filter::-webkit-scrollbar { display: none; }
+  .ix-chip { flex: none; }
+  .ix-search { margin-left: 6px; flex: none; }
+  .ix-search input { width: 130px; }
+}

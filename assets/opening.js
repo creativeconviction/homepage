@@ -19,8 +19,19 @@
 
   // The list, one row per guest in their print colour (counted as in topline.js, so the number matches the portrait): on a wide screen a magazine contents page (big coloured numbers, titles, faces);
   // on a phone stacked colour bands. Each face from the opening lands in its row.
-  main.innerHTML = `<section class="interviews" id="interviews"><ul class="list spines v-contents" id="list">${CC.interviews.map((x, i) => `
-    <li class="row" style="--i:${i};${(g => `--g:var(--cc-${g})${g === "yellow" ? ";--gt:#A98B00" : g === "sky" ? ";--gt:#3B88B8" : `;--gt:var(--cc-${g})`}`)(["pink", "yellow", "blue-print", "orange-print", "green", "lilac", "red", "sky"][((i + 15 - CC.interviews.length) % 8 + 8) % 8])}"><a${x.soon ? ' class="soon" aria-disabled="true" tabindex="-1"' : ` href="${x.url}"`}>
+  // Above the list: what it is, and chips to narrow it by kind of guest or topic (plus a search for a name or company)
+  const TAGS = ["Founders", "Design", "Product", "AI", "Tools", "Hardware", "Brand", "Craft", "Consumer"].filter(t => CC.interviews.some(x => (x.tags || []).includes(t)));
+  main.innerHTML = `<section class="interviews" id="interviews">
+    <header class="ix-head">
+      <div class="ix-intro"><h2>Interviews</h2><p>Long conversations with the founders and designers shaping creativity, capital and AI. <span class="ix-n">${CC.interviews.length} issues</span></p></div>
+      <div class="ix-filter" role="group" aria-label="Filter interviews">
+        <button type="button" class="ix-chip on" data-tag="" aria-pressed="true">All</button>${TAGS.map(t => `<button type="button" class="ix-chip" data-tag="${t}" aria-pressed="false">${t}</button>`).join("")}
+        <label class="ix-search"><span class="vh">Search people or companies</span><input type="search" id="ix-q" placeholder="Search people" autocomplete="off" /></label>
+      </div>
+    </header>
+    <p class="ix-empty" id="ix-empty" hidden>No interviews match. <button type="button" id="ix-reset">Show all</button></p>
+    <ul class="list spines v-contents" id="list">${CC.interviews.map((x, i) => `
+    <li class="row" data-tags="${esc((x.tags || []).join("|"))}" data-q="${esc((x.name + " " + x.company + " " + x.role + " " + x.headline).toLowerCase())}" style="--i:${i};${(g => `--g:var(--cc-${g})${g === "yellow" ? ";--gt:#A98B00" : g === "sky" ? ";--gt:#3B88B8" : `;--gt:var(--cc-${g})`}`)(["pink", "yellow", "blue-print", "orange-print", "green", "lilac", "red", "sky"][((i + 15 - CC.interviews.length) % 8 + 8) % 8])}"><a${x.soon ? ' class="soon" aria-disabled="true" tabindex="-1"' : ` href="${x.url}"`}>
       <img class="ph" src="${PORTS[x.slug]}" alt="" width="56" height="56" data-slug="${x.slug}" />
       <span class="sp-label" aria-hidden="true"><b>${String(CC.interviews.length - i).padStart(2, "0")}</b>${esc(x.name)}</span>
       <span class="sp-open">
@@ -32,6 +43,19 @@
       </span>
     </a></li>`).join("")}</ul></section>`;
   const list = $("list");
+  {
+    const chips = [...main.querySelectorAll(".ix-chip")], q = $("ix-q"), empty = $("ix-empty"), rows = [...list.querySelectorAll(".row")];
+    let tag = "";
+    const apply = () => {
+      const s = q.value.trim().toLowerCase(); let n = 0;
+      rows.forEach(r => { const ok = (!tag || r.dataset.tags.split("|").includes(tag)) && (!s || r.dataset.q.includes(s)); r.hidden = !ok; if (ok) n++; });
+      chips.forEach(c => { const on = c.dataset.tag === tag; c.classList.toggle("on", on); c.setAttribute("aria-pressed", on); });
+      empty.hidden = n > 0;
+    };
+    chips.forEach(c => c.addEventListener("click", () => { tag = c.dataset.tag === tag ? "" : c.dataset.tag; apply(); }));
+    q.addEventListener("input", apply);
+    $("ix-reset").addEventListener("click", () => { tag = ""; q.value = ""; apply(); });
+  }
 
   // The board: every face, plus as many pictures as fill the rows exactly (the rest wait for another day). It is laid out for the window
   // it's in and laid out again whenever the window changes size, so it always fills the width with whole rows and sits above the fold.
