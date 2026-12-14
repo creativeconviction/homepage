@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Creative Conviction homepage update</title>
-<meta name="claude:search" content="A preview of a magazine-style homepage listing numbered interviews with big coloured issue numbers, titles, guests and duotone portraits, with filter chips by topic and a search box. A second tab plays five animated loading screen concepts with a replay button." />
+<meta name="claude:search" content="A preview of a magazine-style homepage that opens on a full-width looping animation of a busy New York crosswalk in watercolour, crayon or flat illustration, with the name and tagline over it, then listing numbered interviews with big coloured issue numbers, titles, guests and duotone portraits, with filter chips by topic and a search box. A second tab plays five animated loading screen concepts with a replay button." />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Inter:wght@400..700&display=swap" />
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#F1EFEA,#1A1916);--ink:light-dark(#161514,#F1EFEA);--ink-2:light-dark(#4A4641,#C9C3B8);--ink-3:light-dark(#6E6A63,#9B958B);--rule:light-dark(#E3DED4,#2E2B26);
@@ -52,6 +52,21 @@ mark{background:none;color:inherit;text-decoration:underline;text-decoration-col
  .num{grid-row:1/span 2;font-size:31px;line-height:.9}.t{grid-column:2;font-size:19px;line-height:1.15}.w{grid-column:2}.w br,.w .role{display:none}
  .ph{grid-column:3;grid-row:1/span 2;align-self:center;width:52px;height:52px}
 }
+/* The hero: a 10-second loop of the city, full width; the name and tagline sit on it as their own layer, never baked into the film */
+.hero{position:relative;height:calc(100svh - 61px);min-height:420px;overflow:hidden;background:#F1EFEA}
+.hero video,.hero img.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:url(grain.png) 0 0/256px;mix-blend-mode:multiply;opacity:.3}
+.hero .veil{position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(to top,rgba(241,239,234,.94),rgba(241,239,234,.72) 38%,rgba(241,239,234,0));pointer-events:none}
+.hero .name{position:absolute;left:0;right:0;bottom:clamp(28px,6vh,64px);text-align:center;padding:0 20px;z-index:2}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,7.4vw,112px);line-height:.92;letter-spacing:-.03em;color:#161514}
+.hero h1 em{color:var(--pink)}
+.hero .tag{font-family:var(--serif);font-size:clamp(17px,1.7vw,24px);line-height:1.3;color:#4A4641;margin-top:clamp(10px,1.6vh,18px)}
+.hero .styles{position:absolute;top:16px;right:16px;z-index:3;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(241,239,234,.86);backdrop-filter:blur(6px)}
+.hero .styles button{font-size:13px;padding:8px 12px;min-height:36px;border-radius:999px;color:#4A4641}
+.hero .styles button[aria-pressed=true]{background:#161514;color:#F1EFEA}
+.hero .cue{position:absolute;left:50%;bottom:10px;width:1px;height:22px;background:#6E6A63;z-index:2;animation:drop 1.6s ease-in-out infinite;transform-origin:top}
+@keyframes drop{0%{transform:scaleY(0);opacity:0}30%{opacity:1}100%{transform:scaleY(1);opacity:0}}
+@media(max-width:899px){.hero{height:calc(100svh - 57px)}.hero .styles{top:10px;right:10px;left:10px;justify-content:center}}
 .loading iframe{display:block;width:100%;height:calc(100vh - 65px);border:0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -63,6 +78,15 @@ mark{background:none;color:inherit;text-decoration:underline;text-decoration-col
   <span class="sub">Subscribe</span>
 </header>
 <main class="view" id="v-home">
+  <section class="hero" aria-label="Creative Conviction">
+    <video id="film" autoplay muted loop playsinline preload="auto" poster="film-water.jpg" aria-hidden="true"><source src="film-water.mp4" type="video/mp4" /></video>
+    <div class="veil"></div>
+    <div class="styles" role="group" aria-label="Animation style">
+      <button type="button" data-film="water" aria-pressed="true">Watercolour</button><button type="button" data-film="crayon" aria-pressed="false">Crayon</button><button type="button" data-film="flat" aria-pressed="false">Illustration</button>
+    </div>
+    <div class="name"><h1>Creative <em>Conviction</em></h1><p class="tag">A platform sparking conversations around creativity, capital, and AI.</p></div>
+    <i class="cue" aria-hidden="true"></i>
+  </section>
   <section class="interviews">
     <div class="head">
       <div class="intro"><h2>Interviews</h2><p>Long conversations with the founders and designers shaping creativity, capital and AI. <span class="n" id="count"></span></p></div>
@@ -104,6 +128,11 @@ filter.addEventListener("click", e => { const c = e.target.closest(".chip"); if 
 q.addEventListener("input", render);
 $("reset").addEventListener("click", () => { tag = ""; q.value = ""; render(); });
 render();
+const film = $("film"), filmBtns = document.querySelectorAll("[data-film]");
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const setFilm = k => { filmBtns.forEach(b => b.setAttribute("aria-pressed", b.dataset.film === k)); film.poster = `film-${k}.jpg`; film.src = `film-${k}.mp4`; if (still.matches) film.pause(); else film.play().catch(() => {}); };
+filmBtns.forEach(b => b.addEventListener("click", () => setFilm(b.dataset.film)));
+if (still.matches) film.removeAttribute("autoplay"), film.pause();
 const views = document.querySelectorAll(".views button");
 const show = v => { views.forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v)); $("v-home").hidden = v !== "home"; $("v-loading").hidden = v !== "loading"; scrollTo(0, 0); if (location.hash !== "#" + v) history.replaceState(null, "", "#" + v); };
 views.forEach(b => b.addEventListener("click", () => show(b.dataset.v)));
