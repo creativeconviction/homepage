@@ -61,12 +61,9 @@ mark{background:none;color:inherit;text-decoration:underline;text-decoration-col
 .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,7.4vw,112px);line-height:.92;letter-spacing:-.03em;color:#161514}
 .hero h1 em{color:var(--pink)}
 .hero .tag{font-family:var(--serif);font-size:clamp(17px,1.7vw,24px);line-height:1.3;color:#4A4641;margin-top:clamp(10px,1.6vh,18px)}
-.hero .styles{position:absolute;top:16px;right:16px;z-index:3;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(241,239,234,.86);backdrop-filter:blur(6px)}
-.hero .styles button{font-size:13px;padding:8px 12px;min-height:36px;border-radius:999px;color:#4A4641}
-.hero .styles button[aria-pressed=true]{background:#161514;color:#F1EFEA}
 .hero .cue{position:absolute;left:50%;bottom:10px;width:1px;height:22px;background:#6E6A63;z-index:2;animation:drop 1.6s ease-in-out infinite;transform-origin:top}
 @keyframes drop{0%{transform:scaleY(0);opacity:0}30%{opacity:1}100%{transform:scaleY(1);opacity:0}}
-@media(max-width:899px){.hero{height:calc(100svh - 57px)}.hero .styles{top:10px;right:10px;left:10px;justify-content:center}}
+@media(max-width:899px){.hero{height:calc(100svh - 57px)}}
 .loading iframe{display:block;width:100%;height:calc(100vh - 65px);border:0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -81,9 +78,6 @@ mark{background:none;color:inherit;text-decoration:underline;text-decoration-col
   <section class="hero" aria-label="Creative Conviction">
     <video id="film" autoplay muted loop playsinline preload="auto" poster="film-water.jpg" aria-hidden="true"><source src="film-water.mp4" type="video/mp4" /></video>
     <div class="veil"></div>
-    <div class="styles" role="group" aria-label="Animation style">
-      <button type="button" data-film="water" aria-pressed="true">Watercolour</button><button type="button" data-film="crayon" aria-pressed="false">Crayon</button><button type="button" data-film="flat" aria-pressed="false">Illustration</button>
-    </div>
     <div class="name"><h1>Creative <em>Conviction</em></h1><p class="tag">A platform sparking conversations around creativity, capital, and AI.</p></div>
     <i class="cue" aria-hidden="true"></i>
   </section>
@@ -128,10 +122,7 @@ filter.addEventListener("click", e => { const c = e.target.closest(".chip"); if 
 q.addEventListener("input", render);
 $("reset").addEventListener("click", () => { tag = ""; q.value = ""; render(); });
 render();
-const film = $("film"), filmBtns = document.querySelectorAll("[data-film]");
-const still = matchMedia("(prefers-reduced-motion: reduce)");
-const setFilm = k => { filmBtns.forEach(b => b.setAttribute("aria-pressed", b.dataset.film === k)); film.poster = `film-${k}.jpg`; film.src = `film-${k}.mp4`; if (still.matches) film.pause(); else film.play().catch(() => {}); };
-filmBtns.forEach(b => b.addEventListener("click", () => setFilm(b.dataset.film)));
+const film = $("film"), still = matchMedia("(prefers-reduced-motion: reduce)");
 if (still.matches) film.removeAttribute("autoplay"), film.pause();
 const views = document.querySelectorAll(".views button");
 const show = v => { views.forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v)); $("v-home").hidden = v !== "home"; $("v-loading").hidden = v !== "loading"; scrollTo(0, 0); if (location.hash !== "#" + v) history.replaceState(null, "", "#" + v); };
