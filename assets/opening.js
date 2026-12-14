@@ -144,7 +144,15 @@
   }
   (async () => {
     body.classList.add("opening"); scrollTo(0, 0);
-    if (!OPENING || reduce || seen || target()) { await wait(50); land(); return go(); }
+    const stripes = $("stripes");
+    if (!OPENING || reduce || seen || target()) { if (stripes) stripes.remove(); await wait(50); land(); return go(); }
+    if (TITLE_ONLY && stripes) {
+      // the stripes sweep in, the wordmark is set behind them, and they wipe off to leave it there
+      await wait(40); stripes.classList.add("in");
+      await wait(1050); intro.classList.add("set", "go"); stripes.classList.add("out");
+      setTimeout(() => stripes.remove(), 1000);
+      skip = setTimeout(finishTitle, 2400); return;
+    }
     if (TITLE_ONLY) { await wait(40); intro.classList.add("go"); skip = setTimeout(finishTitle, 2600); return; }
     [...board.querySelectorAll("img")].forEach(im => im.decode().catch(() => {}));
     await wait(40); intro.classList.add("go");
