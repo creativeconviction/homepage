@@ -159,3 +159,11 @@ between stays in the audio, hidden on screen. The run prints "words pulled back 
 - video.intro_speed (Thais: 1.5) plays the wordmark and guest card faster; cut music.intro_music_seconds by
   the time saved so the animation still ends on the theme's last note.
 - A cold-open photo can be an animated GIF (cold_open[k].photo_trim trims a border); it loops in the left half.
+
+## Captions are edited by hand (her rule, Dec 15)
+Every sentence on screen must be grammatically correct with perfect punctuation, and no filler phrase is ever
+written ("I don't know", a leading "so" / "and so", "yeah", repeats like "we're, we're", stray starts like "It's I'm").
+After each render, read pages.txt (every screen's text) line by line and write captions.json in the work folder:
+{"<source word index>": "Display text"} or "" to keep a word off screen. Words in captions.json are shown exactly
+as written. A screen starts with a capital only where a sentence or turn starts; a mid-sentence pause no longer
+splits a screen, and long screens break after a comma before falling back to mid-clause.

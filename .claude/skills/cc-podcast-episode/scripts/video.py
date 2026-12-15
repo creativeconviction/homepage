@@ -33,9 +33,19 @@ if os.path.exists("intro_words.json") and not mm.get("intro_is_slot"):
 wm.sort(key=lambda w: w["S"])
 # Her rule (Dec 14): a filler can stay in the audio when cutting it would sound worse, but it is never written
 # on screen. A dropped word hands any sentence-ending mark to the word before it.
+# Her rule (Dec 15): every caption on screen is a correct sentence. captions.json in the work folder holds the
+# edited caption text, by source word index: {"146": "It's", "192": ""} ("" keeps the word off the screen).
+# Those words are written exactly as given; nothing passes their punctuation on.
+CAP = json.load(open("captions.json")) if os.path.exists("captions.json") else {}
+for w in wm:
+    k = str(w.get("i"))
+    if k in CAP:
+        if CAP[k] == "": w["hide"] = True; w["cap"] = True
+        else: w["w"] = " " + CAP[k]; w["hide"] = False; w["cap"] = True
 kept = []
 for w in wm:
     if w.get("hide"):
+        if w.get("cap"): continue
         end = re.search(r"[.?!]+$", w["w"].strip())
         if end and kept and kept[-1].get("role") == w.get("role") and not re.search(r"[.?!]$", kept[-1]["w"]):
             kept[-1] = dict(kept[-1], w=re.sub(r"[,;:]$", "", kept[-1]["w"].strip()) + end.group(0))
@@ -43,8 +53,9 @@ for w in wm:
     kept.append(w)
 wm = kept
 # a hidden filler can leave a sentence's first word without its capital ("world. like, we're" -> "world. We're")
+END = r"[.?!…][”\"’]?$"
 for a, b in zip(wm, wm[1:]):
-    if a.get("role") == b.get("role") and re.search(r"[.?!]$", a["w"].strip()):
+    if a.get("role") == b.get("role") and re.search(END, a["w"].strip()):
         s_ = b["w"]; j = len(s_) - len(s_.lstrip()); b["w"] = s_[:j] + s_[j:j + 1].upper() + s_[j + 1:]
 fixes = V.get("text_fixes", {})
 def fix_words(ws):
@@ -69,13 +80,16 @@ for w in wm:                                   # each cold-open quote starts wit
         seen.add(w.get("piece")); w["w"] = w["w"][:1].upper() + w["w"][1:]
 
 for a, b in zip(wm, wm[1:]):                  # a sentence starts with a capital, even after a cut
-    if re.search(r"[.?!]$", a["w"]) and a.get("role") == b.get("role"): b["w"] = b["w"][:1].upper() + b["w"][1:]
+    if re.search(END, a["w"]) and a.get("role") == b.get("role"):
+        j = 1 if b["w"][:1] in "“\"" else 0; b["w"] = b["w"][:j] + b["w"][j:j + 1].upper() + b["w"][j + 1:]
 # ---- turns -> pages ----
 turns = []
 def same_turn(prev, w):
     if prev[0]["spk"] != w["spk"] or prev[0]["role"] != w["role"]: return False
     if w["role"] == "cold_open": return prev[0].get("piece") == w.get("piece")   # one screen per quote
-    return w["S"] - prev[-1]["E"] < PAUSE
+    gap = w["S"] - prev[-1]["E"]
+    # a pause mid-sentence (a filler hidden there, a breath) keeps the sentence on its screen
+    return gap < PAUSE or (gap < 4.0 and not re.search(END, prev[-1]["w"].strip()))
 for w in wm:
     if turns and same_turn(turns[-1], w): turns[-1].append(w)
     else: turns.append([w])
@@ -88,13 +102,25 @@ for t in turns:
     cur = []
     for k, w in enumerate(t):
         if cur and not F.fits([x["w"] for x in cur] + [w["w"]]):
-            ends = [j for j, x in enumerate(cur) if re.search(r"[.?!]$", x["w"])]
-            cut = ends[-1] + 1 if ends and F.layout([x["w"] for x in cur[:ends[-1] + 1]])[1] >= 3 else len(cur)
+            ends = [j for j, x in enumerate(cur) if re.search(END, x["w"])]
+            commas = [j for j, x in enumerate(cur) if re.search(r"[,;:][”\"’]?$", x["w"])]
+            if ends and F.layout([x["w"] for x in cur[:ends[-1] + 1]])[1] >= 3: cut = ends[-1] + 1
+            # no sentence end to break at: break after a comma, so a screen never opens on a stray "in."
+            elif commas and F.layout([x["w"] for x in cur[:commas[-1] + 1]])[1] >= 3: cut = commas[-1] + 1
+            else: cut = len(cur)
             pages.append(cur[:cut]); cur = cur[cut:]
         cur.append(w)
     if cur: pages.append(cur)
+# a new screen starts with a capital only where a sentence or a turn starts (her note, Dec 15:
+# "being very... / Creative" is one sentence across two screens, so "creative" stays lower case)
+pos = {id(w): k for k, w in enumerate(wm)}
 for p in pages:
-    p[0]["w"] = p[0]["w"][:1].upper() + p[0]["w"][1:]
+    k = pos[id(p[0])]; prev = wm[k - 1] if k else None
+    if prev is None or prev.get("spk") != p[0].get("spk") or prev.get("role") != p[0].get("role") or re.search(END, prev["w"].strip()):
+        j = 1 if p[0]["w"][:1] in "“\"" else 0
+        p[0]["w"] = p[0]["w"][:j] + p[0]["w"][j:j + 1].upper() + p[0]["w"][j + 1:]
+# every screen's text, for a read-through before anyone watches
+open("pages.txt", "w").write("\n".join(f'{p[0]["S"]:7.1f} {p[0]["spk"][:6]:6} | ' + " ".join(w["w"].strip() for w in p) for p in pages))
 
 # ---- timeline of frames ----
 os.makedirs("frames", exist_ok=True)
