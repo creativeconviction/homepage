@@ -140,9 +140,10 @@ import anim
 INTRO = anim.Intro(V["cover_photo"], V["guest"], V["title"], G, tuple(V.get("guest_color", [94, 158, 231])),
                    tuple(V.get("guest_color_edge", [50, 95, 170])), speed=V.get("intro_speed", 1.0))
 # the animation starts as the music swells after the last quote and ends with the theme's final note
-anim_start = max(mm.get("music_up", mm["theme"][0]), mm["theme"][1] - INTRO.length)
-# the folder comes after the hosts' intro and opens onto the first question (her pick, Dec 14)
+# the folder comes after the hosts' intro and opens onto the first question (her pick, Dec 14);
+# with no hosts' intro it opens over the theme's last note, so the animation ends where the folder starts
 t_folder = mm["interview_start"] - 0.25 - INTRO.folder_length
+anim_start = max(mm.get("music_up", mm["theme"][0]), min(mm["theme"][1], t_folder) - INTRO.length)
 cards = [(anim_start, "anim"), (t_folder, "folder"), (mm["speech_end"] + 0.8, "end")]
 if mm.get("intro_is_slot") and not has_intro: cards.append((max(anim_start + INTRO.length, mm["intro"][0]), "slot"))
 events = sorted([(s, "page", i) for i, s in enumerate(starts)] + [(a, c, None) for a, c in cards])

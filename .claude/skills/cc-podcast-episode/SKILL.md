@@ -167,3 +167,8 @@ After each render, read pages.txt (every screen's text) line by line and write c
 {"<source word index>": "Display text"} or "" to keep a word off screen. Words in captions.json are shown exactly
 as written. A screen starts with a capital only where a sentence or turn starts; a mid-sentence pause no longer
 splits a screen, and long screens break after a comma before falling back to mid-clause.
+
+
+## Music hand-over and no hosts' intro (her notes, Dec 15)
+- The loop under the quotes and the theme must feel like one song. mix.py finds the spot in the theme that sounds most like what the loop is playing, lines them up to the sample, and crosses over about two bars (theme_crossfade 4.9 s) with an equal-power fade (cos/sin, not squared), matching loudness where the two meet. Check the mix level in half-second steps through the hand-over: it should hold within about 2 dB.
+- When the hosts haven't recorded an intro, leave "intro_slot" out: the wordmark and guest card play over the theme, the folder opens over the theme's last note, and the first question follows about a second after it (folder_gap 1.0).

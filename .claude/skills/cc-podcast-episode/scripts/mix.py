@@ -76,38 +76,62 @@ music_end = T + 0.2 + M.get("intro_music_seconds", 16.6)   # the theme's final n
 bed = None
 if len(theme):
     want = max(music_end - t0, 4.0)
-    start = onset_snap(theme, max(len(theme) / SR - want, 0))
-    theme = theme[int(start * SR):]
-    theme = theme / (active_rms(theme) + 1e-9) * v * g(TH_DB)
-    t_theme = t0
     if len(lp) and M.get("under_cold_open_db") is not None:
-        lp = seamless(lp, t0 + 10)
-        a_ = onsets(lp[int((t0 - 1.5) * SR):int((t0 + 6) * SR)]); b_ = onsets(theme[:int(4.5 * SR)])
-        best, lag = -1e9, 0
-        for k in range(0, 600):                       # lag of the theme's entry vs t0 - 1.5, in 5 ms steps (0..3 s)
-            seg = a_[k:k + len(b_)]
-            if len(seg) < len(b_): break
-            sc = float(np.dot(seg, b_))
-            if sc > best: best, lag = sc, k
-        t_theme = t0 - 1.5 + lag / 200
+        # her note, Dec 15: the hand-over from the loop to the theme must feel like one song. The theme is
+        # built on the loop's groove, so look for the spot in the theme that sounds most like what the loop
+        # is playing at that moment (spectra matched over the whole crossfade), line the two up to the
+        # sample, and cross over there. Theme start and entry time both move a little to find it.
+        lp = seamless(lp, t0 + 20)
+        hop, n = SR // 40, 4096
+        def spec(x):
+            idx = range(0, max(len(x) - n, 0), hop)
+            m = np.array([np.log1p(np.abs(np.fft.rfft(x[i:i + n] * np.hanning(n)))[:1400]) for i in idx])
+            return m / (np.linalg.norm(m, axis=1, keepdims=True) + 1e-9)
+        Sb, St = spec(lp), spec(theme)
+        Lf = int(XF * 40); L_th = len(theme) / SR
+        best = (-1, 0, 0)
+        for si in range(max(int((L_th - want - 2.0) * 40), 0), min(int((L_th - want + 2.0) * 40), len(St) - Lf)):
+            for ti in range(max(int((t0 - 1.2) * 40), 0), min(int((t0 + 1.5) * 40), len(Sb) - Lf)):
+                sc = float(np.einsum("ij,ij->", Sb[ti:ti + Lf], St[si:si + Lf])) / Lf
+                if sc > best[0]: best = (sc, si, ti)
+        sc, si, ti = best
+        # fine alignment to the sample: waveform cross-correlation within half a frame
+        a0, b0 = int(ti / 40 * SR), int(si / 40 * SR); w = int(1.5 * SR); r = hop
+        ref = theme[b0:b0 + w]
+        seg = lp[max(a0 - r, 0):a0 + w + r]
+        c = np.correlate(seg, ref, "valid"); k = int(np.argmax(c)) - (a0 - max(a0 - r, 0))
+        start, t_theme = si / 40, (a0 + k) / SR
+        print(f"theme enters at {t_theme:.2f}s from {start:.2f}s into the theme (match {sc:.3f})")
+        theme = theme[int(start * SR):]
+        theme = theme / (active_rms(theme) + 1e-9) * v * g(TH_DB)
+    else:
+        start = onset_snap(theme, max(len(theme) / SR - want, 0))
+        theme = theme[int(start * SR):]
+        theme = theme / (active_rms(theme) + 1e-9) * v * g(TH_DB)
+        t_theme = t0
     if len(lp) and M.get("under_cold_open_db") is not None:
         dur = t_theme + XF
         bed = lp[:int(dur * SR)].copy()
         t = np.arange(len(bed)) / SR
-        lo, hi = g(M["under_cold_open_db"]), g(TH_DB)
+        # match loudness where the two meet, not across the whole song, so nothing swells then dips
+        a, f_ = int(t_theme * SR), int(XF * SR)
+        rl = np.sqrt(np.mean(lp[a:a + f_] ** 2)) + 1e-9; rt = np.sqrt(np.mean(theme[:f_] ** 2)) + 1e-9
+        lo, hi = g(M["under_cold_open_db"]), float(np.clip(rt / rl, g(TH_DB - 6), g(TH_DB + 6)))
         up = np.clip((t - (T + 0.2)) / max(t_theme - T - 0.2, 0.1), 0, 1)
         env = np.clip(t / 1.0, 0, 1) * (lo + (hi - lo) * np.sin(np.pi / 2 * up) ** 2)
-        env *= np.cos(np.pi / 2 * np.clip((t - t_theme) / XF, 0, 1)) ** 2
-        # equal-power: cos^2 + sin^2 = 1 keeps the loudness steady through the hand-over
+        env *= np.cos(np.pi / 2 * np.clip((t - t_theme) / XF, 0, 1))
+        # equal-power (cos and sin, not squared): the two pieces are different recordings, so their power
+        # adds, and cos^2 + sin^2 = 1 keeps the loudness level all the way through the hand-over
         bed *= env.astype(np.float32)
-        f = int(XF * SR); theme[:f] *= np.sin(np.linspace(0, np.pi / 2, f)) ** 2
+        f = int(XF * SR); theme[:f] *= np.sin(np.linspace(0, np.pi / 2, f))
     else:
         f = int(0.25 * SR); theme[:f] *= np.linspace(0, 1, f) ** 2
 else:
     t_theme = T + 0.6
 ov = min(M.get("intro_overlap", 0), len(intro) / SR, len(theme) / SR)
 
-t_intro = t_theme + len(theme) / SR - ov + (0.5 if not ov else 0)
+t_intro = t_theme + len(theme) / SR - ov + (0.5 if not ov and len(intro) else 0)
+# with no hosts' intro, the folder opens over the theme's last note and the first question follows it
 t_body = t_intro + len(intro) / SR + plan.get("folder_gap", 2.7)   # room for the folder before the first question
 total_speech_after = len(sp) / SR - T
 end_speech = t_body + total_speech_after
