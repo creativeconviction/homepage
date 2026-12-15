@@ -42,6 +42,10 @@ for w in wm:
         continue
     kept.append(w)
 wm = kept
+# a hidden filler can leave a sentence's first word without its capital ("world. like, we're" -> "world. We're")
+for a, b in zip(wm, wm[1:]):
+    if a.get("role") == b.get("role") and re.search(r"[.?!]$", a["w"].strip()):
+        s_ = b["w"]; j = len(s_) - len(s_.lstrip()); b["w"] = s_[:j] + s_[j:j + 1].upper() + s_[j + 1:]
 fixes = V.get("text_fixes", {})
 def fix_words(ws):
     out, i = [], 0

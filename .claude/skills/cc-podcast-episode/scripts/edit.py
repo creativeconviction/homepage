@@ -24,6 +24,13 @@ x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float3
 HOP = sr // 100; nf = len(x) // HOP
 db = 10 * np.log10(np.mean(x[:nf * HOP].reshape(nf, HOP) ** 2, axis=1) + 1e-10)
 dbs = np.convolve(db, np.ones(3) / 3, "same")
+# Silence is judged against this recording's own room tone: a phone in a room sits higher than
+# a quiet studio, and fixed thresholds then find no pauses and keep every filler. Times in the
+# recording that the plan uses set the floor (10th percentile of 10 ms frames).
+_floor = float(np.percentile(dbs[dbs > -95], 10))
+SIL = tp.get("sil_db", max(SIL, _floor + 3.0))
+QUIET = tp.get("quiet_db", max(QUIET, _floor + 11.0))
+print(f"room tone {_floor:.1f} dB -> silence below {SIL:.1f} dB, cut edges below {QUIET:.1f} dB")
 F = lambda t: int(round(t * 100))
 def valley(a, b):
     i0, i1 = max(F(a), 0), min(max(F(b), F(a) + 1), nf)
@@ -110,6 +117,8 @@ mid = [wd["m"] for wd in words]
 def inside(t, spans): return any(a <= t <= b for a, b, *_ in spans)
 
 # ---- fillers ----
+# With article_style.py run first, "art" says whether the article kept a word: a "like" or
+# "you know" the article dropped counts as a filler even where Whisper left out the commas.
 P = lambda i: raw[i] if 0 <= i < N else ""
 def ends_clause(i): return bool(re.search(r"[,.?!;:—–-]$", P(i)))
 KEEP_BEFORE_LIKE = {"i", "you", "we", "they", "he", "she", "would", "i'd", "you'd", "we'd", "they'd",
@@ -126,7 +135,7 @@ def fillers(run):
         if t in SIMPLE: out.append(([i], "um/uh")); k += 1; continue
         if t == "like":
             prev = toks[i - 1] if i - 1 in S else ""; nxt = nx(1); pp = toks[i - 2] if i - 2 in S else ""
-            f = (ends_clause(i) or ends_clause(i - 1)
+            f = (ends_clause(i) or ends_clause(i - 1) or words[i].get("art") is False
                  or prev in {"and", "but", "so", "or", "it's", "its", "was", "is", "were", "are", "just", "know",
                              "mean", "be", "been", "the", "a", "um", "uh", "like", ""}
                  or nxt in {"the", "a", "an", "um", "uh", "like", "i", "you", "we", "they", "it", "this", "that",
@@ -140,7 +149,8 @@ def fillers(run):
             k += 1; continue
         if t == "you" and nx(1) == "know":
             n2 = nx(2)
-            if (ends_clause(i + 1) or ends_clause(i - 1) or n2 in {"i", "it", "the", "and", "so", "like", "we", "they", "um", "uh"}) \
+            if (ends_clause(i + 1) or ends_clause(i - 1) or n2 in {"i", "it", "the", "and", "so", "like", "we", "they", "um", "uh"}
+                or (words[i].get("art") is False and words[i + 1].get("art") is False)) \
                and (toks[i - 1] if i - 1 in S else "") not in {"do", "did", "don't", "if", "you", "would", "i", "what"} \
                and n2 not in {"what", "how", "that", "who", "where", "when", "why"}:
                 out.append(([i, i + 1], "you know")); k += 2; continue
@@ -289,6 +299,7 @@ for i, wd in enumerate(words):
         if (r["role"], r["piece"]) != wd["key"]: continue
         ov = min(r["b"], wd["te"]) - max(r["a"], wd["ts"])
         if ov > best[0]: best = (ov, r)
+    if i in cut_ids: continue      # cut on purpose: its sound is gone, whatever its drifted times overlap
     if best[1] is not None and (best[0] >= 0.4 * span or best[0] >= 0.12): owner[i] = id(best[1])
     elif i not in cut_ids:
         # not cut on purpose, so it is heard: transcript times put it in a pause we shortened;

@@ -76,6 +76,12 @@ Then write `$W/plan.json`. The edit reads `timeplan.json`, and the mix and video
 ```
 `text_fixes` corrects how Whisper heard names and brands. Use the article's spelling.
 
+Then give the transcript the article's casing and punctuation, so captions read right and the
+filler rules catch a "like" or "you know" that Whisper left without commas:
+```bash
+python3 $S/article_style.py $W $W/article.txt   # article.txt: the article's text, one paragraph a line
+```
+
 ### 3. Checkpoint 1: the cut list
 ```bash
 python3 $S/cutlist.py $W
@@ -97,7 +103,9 @@ How `edit.py` cuts, and why (each rule is a note from her):
   - When a filler runs straight into the next word with no quiet point, it stays, because a cut there sounds clipped.
   - A "like" that sounds natural can stay in the audio.
 - **Pauses:** measured on the audio and capped at `max_gap`, or `turn_gap` between speakers.
-  Breaths stay.
+  Breaths stay. Silence is judged against the recording's own room tone, so a phone recording in
+  a room works as well as a quiet studio (override with `sil_db` / `quiet_db` in timeplan.json).
+- **A word cut on purpose is never on screen,** even when Whisper's times overlap the audio kept next to it.
 - **Joins:** a 25 ms crossfade inside silence at every join.
 - **Review:** `cuts_review.md` lists every cut and every filler put back, with episode times.
 
