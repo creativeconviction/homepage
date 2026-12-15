@@ -137,3 +137,5 @@ body.home.docked .cc-top .cc-top-mark, body.home.no-hero .cc-top .cc-top-mark { 
   .cc-article-details { grid-template-columns: 80px minmax(0, 1fr); margin-top: 20px; }
   .cc-article-header .cc-listen { margin-top: 24px; }
 }
+/* The title's marker span shares its class name with the site wordmark, so it takes the title's own size and type, not the wordmark's */
+html .cc-article-title .cc-mark { font-family: inherit; font-size: inherit; font-weight: inherit; letter-spacing: inherit; line-height: inherit; color: inherit; white-space: normal; }
