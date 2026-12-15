@@ -1,0 +1,128 @@
+"""Frame drawing for the CC episode video, matching the latest Kelin YouTube video (v2):
+1920x1080 paper #F1EFEA with the site grain at ~22%, full-screen spoken words in EB Garamond
+80 px (line height 1.2, left margin 170 px, up to 6 lines), hosts in pink #F37DB6, guest in
+ink #161514, karaoke reveal (unspoken words at 36% strength), wordmark bottom right, no names."""
+import os
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FONTS = os.path.join(HERE, "..", "fonts")
+W, H = 1920, 1080
+PAPER, INK, PINK, INK3 = (241, 239, 234), (22, 21, 20), (243, 125, 182), (110, 106, 99)
+SIZE, LH, LEFT, MAXL = 80, 96, 170, 6
+TEXT_W = W - 2 * LEFT
+
+def _f(name, size): return ImageFont.truetype(os.path.join(FONTS, name), size)
+SERIF = lambda s: _f("EBGaramond[wght].ttf", s)
+ITAL = lambda s: _f("EBGaramond-Italic[wght].ttf", s)
+SANS = lambda s: _f("Inter-Regular.otf", s)
+
+def mix(c, a): return tuple(round(PAPER[i] + (c[i] - PAPER[i]) * a) for i in range(3))
+
+_grain = {}
+def grain(path, strength=0.22):
+    if path not in _grain:
+        g = Image.open(path).convert("L"); t = Image.new("L", (W, H))
+        for y in range(0, H, g.height):
+            for x in range(0, W, g.width): t.paste(g, (x, y))
+        _grain[path] = 1 - strength * (1 - np.asarray(t, np.float32)[..., None] / 255)
+    return _grain[path]
+
+def finish(im, grain_png):
+    return Image.fromarray(np.clip(np.asarray(im, np.float32) * grain(grain_png), 0, 255).astype(np.uint8))
+
+def wordmark(d, size=34, right=W - 72, bottom=H - 72):
+    a, b = SERIF(size), ITAL(size)
+    w1, w2 = d.textlength("Creative ", font=a), d.textlength("Conviction", font=b)
+    x = right - w1 - w2; y = bottom - size
+    d.text((x, y), "Creative ", font=a, fill=INK); d.text((x + w1, y), "Conviction", font=b, fill=PINK)
+
+def layout(words, font=None, left=LEFT, width=TEXT_W):
+    """Place words into lines. Returns [(x, line, text)] per word and the number of lines."""
+    f = font or SERIF(SIZE); d = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+    sp = d.textlength(" ", font=f); x, line, pos = left, 0, []
+    for w in words:
+        tw = d.textlength(w, font=f)
+        if x > left and x + tw > left + width: line += 1; x = left
+        pos.append((x, line, w)); x += tw + sp
+    return pos, line + 1
+
+def fits(words): return layout(words)[1] <= MAXL
+
+class Page:
+    """One page of words. frame(k) = image with the first k words spoken."""
+    def __init__(self, words, color, grain_png, italic=False, photo=None):
+        """photo: a cold-open spread, like the article's: film photo left, quote right."""
+        size, lh, left, width = (SIZE, LH, LEFT, TEXT_W) if not photo else (60, 76, 1060, 720)
+        f = (ITAL if italic else SERIF)(size)
+        pos, n = layout(words, f, left, width)
+        top = (H - n * lh) // 2 - 20
+        dim, full = Image.new("RGB", (W, H), PAPER), Image.new("RGB", (W, H), PAPER)
+        if photo:   # her note, Dec 14: the photo is blown up to fill the left half, edge to edge, like the first Kelin video
+            p = Image.open(photo).convert("RGB"); PW = 960; s = max(PW / p.width, H / p.height)
+            p = p.resize((round(p.width * s), round(p.height * s)), Image.LANCZOS)
+            p = p.crop(((p.width - PW) // 2, (p.height - H) // 2, (p.width - PW) // 2 + PW, (p.height - H) // 2 + H))
+            for im in (dim, full): im.paste(p, (0, 0))
+        dd, df = ImageDraw.Draw(dim), ImageDraw.Draw(full)
+        LH_ = lh
+        self.boxes = []
+        for x, ln, w in pos:
+            y = top + ln * LH_
+            dd.text((x, y), w, font=f, fill=mix(color, 0.36)); df.text((x, y), w, font=f, fill=color)
+            self.boxes.append((int(x) - 2, y - 8, int(x + df.textlength(w, font=f)) + 4, y + LH_))
+        for d in (dd, df): wordmark(d)
+        self.dim, self.full, self.grain_png = dim, full, grain_png
+    def frame(self, k):
+        im = self.dim.copy()
+        for b in self.boxes[:k]: im.paste(self.full.crop(b), b[:2])
+        return finish(im, self.grain_png)
+
+def photo_card(photo, grain_png, caption=None):
+    """A photo, contained, centered, with the wordmark (opening slideshow / title)."""
+    im = Image.new("RGB", (W, H), PAPER); d = ImageDraw.Draw(im)
+    p = Image.open(photo).convert("RGB"); s = min(1500 / p.width, 820 / p.height)
+    p = p.resize((round(p.width * s), round(p.height * s)), Image.LANCZOS)
+    im.paste(p, ((W - p.width) // 2, (H - p.height) // 2 - 30))
+    wordmark(d)
+    return finish(im, grain_png)
+
+def title_card(cover, guest, title, grain_png):
+    """Cover-style square photo left; guest name + article title right."""
+    im = Image.new("RGB", (W, H), PAPER); d = ImageDraw.Draw(im)
+    p = Image.open(cover).convert("RGB"); s = min(p.size)
+    p = p.crop(((p.width - s) // 2, (p.height - s) // 2, (p.width + s) // 2, (p.height + s) // 2)).resize((720, 720), Image.LANCZOS)
+    im.paste(p, (170, 180))
+    X, y = 1010, 430
+    for ln in _wrap(d, guest, SERIF(80), 760): d.text((X, y), ln, font=SERIF(80), fill=INK); y += 96
+    for ln in _wrap(d, title, ITAL(60), 760): d.text((X, y + 6), ln, font=ITAL(60), fill=INK); y += 72
+    wordmark(d)
+    return finish(im, grain_png)
+
+def slot_card(grain_png):
+    """Placeholder for the hosts' intro until it's recorded."""
+    im = Image.new("RGB", (W, H), PAPER); d = ImageDraw.Draw(im); f = ITAL(40); t = "The hosts’ intro goes here"
+    d.text(((W - d.textlength(t, font=f)) / 2, H / 2 - 30), t, font=f, fill=INK3)
+    return finish(im, grain_png)
+
+def wordmark_card(grain_png):
+    return end_card(grain_png, line=None)
+
+def end_card(grain_png, line=None):   # no URL line on the end card (her note, Dec 14)
+    im = Image.new("RGB", (W, H), PAPER); d = ImageDraw.Draw(im)
+    a, b = SERIF(110), ITAL(110)
+    w = d.textlength("Creative ", font=a) + d.textlength("Conviction", font=b)
+    x = (W - w) / 2
+    y0 = 440 if line else 470
+    d.text((x, y0), "Creative ", font=a, fill=INK); d.text((x + d.textlength("Creative ", font=a), y0), "Conviction", font=b, fill=PINK)
+    if line:
+        f = SANS(28); d.text(((W - d.textlength(line, font=f)) / 2, 620), line, font=f, fill=INK3)
+    return finish(im, grain_png)
+
+def _wrap(d, text, f, width):
+    lines, cur = [], ""
+    for w in text.split():
+        t = (cur + " " + w).strip()
+        if d.textlength(t, font=f) <= width: cur = t
+        else: lines.append(cur); cur = w
+    return lines + ([cur] if cur else [])
