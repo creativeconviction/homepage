@@ -137,8 +137,12 @@ starts = [max(p[0]["S"] - 0.25, 0) for p in pages]
 has_intro = any(p[0]["role"] == "intro" for p in pages)
 # over the theme: the animated intro (anim.py); with no hosts' intro recorded yet, a quiet placeholder marks its slot
 import anim
-INTRO = anim.Intro(V["cover_photo"], V["guest"], V["title"], G, tuple(V.get("guest_color", [94, 158, 231])),
-                   tuple(V.get("guest_color_edge", [50, 95, 170])), speed=V.get("intro_speed", 1.0))
+_args = (V["cover_photo"], V["guest"], V["title"], G, tuple(V.get("guest_color", [94, 158, 231])),
+         tuple(V.get("guest_color_edge", [50, 95, 170])))
+if V.get("card") == "news":   # the newspaper guest card (Thais, Dec 15)
+    INTRO = anim.NewsIntro(*_args, speed=V.get("intro_speed", 1.0), role=V.get("role", ""), recorded=V.get("recorded", ""))
+else:
+    INTRO = anim.Intro(*_args, speed=V.get("intro_speed", 1.0))
 # the animation starts as the music swells after the last quote and ends with the theme's final note
 # the folder comes after the hosts' intro and opens onto the first question (her pick, Dec 14);
 # with no hosts' intro it opens over the theme's last note, so the animation ends where the folder starts

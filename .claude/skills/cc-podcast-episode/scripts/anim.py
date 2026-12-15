@@ -230,3 +230,110 @@ class Intro:
         k = EASE(clip((t - self.d_folder - self.folder_hold) / self.folder_fade))
         col = tuple(round(self.blue[i] + (F.PAPER[i] - self.blue[i]) * k) for i in range(3))
         return F.finish(Image.new("RGB", (W, H), col), self.G)
+
+
+class NewsCard:
+    """The newspaper-style guest card (her pick, Dec 15: card5_1). No lines, no logo, EB Garamond regular only.
+    End state: the article title in a full-width highlight band at the top, the text touching the band's top and
+    bottom like the site's titles; the full name across the width; the square photo centred under it; the role
+    (bottom left) and the recording date (bottom right), two lines each, their last baselines on the photo's bottom.
+    Animation, about 4 s (her notes):
+      the title starts huge, its band filling the top of the card down to the name's baseline, then shrinks home;
+      as it shrinks the photo fades in; the name is typed out with a caret;
+      then the role and the date are handwritten at the same time; then a short hold."""
+    M, GAP, BAND_H, SIDE = 96, 56, 84, 48
+    HL = (242, 191, 177)
+    def __init__(self, photo, guest, title, role, recorded):
+        self.guest, self.title = guest, title
+        d = ImageDraw.Draw(Image.new("RGB", (8, 8))); self.d = d
+        x0, x1 = self.M, W - self.M; self.x0, self.x1 = x0, x1
+        self.band_y = self.M
+        self.t_size = self._touch(self.BAND_H)          # title size whose ink fills the band
+        # the name: the largest size that spans the width
+        s = 400
+        while d.textlength(guest, font=F.SERIF(s)) > x1 - x0: s -= 1
+        self.nf = F.SERIF(s); cap = lambda f: f.getbbox("H")[1]
+        self.name_top = self.band_y + self.BAND_H + self.GAP                  # cap top of the name
+        self.name_y = self.name_top - cap(self.nf)                            # where PIL draws it
+        self.name_base = self.name_y + self.nf.getbbox("H")[3]
+        y = self.name_base + self.GAP
+        self.ps = H - self.M - y; self.px = int((W - self.ps) / 2); self.py = y
+        p = Image.open(photo).convert("RGB"); s = min(p.size)
+        self.photo = p.crop(((p.width - s) // 2, (p.height - s) // 2, (p.width + s) // 2, (p.height + s) // 2)).resize((self.ps, self.ps), Image.LANCZOS).convert("RGBA")
+        # role and date, two lines each, last baseline on the photo's bottom; written by hand
+        f = F.SERIF(self.SIDE); ch = f.getbbox("H")[3] - f.getbbox("H")[1]; step = int(self.SIDE * 1.18)
+        side_w = self.px - self.GAP - x0
+        role_lines = [role] if d.textlength(role, font=f) <= side_w else self._split(role)
+        date_lines = [recorded] if d.textlength(recorded, font=f) <= side_w and len(role_lines) == 1 else self._split(recorded)   # balanced, like card5_1
+        self.hands = []
+        for lines, anchor in ((role_lines, "l"), (date_lines, "r")):
+            top = self.py + self.ps - ch - step * (len(lines) - 1)
+            row = []
+            for i, ln in enumerate(lines):
+                w = d.textlength(ln, font=f); x = x0 if anchor == "l" else x1 - w
+                row.append((Handwriting(ln, F.os.path.join(F.FONTS, "EBGaramond[wght].ttf"), self.SIDE, x, top + i * step - f.getbbox("H")[1], F.INK), len(ln)))
+            self.hands.append(row)
+        # beats, seconds from the card's start
+        self.t_shrink, self.d_shrink = .45, .7
+        self.t_photo, self.d_photo = .8, .55
+        self.t_name, self.cps = 1.15, .038
+        self.t_hand = self.t_name + len(guest) * self.cps + .15
+        self.d_hand = 1.25
+        self.length = self.t_hand + self.d_hand + .45
+        # the big start: the band runs from the top margin to the name's baseline; the title as big as fits
+        self.big_h = self.name_base - self.band_y
+        s = 400
+        while d.textlength(title, font=F.SERIF(s)) > (x1 - x0) * .94 or self._ink_h(s) > self.big_h: s -= 1
+        self.big_size = s
+    def _split(self, txt):
+        w = txt.split(); best = None
+        for k in range(1, len(w)):
+            a, b = " ".join(w[:k]), " ".join(w[k:])
+            m = max(self.d.textlength(a, font=F.SERIF(self.SIDE)), self.d.textlength(b, font=F.SERIF(self.SIDE)))
+            if best is None or m < best[0]: best = (m, [a, b])
+        return best[1]
+    def _ink_h(self, s):
+        bb = F.SERIF(s).getbbox(self.title); return bb[3] - bb[1]
+    def _touch(self, h):
+        s = 10
+        while self._ink_h(s + 1) <= h - 4: s += 1
+        return s
+    def _band(self, im, y, h, size):
+        d = ImageDraw.Draw(im); d.rectangle((self.x0, y, self.x1, y + h), fill=self.HL)
+        f = F.SERIF(int(round(size))); bb = f.getbbox(self.title); w = d.textlength(self.title, font=f)
+        d.text(((W - w) / 2, y + (h - (bb[3] - bb[1])) / 2 - bb[1]), self.title, font=f, fill=F.INK)
+    def draw(self, im, t):
+        k = INOUT(clip((t - self.t_shrink) / self.d_shrink))
+        h = self.big_h + (self.BAND_H - self.big_h) * k
+        size = self.big_size + (self.t_size - self.big_size) * k
+        a = EASE(clip((t - self.t_photo) / self.d_photo))
+        if a > 0: over(im, self.photo, self.px, self.py, a)
+        d = ImageDraw.Draw(im)
+        if t >= self.t_name:
+            n = int(clip((t - self.t_name) / (len(self.guest) * self.cps)) * len(self.guest))
+            typed = self.guest[:n]; d.text((self.x0, self.name_y), typed, font=self.nf, fill=F.INK)
+            if t < self.t_hand + .1 and (n < len(self.guest) or int((t - self.t_name) * 2.4) % 2 == 0):
+                cx = self.x0 + d.textlength(typed, font=self.nf) + 8; capt = self.name_top
+                d.rectangle((cx, capt, cx + 5, self.name_base), fill=F.INK)
+        p = clip((t - self.t_hand) / self.d_hand)
+        for row in self.hands:          # role and date at the same time; within each, line by line
+            tot = sum(n for _, n in row); done = 0
+            for hw, n in row:
+                hw.draw(im, clip((p * tot - done) / n)); done += n
+        self._band(im, self.band_y, h, size)   # on top, so the big band covers the card as it shrinks
+
+
+class NewsIntro(Intro):
+    """Wordmark (sped up as before), then the newspaper guest card in about 4 s, then the folder."""
+    def __init__(self, photo, guest, title, grain_png, blue, blue_edge, speed=1.0, role="", recorded=""):
+        super().__init__(photo, guest, title, grain_png, blue, blue_edge, speed)
+        self.card = NewsCard(photo, guest, title, role, recorded)
+        self.t_card = (self.t_wm_out + .95) / self.speed     # real seconds when the wordmark has gone
+        self.length = self.t_card + self.card.length
+    def frame(self, t):
+        im = Image.new("RGBA", (W, H), F.PAPER + (255,))
+        if t < self.t_card:
+            self.wm.draw(im, t * self.speed, fade=1 - EASE(clip((t * self.speed - self.t_wm_out) / .9)))
+        else:
+            self.card.draw(im, t - self.t_card)
+        return F.finish(im.convert("RGB"), self.G)
