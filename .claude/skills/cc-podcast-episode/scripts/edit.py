@@ -52,6 +52,10 @@ def edge(t, lo, hi, minrun=2, side=None):
                 # a start cut must not begin after it (beyond the transcript's slack)
                 if side == "end" and (i0 + j) / 100 < t - 0.15: d += 10
                 if side == "start" and (i0 + k) / 100 > t + 0.15: d += 10
+                # her note (Dec 15, "good" cut off the end of a quote): never leave speech on the wrong side
+                # of a cut. An end cut before t, or a start cut after t, must have no speech between it and t.
+                lo_, hi_ = (c, F(t)) if side == "end" else (F(t), c)
+                if hi_ > lo_ and dbs[lo_:hi_].max() > QUIET + 8: d += 5
                 if best is None or d < best[0]: best = (d, c)
             k = j
         else: k += 1
@@ -290,6 +294,66 @@ for k, (a, b) in enumerate(tp["body"]):
     regs += regions_for(a, b, "body", k)
 regs = trim_pauses(regs)
 
+# her note, Dec 15: never clip a word. A kept word whose sound falls partly in a gap between two kept
+# regions (transcript times drift, and a dip inside a word can pass for silence) pulls the region edge
+# out to the next real silence; if there is none before the next region, the two regions join and
+# whatever was cut between them stays in the audio (a filler, shown nowhere on screen).
+def _rescue(regs):
+    fixed = []
+    for _ in range(400):
+        changed = False
+        for i, wd in enumerate(words):
+            if i in cut_ids or wd["te"] - wd["ts"] < 0.06: continue
+            for k in range(len(regs) - 1):
+                r, q = regs[k], regs[k + 1]
+                if (r["role"], r["piece"]) != wd["key"] or (q["role"], q["piece"]) != wd["key"]: continue
+                g0, g1 = F(r["b"]), F(q["a"])
+                lost = [f for f in range(max(F(wd["ts"]), g0), min(F(wd["te"]), g1)) if dbs[f] > QUIET + 5]
+                if len(lost) < 3: continue
+                if lost[0] - g0 <= g1 - lost[-1]:        # the word runs on past r's end
+                    f = lost[-1] + 1
+                    while f < g1 and not (dbs[f] < QUIET and f + 1 < g1 and dbs[f + 1] < QUIET): f += 1
+                    if f < g1: r["b"] = f / 100 + 0.01
+                    else: r["b"] = q["b"]; r["join"] = True; regs.pop(k + 1)
+                else:                                    # the word starts before q's start
+                    f = lost[0] - 1
+                    while f > g0 and not (dbs[f] < QUIET and dbs[f - 1] < QUIET): f -= 1
+                    if f > g0: q["a"] = f / 100
+                    else: r["b"] = q["b"]; regs.pop(k + 1)
+                fixed.append((round(wd["ts"], 2), raw[i])); changed = True
+                break
+            else: continue
+            break
+        if not changed: break
+    # piece ends: a kept word that runs past the piece's last region (or starts before its first)
+    for k, r in enumerate(regs):
+        key = (r["role"], r["piece"])
+        last = k + 1 == len(regs) or (regs[k + 1]["role"], regs[k + 1]["piece"]) != key
+        first = k == 0 or (regs[k - 1]["role"], regs[k - 1]["piece"]) != key
+        for i, wd in enumerate(words):
+            if i in cut_ids or wd["key"] != key: continue
+            if last and wd["ts"] < r["b"] + 0.3 and wd["te"] > r["b"] + 0.03:
+                lost = [f for f in range(F(r["b"]), F(wd["te"])) if dbs[f] > QUIET + 5]
+                if len(lost) >= 3:
+                    f = lost[-1] + 1
+                    while f < nf - 1 and not (dbs[f] < QUIET and dbs[f + 1] < QUIET): f += 1
+                    r["b"] = f / 100 + 0.01; fixed.append((round(wd["ts"], 2), raw[i]))
+            if first and wd["te"] > r["a"] - 0.3 and wd["ts"] < r["a"] - 0.03:
+                lost = [f for f in range(F(wd["ts"]), F(r["a"])) if dbs[f] > QUIET + 5]
+                if len(lost) >= 3:
+                    f = lost[0] - 1
+                    while f > 1 and not (dbs[f] < QUIET and dbs[f - 1] < QUIET): f -= 1
+                    r["a"] = f / 100; fixed.append((round(wd["ts"], 2), raw[i]))
+    # anything cut that is now heard again stays off the screen
+    for i in list(cut_ids):
+        wd = words[i]; rs = [r for r in regs if (r["role"], r["piece"]) == wd["key"]]
+        fr = [f for f in range(F(wd["ts"]), F(wd["te"])) if dbs[f] > QUIET]
+        if fr and sum(any(F(r["a"]) <= f < F(r["b"]) for r in rs) for f in fr) >= 0.5 * len(fr):
+            cut_ids.discard(i); hide_ids.add(i)
+    return regs, fixed
+regs, rescued = _rescue(regs)
+print("words pulled back in whole (src t, word):", rescued)
+
 # each word is shown with the kept region it overlaps most (transcript times drift, so a midpoint
 # can fall in a pause we removed); a word mostly inside a cut is not shown
 owner = {}
@@ -344,6 +408,18 @@ n = int(0.02 * sr); out[-n:] *= np.linspace(1, 0, n)
 
 o = wave.open(f"{W}/speech_edit.wav", "wb"); o.setnchannels(1); o.setsampwidth(2); o.setframerate(sr)
 o.writeframes((np.clip(out, -1, 1) * 32767).astype(np.int16).tobytes()); o.close()
+# her note, Dec 15: never clip the end (or start) of a word. List every kept region edge that
+# falls inside a word that was not cut on purpose while the audio there is still speech.
+clipped = []
+for i, wd in enumerate(words):
+    if i in cut_ids or wd["te"] - wd["ts"] < 0.06: continue
+    rs = [r for r in regs if (r["role"], r["piece"]) == wd["key"]]
+    if not rs or wd["ts"] > max(r["b"] for r in rs) or wd["te"] < min(r["a"] for r in rs): continue
+    # frames of this word that carry speech and fall outside every kept region
+    fr = [k for k in range(F(wd["ts"]), F(wd["te"])) if dbs[k] > QUIET + 5]
+    lost = [k for k in fr if not any(F(r["a"]) <= k < F(r["b"]) for r in rs)]
+    if fr and len(lost) >= max(4, 0.35 * len(fr)): clipped.append((round(wd["ts"], 2), raw[i], len(lost), len(fr)))
+print("words heard in the source but cut short in the edit (src t, word, lost frames, speech frames):", clipped)
 json.dump(wmap, open(f"{W}/words_out.json", "w")); print("loud joins (edit t, src end, src start, dB):", loud_joins); json.dump(marks, open(f"{W}/marks.json", "w"))
 
 # ---- review list ----

@@ -52,17 +52,32 @@ def fits(words): return layout(words)[1] <= MAXL
 
 class Page:
     """One page of words. frame(k) = image with the first k words spoken."""
-    def __init__(self, words, color, grain_png, italic=False, photo=None):
+    def __init__(self, words, color, grain_png, italic=False, photo=None, trim=0):
         """photo: a cold-open spread, like the article's: film photo left, quote right."""
         size, lh, left, width = (SIZE, LH, LEFT, TEXT_W) if not photo else (60, 76, 1060, 720)
         f = (ITAL if italic else SERIF)(size)
         pos, n = layout(words, f, left, width)
         top = (H - n * lh) // 2 - 20
         dim, full = Image.new("RGB", (W, H), PAPER), Image.new("RGB", (W, H), PAPER)
+        self.anim = None
         if photo:   # her note, Dec 14: the photo is blown up to fill the left half, edge to edge, like the first Kelin video
-            p = Image.open(photo).convert("RGB"); PW = 960; s = max(PW / p.width, H / p.height)
-            p = p.resize((round(p.width * s), round(p.height * s)), Image.LANCZOS)
-            p = p.crop(((p.width - PW) // 2, (p.height - H) // 2, (p.width - PW) // 2 + PW, (p.height - H) // 2 + H))
+            PW = 960
+            def fill(p):
+                p = p.convert("RGB")
+                if trim: p = p.crop((trim, trim, p.width - trim, p.height - trim))
+                s = max(PW / p.width, H / p.height)
+                p = p.resize((round(p.width * s), round(p.height * s)), Image.LANCZOS)
+                return p.crop(((p.width - PW) // 2, (p.height - H) // 2, (p.width - PW) // 2 + PW, (p.height - H) // 2 + H))
+            src = Image.open(photo)
+            if getattr(src, "n_frames", 1) > 1:
+                # an animated GIF plays in the left half, looping (her note, Dec 15: the Brazil cities GIF)
+                fr, ends, t = [], [], 0.0
+                for i in range(src.n_frames):
+                    src.seek(i); fr.append(fill(src.copy())); t += (src.info.get("duration") or 100) / 1000; ends.append(t)
+                self.anim = (fr, ends)
+                p = fr[0]
+            else:
+                p = fill(src)
             for im in (dim, full): im.paste(p, (0, 0))
         dd, df = ImageDraw.Draw(dim), ImageDraw.Draw(full)
         LH_ = lh
@@ -73,8 +88,21 @@ class Page:
             self.boxes.append((int(x) - 2, y - 8, int(x + df.textlength(w, font=f)) + 4, y + LH_))
         for d in (dd, df): wordmark(d)
         self.dim, self.full, self.grain_png = dim, full, grain_png
-    def frame(self, k):
+    def gif_index(self, t):
+        fr, ends = self.anim; t = t % ends[-1]
+        for i, e in enumerate(ends):
+            if t < e: return i
+        return len(fr) - 1
+    def gif_changes(self, t0, t1):
+        """times (seconds from the page's start) in [t0, t1) where the GIF moves to its next frame"""
+        if not self.anim: return []
+        ends = self.anim[1]; L = ends[-1]; out = []; base = (t0 // L) * L
+        while base < t1:
+            out += [base + e for e in ends if t0 < base + e < t1]; base += L
+        return out
+    def frame(self, k, gi=None):
         im = self.dim.copy()
+        if self.anim and gi is not None: im.paste(self.anim[0][gi], (0, 0))
         for b in self.boxes[:k]: im.paste(self.full.crop(b), b[:2])
         return finish(im, self.grain_png)
 

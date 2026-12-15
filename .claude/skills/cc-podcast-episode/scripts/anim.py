@@ -173,7 +173,9 @@ class Folder:
         im.alpha_composite(self.sprite, (int(x), -60))
 
 class Intro:
-    def __init__(self, photo, guest, title, grain_png, blue, blue_edge):
+    def __init__(self, photo, guest, title, grain_png, blue, blue_edge, speed=1.0):
+        # speed > 1 plays the wordmark and guest card faster, hold included (Thais: 1.5, her note Dec 15)
+        self.speed = float(speed)
         self.G = grain_png; self.wm = Wordmark()
         p = Image.open(photo).convert("RGB"); s = min(p.size)
         self.photo = p.crop(((p.width - s) // 2, (p.height - s) // 2, (p.width + s) // 2, (p.height + s) // 2)).resize((720, 720), Image.LANCZOS).convert("RGBA")
@@ -190,11 +192,12 @@ class Intro:
         self.d_title = 2.4
         # the title then holds; the animation sits so that it ends 5.4 s after the title is written,
         # which is where the theme ends (her approved timing)
-        self.length = self.t_title + self.d_title + 5.4
+        self.length = (self.t_title + self.d_title + 5.4) / self.speed
         # the folder plays on its own, after the hosts' intro, right before the first question (her pick)
         self.d_folder, self.folder_hold, self.folder_fade = 1.35, .2, .6
         self.folder_length = self.d_folder + self.folder_hold + self.folder_fade
     def frame(self, t):
+        t = t * self.speed
         im = Image.new("RGBA", (W, H), F.PAPER + (255,))
         if t < self.t_wm_out + .95:
             self.wm.draw(im, t, fade=1 - EASE(clip((t - self.t_wm_out) / .9)))

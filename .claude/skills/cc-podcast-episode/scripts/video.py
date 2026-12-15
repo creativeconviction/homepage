@@ -112,7 +112,7 @@ has_intro = any(p[0]["role"] == "intro" for p in pages)
 # over the theme: the animated intro (anim.py); with no hosts' intro recorded yet, a quiet placeholder marks its slot
 import anim
 INTRO = anim.Intro(V["cover_photo"], V["guest"], V["title"], G, tuple(V.get("guest_color", [94, 158, 231])),
-                   tuple(V.get("guest_color_edge", [50, 95, 170])))
+                   tuple(V.get("guest_color_edge", [50, 95, 170])), speed=V.get("intro_speed", 1.0))
 # the animation starts as the music swells after the last quote and ends with the theme's final note
 anim_start = max(mm.get("music_up", mm["theme"][0]), mm["theme"][1] - INTRO.length)
 # the folder comes after the hosts' intro and opens onto the first question (her pick, Dec 14)
@@ -152,9 +152,19 @@ for k, (t, kind, i) in enumerate(events):
     p = pages[i]
     color = F.PINK if p[0]["spk"] in HOSTS else F.INK
     co = p[0]["role"] == "cold_open"
-    photo = plan["cold_open"][p[0]["piece"]].get("photo") if co else None
-    pg = F.Page([w["w"] for w in p], color, G, photo=photo)
+    cop = plan["cold_open"][p[0]["piece"]] if co else {}
+    photo = cop.get("photo")
+    pg = F.Page([w["w"] for w in p], color, G, photo=photo, trim=cop.get("photo_trim", 0))
     marks = [t] + [w["S"] for w in p] + [t_next]
+    if pg.anim:   # an animated photo: a new frame at every word and every GIF frame
+        cuts = sorted(set([m for m in marks if t <= m <= t_next] + [t + x for x in pg.gif_changes(0, t_next - t)]))
+        memo = {}
+        for a, b in zip(cuts, cuts[1:]):
+            if b - a <= 0.005 or (T1 and a > T1) or b < T0: continue
+            j = sum(1 for w in p if w["S"] <= a + 1e-6); gi = pg.gif_index(a - t)
+            if (j, gi) not in memo: memo[(j, gi)] = save(pg.frame(j, gi))
+            add(a, b, memo[(j, gi)])
+        continue
     for j in range(len(p) + 1):
         a, b = marks[j], min(marks[j + 1], t_next)
         if b - a > 0.005 and not (T1 and a > T1) and b >= T0: add(a, b, save(pg.frame(j)))

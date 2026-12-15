@@ -146,3 +146,16 @@ python3 $S/thumbnail.py <cover photo> <grain.png> $W/thumbnail.png --scale 2
 ## Hand-off
 Copy the deliverables (`episode.mp3`, `episode.mp4`, `chapters.txt`, `thumbnail.png`) to the
 project files, and attach them to your message. Publishing to YouTube and Substack is hers.
+
+## Never clip a word (her note, Dec 15)
+edit.py checks every kept word: if part of its sound falls in a gap between kept regions (or past a
+quote's end), the edge moves out to the next real silence, or the two regions join and the filler in
+between stays in the audio, hidden on screen. The run prints "words pulled back in whole" and
+"words ... cut short" (should be empty).
+
+## Guest colour and pacing
+- The guest's colour follows the site's cover colour cycle (assets/topline.js): Kelin sky/blue, Thais red
+  (#EF5B3E). Set video.guest_color, the red/blue portrait as cover_photo, and the cold-open portrait to match.
+- video.intro_speed (Thais: 1.5) plays the wordmark and guest card faster; cut music.intro_music_seconds by
+  the time saved so the animation still ends on the theme's last note.
+- A cold-open photo can be an animated GIF (cold_open[k].photo_trim trims a border); it loops in the left half.
