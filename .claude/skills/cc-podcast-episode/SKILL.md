@@ -164,7 +164,9 @@ between stays in the audio, hidden on screen. The run prints "words pulled back 
 Every sentence on screen must be grammatically correct with perfect punctuation, and no filler phrase is ever
 written ("I don't know", a leading "so" / "and so", "yeah", repeats like "we're, we're", stray starts like "It's I'm").
 After each render, read pages.txt (every screen's text) line by line and write captions.json in the work folder:
-{"<source word index>": "Display text"} or "" to keep a word off screen. Words in captions.json are shown exactly
+{"t:<word start in the raw recording, 2 decimals>": "Display text"} or "" to keep a word off screen (keys are raw times
+from words_out.json `t`, never word indexes: an index moves when the cut changes and the fix lands on the wrong word).
+The article and her Granola notes are the source of truth for what each sentence says; check every screen against them. Words in captions.json are shown exactly
 as written. A screen starts with a capital only where a sentence or turn starts; a mid-sentence pause no longer
 splits a screen, and long screens break after a comma before falling back to mid-clause.
 

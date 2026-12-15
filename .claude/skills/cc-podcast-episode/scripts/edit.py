@@ -398,7 +398,7 @@ for r in regs:
         rows.append((base / sr + (XF_S if joined else 0), kind, txt, len(wmap)))
     for i in range(N):
         if words[i]["key"] == (r["role"], r["piece"]) and owner.get(i) == id(r):
-            wmap.append(dict(i=i, w=raw[i], spk=words[i].get("spk", ""), role=r["role"], piece=r["piece"], hide=i in hide_ids or toks[i] in SIMPLE,
+            wmap.append(dict(i=i, t=round(float(words[i]["s"]), 2), w=raw[i], spk=words[i].get("spk", ""), role=r["role"], piece=r["piece"], hide=i in hide_ids or toks[i] in SIMPLE,
                              s=round((base + (min(max(words[i]["ts"], r["a"]), r["b"] - 0.05) - r["a"]) * sr) / sr, 3),
                              e=round((base + (max(min(words[i]["te"], r["b"]), min(max(words[i]["ts"], r["a"]), r["b"] - 0.05) + 0.05) - r["a"]) * sr) / sr, 3)))
     prev = r

@@ -37,8 +37,10 @@ wm.sort(key=lambda w: w["S"])
 # edited caption text, by source word index: {"146": "It's", "192": ""} ("" keeps the word off the screen).
 # Those words are written exactly as given; nothing passes their punctuation on.
 CAP = json.load(open("captions.json")) if os.path.exists("captions.json") else {}
+# keys are the word's start time in the raw recording ("t:1017.23"), so a change to the cut or the cold open
+# can never move a fix onto another word (Dec 15: index keys did, and a caption read "It's you consider yourself an app layer")
 for w in wm:
-    k = str(w.get("i"))
+    k = f"t:{w['t']:.2f}" if "t" in w else None
     if k in CAP:
         if CAP[k] == "": w["hide"] = True; w["cap"] = True
         else: w["w"] = " " + CAP[k]; w["hide"] = False; w["cap"] = True
