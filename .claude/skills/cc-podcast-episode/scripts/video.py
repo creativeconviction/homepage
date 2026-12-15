@@ -140,7 +140,8 @@ import anim
 _args = (V["cover_photo"], V["guest"], V["title"], G, tuple(V.get("guest_color", [94, 158, 231])),
          tuple(V.get("guest_color_edge", [50, 95, 170])))
 if V.get("card") == "news":   # the newspaper guest card (Thais, Dec 15)
-    INTRO = anim.NewsIntro(*_args, speed=V.get("intro_speed", 1.0), role=V.get("role", ""), recorded=V.get("recorded", ""))
+    INTRO = anim.NewsIntro(*_args, speed=V.get("intro_speed", 1.0), role=V.get("role", ""), recorded=V.get("recorded", ""),
+                           card_seconds=V.get("card_seconds", 5.0))
 else:
     INTRO = anim.Intro(*_args, speed=V.get("intro_speed", 1.0))
 # the animation starts as the music swells after the last quote and ends with the theme's final note
