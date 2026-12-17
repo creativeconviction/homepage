@@ -156,7 +156,8 @@ if V.get("card", "news") == "news":   # the newspaper guest card (Thais, Dec 15)
     INTRO = anim.NewsIntro(*_args, speed=V.get("intro_speed", 1.5), role=V.get("role", ""), recorded=V.get("recorded", ""),
                            card_seconds=V.get("card_seconds", 6.0), highlight=V.get("title_highlight", False),
                            wordmark=V.get("wordmark", "header"),
-                           wm_seconds=(t_each - 0.15) if t_each else None)
+                           wm_seconds=(t_each - 0.15) if t_each else None,
+                           folder=V.get("folder", "stripes"))
 else:
     INTRO = anim.Intro(*_args, speed=V.get("intro_speed", 1.0))
 # the animation starts as the music swells after the last quote and ends with the theme's final note
