@@ -77,6 +77,8 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
 .mission h2{margin:0 auto;max-width:1100px;padding:0 16px;box-sizing:border-box;font:400 var(--t-hero)/1 var(--serif);letter-spacing:-.02em;white-space:nowrap}
 .mission p a{text-decoration:underline;text-decoration-color:var(--hl);text-decoration-thickness:.12em;text-underline-offset:.2em;transition:text-decoration-thickness .2s}
 .mission p a:hover{text-decoration-thickness:.24em}
+/* small screens: the line wraps so it can stay big, well above the interview titles (22px) and the section titles (40px) */
+@media (max-width:620px){.mission h2{white-space:normal;text-wrap:balance;font-size:clamp(40px,11.5vw,52px)}.mission h2 br{display:none}}
 .mission p{margin:22px auto 0;max-width:34em;font:400 var(--t-lead)/1.5 var(--sans);color:var(--ink);text-wrap:balance}
 </style>
 
