@@ -17,6 +17,8 @@ arg = lambda k, d=None: float(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv 
 T0, T1 = arg("--from", 0.0), arg("--to")
 os.chdir(W)
 plan = json.load(open("plan.json")); V = plan["video"]; G = V["grain"]
+F.EDGE_STRIPE = V.get("edge_stripe", True)
+F.GRAIN_STRENGTH = V.get("grain_strength", 0.22)   # 1.0 for the site's baked paper tile (assets/home/paper.png)   # the About page's colour stripe on the right of every words screen (her note, Dec 17)
 wm = json.load(open("words_out.json")); mm = json.load(open("mix_marks.json"))
 PAUSE = plan.get("video", {}).get("pause_new_screen", 1.6)   # a pause this long starts a new screen
 HOSTS = set(plan.get("hosts", ["Libbie", "Rayouf"])) | {"Hosts"}
@@ -30,6 +32,11 @@ for w in wm:
 if os.path.exists("intro_words.json") and not mm.get("intro_is_slot"):
     for w in json.load(open("intro_words.json")):
         wm.append({"w": w["w"], "S": w["s"] + mm["intro"][0], "E": w["e"] + mm["intro"][0], "spk": w["spk"], "role": "intro"})
+# the hosts' welcome after the cold open (every episode, Dec 17): its words file sits next to its audio
+if mm.get("welcome") and mm.get("welcome_words") and os.path.exists(mm["welcome_words"]):
+    for w in json.load(open(mm["welcome_words"])):
+        wm.append({"w": " " + w["w"], "S": w["s"] + mm["welcome"][0], "E": w["e"] + mm["welcome"][0], "spk": w.get("spk", "Hosts"),
+                   "role": "welcome", "piece": w.get("piece", 0)})
 wm.sort(key=lambda w: w["S"])
 # Her rule (Dec 14): a filler can stay in the audio when cutting it would sound worse, but it is never written
 # on screen. A dropped word hands any sentence-ending mark to the word before it.
@@ -85,10 +92,14 @@ for a, b in zip(wm, wm[1:]):                  # a sentence starts with a capital
     if re.search(END, a["w"]) and a.get("role") == b.get("role"):
         j = 1 if b["w"][:1] in "“\"" else 0; b["w"] = b["w"][:j] + b["w"][j:j + 1].upper() + b["w"][j + 1:]
 # ---- turns -> pages ----
+BREAKS = {round(x, 2) for x in V.get("cold_open_breaks", [])}
 turns = []
 def same_turn(prev, w):
     if prev[0]["spk"] != w["spk"] or prev[0]["role"] != w["role"]: return False
-    if w["role"] == "cold_open": return prev[0].get("piece") == w.get("piece")   # one screen per quote
+    if w["role"] == "welcome":     # two screens: the names, then what the show is
+        return prev[0].get("piece") == w.get("piece")
+    if w["role"] == "cold_open":   # one screen per quote, plus any break she asked for (plan video.cold_open_breaks: raw word times)
+        return prev[0].get("piece") == w.get("piece") and round(w["t"], 2) not in BREAKS
     gap = w["S"] - prev[-1]["E"]
     # a pause mid-sentence (a filler hidden there, a breath) keeps the sentence on its screen
     return gap < PAUSE or (gap < 4.0 and not re.search(END, prev[-1]["w"].strip()))
@@ -143,7 +154,8 @@ _args = (V["cover_photo"], V["guest"], V["title"], G, tuple(V.get("guest_color",
          tuple(V.get("guest_color_edge", [180, 55, 35])))
 if V.get("card", "news") == "news":   # the newspaper guest card (Thais, Dec 15): the default; "card": "classic" for the Kelin card
     INTRO = anim.NewsIntro(*_args, speed=V.get("intro_speed", 1.5), role=V.get("role", ""), recorded=V.get("recorded", ""),
-                           card_seconds=V.get("card_seconds", 6.0))
+                           card_seconds=V.get("card_seconds", 6.0), highlight=V.get("title_highlight", False),
+                           wordmark=V.get("wordmark", "header"))
 else:
     INTRO = anim.Intro(*_args, speed=V.get("intro_speed", 1.0))
 # the animation starts as the music swells after the last quote and ends with the theme's final note

@@ -1,5 +1,5 @@
 """Assemble the episode with CC's own music:
-  cold open (dry) -> theme ("Postcast Intro", trimmed from the FRONT so it always ends on its
+  cold open (dry) -> hosts' welcome (assets/cc-welcome.mp3, every episode) -> theme ("Postcast Intro", trimmed from the FRONT so it always ends on its
   own final note) -> hosts' intro -> interview -> outro ("Postcast Loop" fades in under the
   goodbye, rises after the last word, then fades out).
 Usage: mix.py WORK   (uses speech_master.wav, marks.json, optional intro_master.wav, plan.json "music")
@@ -22,9 +22,26 @@ from common import load, save, active_rms, SR
 W = sys.argv[1]; plan = json.load(open(f"{W}/plan.json")); M = plan.get("music", {})
 os.chdir(W)
 sp = load("speech_master.wav"); marks = json.load(open("marks.json"))
-T = marks["cold_open_end"]; v = active_rms(sp[:int(max(T, 30) * SR)])
+TQ = marks["cold_open_end"]; v = active_rms(sp[:int(max(TQ, 30) * SR)])
 Z = lambda s: np.zeros(int(s * SR), np.float32)
 def g(db): return 10 ** (db / 20)
+
+# ---- the hosts' welcome (her note, Dec 17: "we will use this in every audio + video") ----
+# "Welcome to Creative Conviction. I'm Libbie. And I'm Rayouf. Each episode, we sit down with someone
+# exceptional at their craft across creativity and technology." Their own recording (assets/cc-welcome.mp3,
+# from the Kelin episode), right after the cold open, over the same soft loop. The swell and the theme
+# follow it. Plan "welcome": false leaves it out; "welcome": "path.mp3" uses another take.
+WEL = plan.get("welcome", True)
+WEL_FILE = WEL if isinstance(WEL, str) else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "cc-welcome.mp3")
+WEL_WORDS = os.path.splitext(os.path.abspath(WEL_FILE))[0] + "-words.json"
+welcome = Z(0); t_wel = TQ
+if WEL:
+    welcome = load(WEL_FILE)
+    welcome *= v * g(M.get("welcome_db", 0)) / active_rms(welcome)
+    n = int(0.02 * SR); welcome[:n] *= np.linspace(0, 1, n); welcome[-n:] *= np.linspace(1, 0, n)
+    t_wel = TQ + M.get("welcome_gap", 1.0)
+# T: where the spoken opening (quotes + welcome) ends; the music swells from here
+T = t_wel + len(welcome) / SR if WEL else TQ
 
 intro = load("intro_master.wav") if os.path.exists("intro_master.wav") else None
 slot = None
@@ -133,7 +150,7 @@ ov = min(M.get("intro_overlap", 0), len(intro) / SR, len(theme) / SR)
 t_intro = t_theme + len(theme) / SR - ov + (0.5 if not ov and len(intro) else 0)
 # with no hosts' intro, the folder opens over the theme's last note and the first question follows it
 t_body = t_intro + len(intro) / SR + plan.get("folder_gap", 1.0)   # room for the folder before the first question
-total_speech_after = len(sp) / SR - T
+total_speech_after = len(sp) / SR - TQ
 end_speech = t_body + total_speech_after
 outro_alone, outro_fade = M.get("outro_alone", 7), M.get("outro_fade", 5)
 out = np.zeros(int((end_speech + outro_alone + 0.5) * SR), np.float32)
@@ -141,7 +158,8 @@ out = np.zeros(int((end_speech + outro_alone + 0.5) * SR), np.float32)
 def put(sig, t, gain=1.0):
     i = int(t * SR); j = min(i + len(sig), len(out)); out[i:j] += sig[:j - i] * gain
 
-put(sp[:int(T * SR)], 0)
+put(sp[:int(TQ * SR)], 0)
+if WEL: put(welcome, t_wel)
 if bed is not None: put(bed, 0)
 if len(theme):
     env = np.ones(len(theme), np.float32)
@@ -151,7 +169,7 @@ if len(theme):
         env[max(k - r, 0):k] = np.linspace(1, env[-1], k - max(k - r, 0))
     put(theme * env, t_theme)
 put(intro, t_intro)
-put(sp[int(T * SR):], t_body)
+put(sp[int(TQ * SR):], t_body)
 
 # ---- outro loop ----
 if M.get("loop"):
@@ -169,9 +187,10 @@ if M.get("loop"):
     put(lp * env, t0)
 
 save("episode_mix.wav", out)
-mm = {"cold_open_end": T, "music_up": T + 0.2, "theme": [t_theme, t_theme + len(theme) / SR], "intro": [t_intro, t_intro + len(intro) / SR],
+mm = {"cold_open_end": TQ, "welcome": [t_wel, T] if WEL else None, "welcome_words": WEL_WORDS if WEL and os.path.exists(WEL_WORDS) else None,
+      "music_up": T + 0.2, "theme": [t_theme, t_theme + len(theme) / SR], "intro": [t_intro, t_intro + len(intro) / SR],
       "intro_is_slot": bool(slot), "music_alone": [T + 0.2, t_intro if len(intro) else t_body], "interview_start": t_body, "speech_end": end_speech,
       "outro": [end_speech - M.get("outro_lead", 5), len(out) / SR], "total": len(out) / SR,
-      "body_offset": t_body - T}
+      "body_offset": t_body - TQ}
 json.dump(mm, open("mix_marks.json", "w"), indent=1)
 print(json.dumps(mm, indent=1))

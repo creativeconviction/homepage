@@ -1,0 +1,170 @@
+[
+{
+"w": "Welcome",
+"s": 0.38,
+"e": 0.66,
+"spk": "Hosts",
+"piece": 0
+},
+{
+"w": "to",
+"s": 0.66,
+"e": 0.96,
+"spk": "Hosts",
+"piece": 0
+},
+{
+"w": "Creative",
+"s": 0.96,
+"e": 1.22,
+"spk": "Hosts",
+"piece": 0
+},
+{
+"w": "Conviction.",
+"s": 1.22,
+"e": 1.7,
+"spk": "Hosts",
+"piece": 0
+},
+{
+"w": "I'm",
+"s": 2.28,
+"e": 2.52,
+"spk": "Hosts",
+"piece": 0
+},
+{
+"w": "Libbie.",
+"s": 2.52,
+"e": 2.76,
+"spk": "Hosts",
+"piece": 0
+},
+{
+"w": "And",
+"s": 3.26,
+"e": 3.36,
+"spk": "Hosts",
+"piece": 0
+},
+{
+"w": "I'm",
+"s": 3.36,
+"e": 3.58,
+"spk": "Hosts",
+"piece": 0
+},
+{
+"w": "Rayouf.",
+"s": 3.58,
+"e": 3.88,
+"spk": "Hosts",
+"piece": 0
+},
+{
+"w": "Each",
+"s": 4.64,
+"e": 4.8,
+"spk": "Hosts",
+"piece": 1
+},
+{
+"w": "episode,",
+"s": 4.8,
+"e": 5.28,
+"spk": "Hosts",
+"piece": 1
+},
+{
+"w": "we",
+"s": 5.28,
+"e": 5.52,
+"spk": "Hosts",
+"piece": 1
+},
+{
+"w": "sit",
+"s": 5.52,
+"e": 5.68,
+"spk": "Hosts",
+"piece": 1
+},
+{
+"w": "down",
+"s": 5.68,
+"e": 5.88,
+"spk": "Hosts",
+"piece": 1
+},
+{
+"w": "with",
+"s": 5.88,
+"e": 6.02,
+"spk": "Hosts",
+"piece": 1
+},
+{
+"w": "someone",
+"s": 6.02,
+"e": 6.28,
+"spk": "Hosts",
+"piece": 1
+},
+{
+"w": "exceptional",
+"s": 6.28,
+"e": 6.8,
+"spk": "Hosts",
+"piece": 1
+},
+{
+"w": "at",
+"s": 6.8,
+"e": 7.0,
+"spk": "Hosts",
+"piece": 1
+},
+{
+"w": "their",
+"s": 7.0,
+"e": 7.16,
+"spk": "Hosts",
+"piece": 1
+},
+{
+"w": "craft",
+"s": 7.16,
+"e": 7.58,
+"spk": "Hosts",
+"piece": 1
+},
+{
+"w": "across",
+"s": 7.58,
+"e": 8.04,
+"spk": "Hosts",
+"piece": 1
+},
+{
+"w": "creativity",
+"s": 8.04,
+"e": 8.5,
+"spk": "Hosts",
+"piece": 1
+},
+{
+"w": "and",
+"s": 8.5,
+"e": 9.0,
+"spk": "Hosts",
+"piece": 1
+},
+{
+"w": "technology.",
+"s": 9.0,
+"e": 9.6,
+"spk": "Hosts",
+"piece": 1
+}
+]

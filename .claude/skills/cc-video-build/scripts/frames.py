@@ -21,7 +21,9 @@ SANS = lambda s: _f("Inter-Regular.otf", s)
 def mix(c, a): return tuple(round(PAPER[i] + (c[i] - PAPER[i]) * a) for i in range(3))
 
 _grain = {}
-def grain(path, strength=0.22):
+GRAIN_STRENGTH = 0.22   # the old grain.png at 22%; the site's paper tile (assets/home/paper.png) is baked at full strength: 1.0
+def grain(path, strength=None):
+    strength = GRAIN_STRENGTH if strength is None else strength
     if path not in _grain:
         g = Image.open(path).convert("L"); t = Image.new("L", (W, H))
         for y in range(0, H, g.height):
@@ -37,6 +39,16 @@ def wordmark(d, size=34, right=W - 72, bottom=H - 72):
     w1, w2 = d.textlength("Creative ", font=a), d.textlength("Conviction", font=b)
     x = right - w1 - w2; y = bottom - size
     d.text((x, y), "Creative ", font=a, fill=INK); d.text((x + w1, y), "Conviction", font=b, fill=PINK)
+
+# The site's eight print colours, top to bottom, as the thin stripe down the About page's right edge.
+# Her note, Dec 17: on every screen where the words run with the audio. video.py sets EDGE_STRIPE from
+# plan "video": {"edge_stripe": true}.
+PRINT = [(243, 125, 182), (246, 222, 61), (74, 143, 231), (243, 155, 71), (67, 184, 110), (185, 154, 232), (239, 91, 62), (159, 211, 242)]
+EDGE_STRIPE, STRIPE_W = False, 16
+def edge_stripe(d, w=None):
+    w = w or STRIPE_W
+    for i, c in enumerate(PRINT):
+        d.rectangle((W - w, round(i * H / 8), W - 1, round((i + 1) * H / 8) - 1), fill=c)
 
 def layout(words, font=None, left=LEFT, width=TEXT_W):
     """Place words into lines. Returns [(x, line, text)] per word and the number of lines."""
@@ -86,7 +98,9 @@ class Page:
             y = top + ln * LH_
             dd.text((x, y), w, font=f, fill=mix(color, 0.36)); df.text((x, y), w, font=f, fill=color)
             self.boxes.append((int(x) - 2, y - 8, int(x + df.textlength(w, font=f)) + 4, y + LH_))
-        for d in (dd, df): wordmark(d)
+        for d in (dd, df):
+            wordmark(d)
+            if EDGE_STRIPE: edge_stripe(d)
         self.dim, self.full, self.grain_png = dim, full, grain_png
     def gif_index(self, t):
         fr, ends = self.anim; t = t % ends[-1]

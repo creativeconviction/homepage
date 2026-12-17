@@ -37,25 +37,28 @@ transcripts (the repo is public).
 - `$W/article.txt`: the article's text, one paragraph a line.
 - The article page (`interviews/<slug>/index.html`): title, role, recorded date, cover photo
   (`interviews/images/<slug>.jpg`, already in the guest's colour filter), photos for the quotes.
-- The site grain: `assets/grain.png` in this repo.
+- The site paper: `assets/home/paper.png` in this repo (the tile the site itself uses), at `"grain_strength": 1.0`.
 - Her Granola notes, for the caption check.
 
 ## The plan
-Add a `video` block to `$W/plan.json`, and a photo per cold-open quote. Thais's values are the
+Add a `video` block to `$W/plan.json`. The cold open is one quote, words only (her call, Dec 17). Thais's values are the
 defaults in the code, so write what differs per guest:
 ```json
 {
-  "cold_open": [{"photo": ".../photos/q1.jpg"}, {"photo": ".../photos/q3.gif", "photo_trim": 8}],
+  "cold_open": [{}],
   "chapters": [{"at": "first words of the section, as they are in the edit", "title": "Short title"}],
   "video": {"guest": "Full Name", "title": "Article title", "cover_photo": ".../guest-red.jpg",
-            "grain": ".../assets/grain.png", "guest_color": [239, 91, 62], "guest_color_edge": [180, 55, 35],
-            "intro_speed": 1.5, "card": "news", "card_seconds": 6.0,
+            "grain": ".../assets/home/paper.png", "grain_strength": 1.0, "guest_color": [239, 91, 62], "guest_color_edge": [180, 55, 35],
+            "intro_speed": 1.5, "card": "news", "card_seconds": 6.0, "wordmark": "header",
+            "title_highlight": false, "edge_stripe": true, "cold_open_breaks": [362.30],
             "role": "Founder and CEO of Company", "recorded": "Recorded November 2026",
             "text_fixes": {"Libby": "Libbie"}}
 }
 ```
 - `role` and `recorded` come from the article's header. Check the recorded month with her if the
   page's date was a guess.
+- `cold_open_breaks`: raw word times where the quote moves to a second screen (Thais: "And I was
+  like..." opens screen two, with "We're creating...").
 - `text_fixes` corrects how Whisper heard names and brands, with the article's spelling. Two-word
   fixes are applied before one-word ones.
 
@@ -94,31 +97,35 @@ python3 $V/thumbnail.py <cover photo> <grain.png> $W/thumbnail.png --scale 2
 Chapter phrases must be the words as they are in the edit; fix any the run reports as not found.
 
 ## The video
-- **Page:** 1920x1080, CC paper #F1EFEA with the site grain. Spoken words fill the screen in
-  EB Garamond regular and reveal as they're said. Hosts in pink #F37DB6, the guest in ink. No name
-  labels. A pause over 1.6 s starts a new screen, but a sentence never splits mid-clause across a
-  pause; long screens break after a comma.
-- **Cold open:** each quote with a picture in the left half. By default the picture fills the half
-  edge to edge. A picture that must be seen whole (a logo, a circle, artwork) is shown on paper:
-  `python3 $V/contain_photo.py in.png out.jpg` and use `out.jpg`. An animated GIF loops in the left
-  half (`photo_trim` trims a border).
+- **Page:** 1920x1080, CC paper #F1EFEA with the site's own paper texture (never a stand-in grain).
+  Spoken words fill the screen in EB Garamond regular and reveal as they're said. Hosts in pink
+  #F37DB6, the guest in ink. No name labels. The About page's colour stripe runs down the right
+  edge of every words screen (`edge_stripe`). A pause over 1.6 s starts a new screen, but a
+  sentence never splits mid-clause across a pause; long screens break after a comma.
+- **Cold open:** one quote, words only, no picture. It starts where the article's sentence starts
+  (Thais: "At Exa," not "I think at Exa").
+- **Hosts' welcome (every episode):** right after the quote, their own recording from the Kelin
+  episode, in pink, on two screens: "Welcome to Creative Conviction. I'm Libbie. And I'm Rayouf."
+  then "Each episode, we sit down with someone exceptional at their craft across creativity and
+  technology." `mix.py` places it and `video.py` reads its words from
+  `podcast-ready/assets/cc-welcome-words.json`. Don't change these words.
 - **Intro, over the theme (`anim.py`, `intro_speed` 1.5):**
-  1. The Creative Conviction wordmark assembles like the first load of creativeconviction.ai, with
-     no tagline.
-  2. The guest card, 6 s (`card: "news"`, `card_seconds: 6`): the article title is wiped on in a
-     full highlight band, left to right like a highlighter, big, filling the top down to the name
-     line, then shrinks into a band across the top. The guest's photo fades in as it shrinks. The
-     full name types out across the width. Then the role (bottom left) and "Recorded <Month Year>"
-     (bottom right), level with the bottom of the photo, type out at the same time. All EB Garamond
-     regular, black, sizes only. No lines, no logo on the card.
+  1. The wordmark exactly as in the site header: one line, EB Garamond 400, "Creative" upright in
+     ink #161514, "Conviction" in the header's pink italic. It types in letter by letter, centred,
+     at the card title's size, holds about a second and fades. No growing, no flying letters.
+  2. The guest card, 6 s (`card: "news"`, `card_seconds: 6`): the article title types in at its
+     final small size across the top, with no highlight. Then the full name types out with the
+     guest's photo fading in, then the role (bottom left) and "Recorded <Month Year>" (bottom
+     right). All EB Garamond regular, black, sizes only. No lines, no logo on the card.
   3. A flat folder in the guest's colour (no outline, no shadow) is pulled in by its tab until it
-     covers the screen, then fades back to paper, and the first question starts. No hosts' intro.
+     covers the screen, then fades back to paper, and the first question starts.
   `card: "classic"` brings back the Kelin card (photo slides left, name typed, title handwritten).
 - **End card:** the wordmark alone, no URL line.
 - **Thumbnail:** the cover photo as a centred square on paper with grain, 1280x720.
 
-Known gap: the wordmark (`frames.py`) still sets "Conviction" in italic EB Garamond, as the site
-logo does. Her rule bans italic Garamond; ask her before changing the logo.
+The wordmark matches the site header, italic "Conviction" included (her note, Dec 17: "the same
+colors + thickness as my logo as it appears on the header on my website"). Take exact values from
+this repo's CSS, never by eye.
 
 ## Hand-off
 Copy the deliverables (`episode.mp4`, `chapters.txt`, `thumbnail.png`) to the project files and

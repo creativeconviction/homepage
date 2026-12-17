@@ -81,6 +81,125 @@ class Wordmark:
             over(im, sp, cx - sp.width / 2, cy - sp.height / 2, o)
         # (the site's tagline is left out: her note, Dec 14)
 
+class TypedWordmark:
+    """The wordmark exactly as the homepage intro plays it (index.html, Dec 17; her note: use it instead of the
+    scattered letters, ignore the background). "Creative" over "Conviction" in EB Garamond 800, "Conviction" italic
+    and without the dots on its i's, capital C's at 1.3x; the bottom line fills the width inside the page padding
+    and the top line is .75 of it, centred. It starts small in the middle of the screen (scale min(side*1.6/width, .6),
+    side = .36 of the short edge), types in one letter every 100 ms from 500 ms with a caret, then from 2.45 s grows over
+    1.2 s on cubic-bezier(.65,0,.2,1) to full size at the top. On the site the letters are paper over the video; here
+    they are ink on the paper. Then it holds and fades so the guest card can follow."""
+    START, STEP, D0, GROW, PAD, TOP = .5, .1, .35, 1.2, 28, 72
+    def __init__(self, color=None, hold=.6, fade=.6):
+        self.color = color or F.INK
+        lines = [("Creative", F.SERIF, False), ("Conviction", F.ITAL, True)]
+        def font(fn, s):
+            f = fn(max(1, int(round(s)))); f.set_variation_by_axes([800]); return f
+        avail = W - 2 * self.PAD
+        def width(txt, fn, s, dotless):
+            tot = 0
+            for c in txt:
+                ch = "\u0131" if dotless and c == "i" else c
+                fs = s * 1.3 if c == "C" else s
+                tot += font(fn, fs).getlength(ch) - .025 * fs
+            return tot
+        S = 400 * avail / width("Conviction", F.ITAL, 400, True)
+        S = S * avail / width("Conviction", F.ITAL, S, True)
+        s1 = .75 * S
+        f0 = font(F.SERIF, 100); a, d = f0.font.ascent / 100, f0.font.descent / 100
+        base = lambda fs: (.78 - (a + d)) / 2 * fs + a * fs
+        # line tops inside the h1 (as the page's CSS lays them out)
+        top1, top2 = .2 * s1, 1.1 * s1 - .5 * S + .3 * S
+        self.line_top = [0.0, 1.1 * s1 - .5 * S]
+        self.line_fs = [s1, S]
+        self.h = 1.1 * s1 - .5 * S + 1.2 * S
+        x0s = [(avail - width("Creative", F.SERIF, s1, False)) / 2, -.04 * S]
+        bases = [top1 + base(s1), top2 + base(S)]
+        self.letters = []    # (char, font, x, baseline, pen x after it, line)
+        for k, ((txt, fn, dotless), fs, x, b) in enumerate(zip(lines, self.line_fs, x0s, bases)):
+            for c in txt:
+                ch = "\u0131" if dotless and c == "i" else c
+                cs = fs * 1.3 if c == "C" else fs
+                f = font(fn, cs); adv = f.getlength(ch) - .025 * cs
+                self.letters.append((ch, f, x, b, x + adv, k)); x += adv
+        # the full-size sprite, with room around it for overhangs
+        self.m = 60
+        self.sw, self.sh = int(avail + 2 * self.m), int(self.h + 2 * self.m)
+        self.sprites = {}
+        self.ws = min(min(W, H) * .36 * 1.6 / avail, .6)
+        self.tx, self.ty = (W - avail * self.ws) / 2 - self.PAD, H / 2 - self.TOP - self.h * self.ws / 2
+        self.typed = self.START + len(self.letters) * self.STEP + .15
+        self.t_docked = self.typed + self.GROW
+        self.t_fade, self.d_fade = self.t_docked + hold, fade
+        self.length = self.t_fade + fade
+    def sprite(self, n):
+        if n not in self.sprites:
+            im = Image.new("RGBA", (self.sw, self.sh), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+            for ch, f, x, b, _, _ in self.letters[:n]:
+                d.text((x + self.m, b + self.m), ch, font=f, fill=self.color + (255,), anchor="ls")
+            self.sprites[n] = im
+        return self.sprites[n]
+    def draw(self, im, t, fade=None):
+        L = len(self.letters)
+        if t < self.START: return
+        n = min(L, int((t - self.START) / self.STEP) + 1)
+        caret = t < self.START + L * self.STEP
+        p = INOUT2(clip((t - self.typed) / self.GROW))
+        s = self.ws + (1 - self.ws) * p
+        tx, ty = self.tx * (1 - p), self.ty * (1 - p)
+        o = 1 - EASE(clip((t - self.t_fade) / self.d_fade)) if fade is None else fade
+        if o <= 0: return
+        sp = self.sprite(n)
+        if abs(s - 1) > 1e-4:
+            sp = sp.resize((max(1, round(self.sw * s)), max(1, round(self.sh * s))), Image.LANCZOS)
+        ox, oy = self.PAD + tx - self.m * s, self.TOP + ty - self.m * s
+        over(im, sp, ox, oy, o)
+        if caret:
+            _, _, _, _, px, k = self.letters[n - 1]
+            fs = self.line_fs[k]; lh = (1.1 if k == 0 else 1.2) * fs
+            cx = self.PAD + tx + px * s; cy = self.TOP + ty + (self.line_top[k] + lh - fs * .86) * s
+            ImageDraw.Draw(im).rectangle((cx, cy, cx + max(2, 1.35 * s) - 1, cy + fs * .72 * s), fill=self.color + (255,))
+
+INOUT2 = bezier(.65, 0, .2, 1)
+
+class HeaderWordmark:
+    """The wordmark as the site's header shows it (her note and screenshot, Dec 17): one line, EB Garamond 400,
+    letter-spacing -.01em, "Creative" upright in ink, "Conviction" italic in the site pink, on the site's paper.
+    It types in at the homepage's pace (first letter at .5 s, one every .1 s, caret after the last letter shown),
+    stays put at the size of the guest card's title for a second, then fades so the card can follow. No grow."""
+    START, STEP = .5, .1
+    def __init__(self, size, hold=1.0, fade=.6):
+        f1, f2 = F.SERIF(size), F.ITAL(size); self.size = size
+        ls = -.01 * size
+        chars = [(c, f1, F.INK) for c in "Creative"] + [(" ", f1, F.INK)] + [(c, f2, F.PINK) for c in "Conviction"]
+        x, pos = 0.0, []
+        for c, f, col in chars:
+            pos.append((c, f, col, x)); x += f.getlength(c) + ls
+        w = x - ls
+        x0 = (W - w) / 2
+        bb = f1.getbbox("C"); self.cap_top, self.base = bb[1], f1.getbbox("e")[3]
+        self.y = (H - (self.base - self.cap_top)) / 2 - self.cap_top
+        self.chars = [(c, f, col, x0 + px) for c, f, col, px in pos]
+        self.letters = [k for k, (c, *_r) in enumerate(self.chars) if c != " "]
+        self.typed = self.START + len(self.letters) * self.STEP + .15
+        self.t_fade, self.d_fade = self.typed + hold, fade
+        self.length = self.t_fade + fade
+    def draw(self, im, t):
+        if t < self.START: return
+        L = len(self.letters)
+        n = min(L, int((t - self.START) / self.STEP) + 1)
+        upto = self.letters[n - 1]
+        o = 1 - EASE(clip((t - self.t_fade) / self.d_fade))
+        if o <= 0: return
+        layer = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
+        for c, f, col, x in self.chars[:upto + 1]:
+            d.text((x, self.y), c, font=f, fill=col + (255,))
+        if t < self.START + L * self.STEP:
+            c, f, col, x = self.chars[upto]
+            cx = x + f.getlength(c) + max(4, self.size * .05)
+            d.rectangle((cx, self.y + self.cap_top, cx + max(3, self.size * .03), self.y + self.base), fill=F.INK + (255,))
+        over(im, layer, 0, 0, o)
+
 def _thin(m):
     """Zhang-Suen thinning of a boolean mask (numpy only): the centre line of each letter."""
     m = m.copy().astype(np.uint8)
@@ -243,8 +362,9 @@ class NewsCard:
       the name is typed out with a caret; then the role and the date are typed out at the same time; a short hold."""
     M, GAP, BAND_H, SIDE = 96, 56, 84, 48
     HL = (242, 191, 177)
-    def __init__(self, photo, guest, title, role, recorded, total=6.0):
+    def __init__(self, photo, guest, title, role, recorded, total=6.0, highlight=True, typed_title=False):
         self.guest, self.title = guest, title
+        self.highlight = highlight      # False: the title alone, no colour block behind it (Thais, Dec 17)
         d = ImageDraw.Draw(Image.new("RGB", (8, 8))); self.d = d
         x0, x1 = self.M, W - self.M; self.x0, self.x1 = x0, x1
         self.band_y = self.M
@@ -276,6 +396,12 @@ class NewsCard:
         self.t_photo, self.d_photo = 1.35 * k, .55 * k
         self.t_name, self.d_name = 1.75 * k, .95 * k
         self.t_side, self.d_side = 2.85 * k, 1.0 * k
+        self.typed_title = typed_title
+        if typed_title:   # her note, Dec 17: the title types in at its final size first, then the name, then the two side lines
+            self.t_title, self.d_title = 0, .9 * k
+            self.t_photo, self.d_photo = 1.0 * k, .55 * k
+            self.t_name, self.d_name = 1.05 * k, .95 * k
+            self.t_side, self.d_side = 2.15 * k, 1.0 * k
         self.length = total
         # the big start: the band runs from the top margin to the name's baseline; the title as big as fits
         self.big_h = self.name_base - self.band_y
@@ -299,7 +425,7 @@ class NewsCard:
         return s
     def _band(self, im, y, h, size, wipe=1.0):
         layer = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
-        d.rectangle((self.x0, y, self.x1, y + h), fill=self.HL + (255,))
+        if self.highlight: d.rectangle((self.x0, y, self.x1, y + h), fill=self.HL + (255,))
         f = F.SERIF(int(round(size))); bb = f.getbbox(self.title); w = d.textlength(self.title, font=f)
         d.text(((W - w) / 2, y + (h - (bb[3] - bb[1])) / 2 - bb[1]), self.title, font=f, fill=F.INK + (255,))
         if wipe < 1:   # a highlighter swept left to right: a soft, slightly ragged leading edge
@@ -335,20 +461,33 @@ class NewsCard:
                     last = i == len(lines) - 1
                     on = q < 1 or (last and t < self.t_side + self.d_side + .5)
                     self._type(d, x, y, ln, self.sf, q, on, t - self.t_side)
+        if self.typed_title:
+            f = F.SERIF(int(round(self.t_size))); bb = f.getbbox(self.title); w = d.textlength(self.title, font=f)
+            y = self.band_y + (self.BAND_H - (bb[3] - bb[1])) / 2 - bb[1]
+            self._type(d, (W - w) / 2, y, self.title, f, (t - self.t_title) / self.d_title, t < self.t_name, t - self.t_title)
+            return
         self._band(im, self.band_y, h, size, OUT(clip((t - self.t_wipe) / self.d_wipe)))   # on top, so the big band covers the card as it shrinks
 
 
 class NewsIntro(Intro):
     """Wordmark (sped up as before), then the newspaper guest card (card_seconds, 6 by default: her pick, Dec 15), then the folder."""
-    def __init__(self, photo, guest, title, grain_png, blue, blue_edge, speed=1.0, role="", recorded="", card_seconds=6.0):
+    def __init__(self, photo, guest, title, grain_png, blue, blue_edge, speed=1.0, role="", recorded="", card_seconds=6.0, highlight=True, wordmark="header"):
         super().__init__(photo, guest, title, grain_png, blue, blue_edge, speed)
-        self.card = NewsCard(photo, guest, title, role, recorded, card_seconds)
-        self.t_card = (self.t_wm_out + .95) / self.speed     # real seconds when the wordmark has gone
+        header = wordmark == "header"
+        self.card = NewsCard(photo, guest, title, role, recorded, card_seconds, highlight, typed_title=header)
+        self.typed_wm = wordmark in ("typed", "header")
+        if header:          # the header logo, typed at the card title's size, held a second (her note, Dec 17)
+            self.wm = HeaderWordmark(int(round(self.card.t_size))); self.t_card = self.wm.length
+        elif self.typed_wm:   # the homepage's typed wordmark, at the site's own timing (her note, Dec 17)
+            self.wm = TypedWordmark(); self.t_card = self.wm.length
+        else:
+            self.t_card = (self.t_wm_out + .95) / self.speed     # real seconds when the wordmark has gone
         self.length = self.t_card + self.card.length
     def frame(self, t):
         im = Image.new("RGBA", (W, H), F.PAPER + (255,))
         if t < self.t_card:
-            self.wm.draw(im, t * self.speed, fade=1 - EASE(clip((t * self.speed - self.t_wm_out) / .9)))
+            if self.typed_wm: self.wm.draw(im, t)
+            else: self.wm.draw(im, t * self.speed, fade=1 - EASE(clip((t * self.speed - self.t_wm_out) / .9)))
         else:
             self.card.draw(im, t - self.t_card)
         return F.finish(im.convert("RGB"), self.G)
