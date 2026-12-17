@@ -46,17 +46,17 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
 .word h1 span:first-child{text-align:center;padding-top:.2em}
 .word h1 span:nth-child(2){font-style:italic;margin-top:-.5em;padding-top:.3em!important;margin-left:-.24em}
 .word h1{position:relative}
-.word h1 i{font-style:inherit;display:inline-block;opacity:0;color:transparent}
+.word h1 i{font-style:inherit;display:inline-block;visibility:hidden;color:transparent}
 /* paper colour and texture, clipped to the letters of each line */
 .word h1 span{background:url(/assets/home/paper.png) 0 0/256px var(--paper);background-blend-mode:multiply;-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .2em .12em;margin-left:-.2em;margin-right:-.2em}
-.word h1 i.on{opacity:1}
+.word h1 i.on{visibility:visible}
 .caret{position:absolute;left:0;top:0;width:.045em;background:var(--paper);opacity:0;pointer-events:none}
 .caret.on{opacity:1}
 .caret.blink{animation:blink .5s step-end 2}
 @keyframes blink{50%{opacity:0}}
 .word h1 i.cap{font-size:1.3em;line-height:0;vertical-align:baseline;padding-left:.25em;margin-left:-.25em}
 @keyframes fade{to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.win{clip-path:none!important}.word h1 i,header,.replay{opacity:1}}
+@media (prefers-reduced-motion:reduce){.win{clip-path:none!important}.word h1 i{visibility:visible}header,.replay{opacity:1}}
 </style>
 
 <section class="hero" aria-label="Intro">
