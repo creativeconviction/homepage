@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A landing page for Creative Conviction that opens on textured paper, reveals a square window of a grainy illustrated West Village crosswalk, types the wordmark in paper-coloured serif letters, then opens the video full screen. Below are a large mission line, numbered lists of interviews, writing and community events, an about note, contact links and three drifting rows of library images.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,800;1,400;1,800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--paper:#F1EFEA;--bg:light-dark(#F1EFEA,#161514);--ink:light-dark(#161514,#F1EFEA);--ink2:light-dark(#4A4641,#c9c4bb);--ink3:light-dark(#6E6A63,#a29d94);--sky:#9FD3F2;--pink:#F37DB6;--yellow:#F6DE3D;--blue:#4A8FE7;--orange:#F39B47;--green:#43B86E;--lilac:#B99AE8;--red:#EF5B3E;--serif:"EB Garamond",Garamond,"Iowan Old Style",Georgia,serif;--sans:"Inter",ui-sans-serif,system-ui,-apple-system,sans-serif;--ease:cubic-bezier(.16,1,.3,1);--pad:clamp(16px,2.4vw,28px);--rail:0px;--clear:0px;
   /* type scale: serif for voice, Inter for information. Nothing else. */
@@ -30,8 +30,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 html::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:url(/assets/grain.png) 0 0/256px;mix-blend-mode:multiply;opacity:.22}
 @media (prefers-color-scheme:dark){html::after{opacity:.1}}
 @media print{html::after{display:none}}
-/* Conviction in the signature pink, as in the header wordmark */
-.word h1 span:nth-child(2){background-color:var(--pink)}
 </style>
 <link rel="icon" type="image/x-icon" href="/favicon.ico" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -46,21 +44,16 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
 .hero{position:relative;height:100svh;background:var(--paper);overflow:hidden}
 .win{position:absolute;inset:0;clip-path:inset(50% 50% 50% 50%)}
 .win video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.word{position:absolute;left:var(--pad);right:calc(var(--pad) + var(--rail));top:72px;z-index:10;color:var(--paper);pointer-events:none}
-.word h1{margin:0;font-family:var(--serif);font-weight:800;letter-spacing:-.025em;white-space:nowrap;transform-origin:0 0;visibility:hidden}
-.word h1 span{display:block;line-height:.78}
-.word h1 span:first-child{text-align:center;padding-top:.2em}
-.word h1 span:nth-child(2){font-style:italic;margin-top:-.42em;padding-top:.3em!important;margin-left:-.24em}
-.word h1{position:relative}
+.word{position:absolute;inset:0;z-index:10;display:grid;place-items:center;pointer-events:none}
+/* the wordmark, as in the header: Creative upright in paper, Conviction italic in pink, stacked and centred.
+   It types in light inside the square, then grows bigger and heavier as the window opens */
+.word h1{position:relative;margin:0;font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1;white-space:nowrap;text-align:center;transform-origin:50% 50%;visibility:hidden}
+.word h1 .ln{display:block;background:var(--paper);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.1em .3em .16em}
+.word h1 .ln+.ln{font-style:italic;background-color:var(--pink);margin-top:-.2em}
 .word h1 i{font-style:inherit;display:inline-block;visibility:hidden;color:transparent}
-/* paper colour and texture, clipped to the letters of each line */
-.word h1 span{background:var(--paper);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .2em .12em;margin-left:-.2em;margin-right:-.2em}
 .word h1 i.on{visibility:visible}
-.caret{position:absolute;left:0;top:0;width:.045em;background:var(--paper);opacity:0;pointer-events:none}
+.caret{position:absolute;left:0;top:0;width:.04em;background:var(--paper);opacity:0;pointer-events:none}
 .caret.on{opacity:1}
-.caret.blink{animation:blink .5s step-end 2}
-@keyframes blink{50%{opacity:0}}
-.word h1 i.cap{font-size:1.3em;line-height:0;vertical-align:baseline;padding-left:.25em;margin-left:-.25em}
 @keyframes fade{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.win{clip-path:none!important}.word h1 i{visibility:visible}header,.replay{opacity:1}}
 </style>
@@ -73,7 +66,7 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
   <div class="win" id="win">
     <video id="v" poster="/assets/home/hero8_poster.jpg" autoplay muted loop playsinline preload="auto"></video>
   </div>
-  <div class="word"><h1 id="wm" aria-label="Creative Conviction"><span>Creative</span><span>Conviction</span></h1></div>
+  <div class="word"><h1 id="wm" aria-label="Creative Conviction"><span class="ln">Creative</span><span class="ln">Conviction</span></h1></div>
 </section>
 
 <style>
@@ -239,13 +232,9 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
   const wm=$('#wm'), word=$('.word'), v=$('#v'), win=$('#win');
   // phones get a lighter copy of the loop
   v.src=matchMedia('(max-width:760px)').matches?'/assets/home/hero8_m.mp4':'/assets/home/hero8.mp4'; v.play().catch(()=>{});
-  const lines=[...wm.querySelectorAll('span')];
+  const lines=[...wm.querySelectorAll('.ln')];
   const words=lines.map(l=>l.textContent);
-  // "Creative" keeps its dot; "Conviction" drops its dots so "Creative" can tuck in
-  let k=0;
-  lines.forEach((l,j)=>{l.innerHTML=[...words[j]].map(c=>{
-    const ch=c;
-    return `<i${c==='C'?' class="cap"':''}>${ch}</i>`}).join('')});
+  lines.forEach((l,j)=>{l.innerHTML=[...words[j]].map(c=>`<i>${c}</i>`).join('')});
   // typed in, one letter at a time, with a caret
   const letters=[...wm.querySelectorAll('i')];
   const START=500, STEP=100, TYPED=START+letters.length*STEP+150; // ms until the last letter is down
@@ -255,10 +244,10 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
     if(n===shown)return; shown=n;
     letters.forEach((l,i)=>l.classList.toggle('on',i<n));
     if(n<=0||n>letters.length){caret.className='caret';return}
-    const l=letters[n-1], line=l.parentElement, fs=parseFloat(line.style.fontSize)||100;
+    const l=letters[n-1], line=l.parentElement, fs=parseFloat(getComputedStyle(line).fontSize)||100;
     caret.style.left=(l.offsetLeft+l.offsetWidth)+'px';
-    caret.style.top=(line.offsetTop+line.offsetHeight-fs*.86)+'px';
-    caret.style.height=(fs*.72)+'px';
+    caret.style.top=(line.offsetTop+fs*.24)+'px';
+    caret.style.height=(fs*.74)+'px';
     caret.style.background=line===lines[1]?'var(--pink)':'';caret.className='caret on';
   };
   const type=clock=>{
@@ -275,55 +264,54 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
   };
 
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const RATIO=.75;
-  let anims=[];
+  const LIGHT=400, BOLD=800;
+  let anims=[], F=100;
   // layout widths ignore the intro's scale transform, so a re-fit mid-animation can't blow the size up
-  const textW=el=>[...el.querySelectorAll('i')].reduce((w,i)=>w+i.offsetWidth-(parseFloat(getComputedStyle(i).paddingLeft)||0),0);
+  const textW=el=>[...el.querySelectorAll('i')].reduce((w,i)=>w+i.offsetWidth,0);
+  const measure=(wt,fs)=>{const o=wm.style.fontWeight;wm.style.fontWeight=wt;wm.style.fontSize=fs+'px';
+    const r={w:Math.max(...lines.map(textW)),h:wm.offsetHeight};wm.style.fontWeight=o;return r};
+  // final size: the heavy wordmark, about three quarters of the screen wide and never taller than half of it
   const fit=()=>{
-    const avail=word.clientWidth,[top,bot]=lines;
-    bot.style.fontSize='100px';
-    const F=100*avail/textW(bot);
-    bot.style.fontSize=F+'px';
-    const G=F*avail/textW(bot);
-    bot.style.fontSize=G+'px'; top.style.fontSize=(G*RATIO)+'px';
+    const m=measure(BOLD,100), W=word.clientWidth, H=word.clientHeight;
+    F=Math.min(100*W*(W<700?.86:.72)/m.w, 100*H*.5/m.h);
+    wm.style.fontSize=F+'px';
   };
   const play=()=>{
     fit(); wm.style.visibility='visible';
     anims.forEach(a=>a.cancel()); anims=[];
-    if(reduce){win.style.clipPath='none';return}
+    if(reduce){win.style.clipPath='none';wm.style.fontWeight=BOLD;return}
     const W=innerWidth,H=innerHeight, side=Math.min(W,H)*(W<700?.5:.36), t=(H-side)/2, l=(W-side)/2;
-    const D0=350, OPEN=800, GROW=1200, total=(TYPED-D0)+GROW, at=ms=>ms/total;
-    const timing={duration:total,delay:D0,easing:'linear',fill:'both'};
+    // the light wordmark sits inside the square at about three quarters of its width
+    const m=measure(LIGHT,F); wm.style.fontSize=F+'px';
+    const ws=Math.min(side*.74/m.w, side*.6/m.h);
+    // one clock for everything: the square grows while "Creative" types, holds for "Conviction",
+    // then opens to full screen as the wordmark grows and thickens
+    const GROW=1200, total=TYPED+GROW, at=ms=>Math.min(1,ms/total);
+    const SQ=START+words[0].length*STEP, hold=at(TYPED);
+    const timing={duration:total,easing:'linear',fill:'both'};
     const io='cubic-bezier(.65,0,.2,1)', out='cubic-bezier(.16,1,.3,1)';
-    const hold=at(TYPED-D0);
     anims.push(win.animate([
-      {clipPath:'inset(50% 50% 50% 50%)',easing:out},
-      {clipPath:`inset(${t}px ${l}px ${t}px ${l}px)`,offset:at(OPEN)},
+      {clipPath:'inset(50% 50% 50% 50%)'},
+      {clipPath:'inset(50% 50% 50% 50%)',offset:at(START-STEP),easing:out},
+      {clipPath:`inset(${t}px ${l}px ${t}px ${l}px)`,offset:at(SQ)},
       {clipPath:`inset(${t}px ${l}px ${t}px ${l}px)`,offset:hold,easing:io},
-      {clipPath:'inset(16px 16px 16px 16px)',offset:hold+(1-hold)*.7,easing:io},
       {clipPath:'inset(0px 0px 0px 0px)'}],timing));
-    // the illustration starts slightly zoomed into the stripes and eases back as the window opens
     v.style.transformOrigin='50% 50%';
-    const from='scale(1.2)';
-    anims.push(v.animate([{transform:from},{transform:from,offset:hold,easing:io},{transform:'none'}],timing));
-    // in the square the whole name sits inside the window, centred on its letters (not its padded box), so nothing runs onto the paper
-    const r=wm.getBoundingClientRect(), lr=letters.map(l=>l.getBoundingClientRect());
-    const L=Math.min(...lr.map(b=>b.left)), R=Math.max(...lr.map(b=>b.right));
-    const s0=getComputedStyle(lines[0]), s1=getComputedStyle(lines[1]), b0=lines[0].getBoundingClientRect(), b1=lines[1].getBoundingClientRect();
-    const T=b0.top+parseFloat(s0.paddingTop), B=b1.bottom-parseFloat(s1.paddingBottom);
-    const ws=Math.min(side*.84/(R-L), side*.8/(B-T), .6), cx=(L+R)/2, cy=(T+B)/2;
-    const wf=`translate(${W/2-r.left-ws*(cx-r.left)}px,${H/2-r.top-ws*(cy-r.top)}px) scale(${ws})`;
-    anims.push(wm.animate([{transform:wf},{transform:wf,offset:hold,easing:io},{transform:'none'}],timing));
-    // header arrives once the wordmark has docked
+    anims.push(v.animate([{transform:'scale(1.2)'},{transform:'scale(1.2)',offset:hold,easing:io},{transform:'none'}],timing));
+    anims.push(wm.animate([
+      {transform:`scale(${ws})`,fontWeight:LIGHT},
+      {transform:`scale(${ws})`,fontWeight:LIGHT,offset:hold,easing:io},
+      {transform:'none',fontWeight:BOLD}],timing));
+    // header arrives once the window is open
     document.querySelectorAll('header').forEach(e=>anims.push(e.animate([{opacity:0},{opacity:1}],{duration:800,delay:TYPED+GROW*.8,fill:'both',easing:'ease'})));
-    // re-fit only after the intro: a re-fit mid-flight moves the letters away from the transforms computed above
+    // re-fit only after the intro: a re-fit mid-flight would change the sizes the animation was set up with
     intro=true;
-    Promise.all(anims.map(a=>a.finished)).then(()=>{intro=false;if(refit){refit=false;fit()}}).catch(()=>{});
+    Promise.all(anims.map(a=>a.finished)).then(()=>{intro=false;wm.style.fontWeight=BOLD;if(refit){refit=false;fit()}}).catch(()=>{});
     return anims[0];
   };
   // measure only once the real EB Garamond weights are in, never a fallback font
   const fontsIn=document.fonts?Promise.race([
-    Promise.all(['800 100px "EB Garamond"','italic 800 100px "EB Garamond"'].map(f=>document.fonts.load(f,'Conviction'))).then(()=>document.fonts.ready),
+    Promise.all(['400 100px "EB Garamond"','800 100px "EB Garamond"','italic 400 100px "EB Garamond"','italic 800 100px "EB Garamond"'].map(f=>document.fonts.load(f,'Conviction'))).then(()=>document.fonts.ready),
     new Promise(r=>setTimeout(r,3000))
   ]):Promise.resolve();
   let started=false, intro=false, refit=false;
