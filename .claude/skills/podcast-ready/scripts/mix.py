@@ -1,5 +1,5 @@
 """Assemble the episode with CC's own music:
-  cold open (dry) -> hosts' welcome (assets/cc-welcome.mp3, every episode) -> theme ("Postcast Intro", trimmed from the FRONT so it always ends on its
+  cold open (dry) -> theme, with the hosts' welcome over it (assets/cc-welcome.mp3, every episode) -> theme ("Postcast Intro", trimmed from the FRONT so it always ends on its
   own final note) -> hosts' intro -> interview -> outro ("Postcast Loop" fades in under the
   goodbye, rises after the last word, then fades out).
 Usage: mix.py WORK   (uses speech_master.wav, marks.json, optional intro_master.wav, plan.json "music")
@@ -26,22 +26,23 @@ TQ = marks["cold_open_end"]; v = active_rms(sp[:int(max(TQ, 30) * SR)])
 Z = lambda s: np.zeros(int(s * SR), np.float32)
 def g(db): return 10 ** (db / 20)
 
-# ---- the hosts' welcome (her note, Dec 17: "we will use this in every audio + video") ----
+# ---- the hosts' welcome (her notes, Dec 17: "we will use this in every audio + video") ----
 # "Welcome to Creative Conviction. I'm Libbie. And I'm Rayouf. Each episode, we sit down with someone
 # exceptional at their craft across creativity and technology." Their own recording (assets/cc-welcome.mp3,
-# from the Kelin episode), right after the cold open, over the same soft loop. The swell and the theme
-# follow it. Plan "welcome": false leaves it out; "welcome": "path.mp3" uses another take.
+# from the Kelin episode). It plays over the intro music, where the video shows the wordmark and then the
+# guest card ("each episode..." brings the card in), with the music lowered under it. The theme runs on past it
+# to its own final note. Plan "welcome": false leaves it out; "welcome": "path.mp3" uses another take.
 WEL = plan.get("welcome", True)
 WEL_FILE = WEL if isinstance(WEL, str) else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "cc-welcome.mp3")
 WEL_WORDS = os.path.splitext(os.path.abspath(WEL_FILE))[0] + "-words.json"
-welcome = Z(0); t_wel = TQ
+welcome = Z(0)
 if WEL:
     welcome = load(WEL_FILE)
     welcome *= v * g(M.get("welcome_db", 0)) / active_rms(welcome)
     n = int(0.02 * SR); welcome[:n] *= np.linspace(0, 1, n); welcome[-n:] *= np.linspace(1, 0, n)
-    t_wel = TQ + M.get("welcome_gap", 1.0)
-# T: where the spoken opening (quotes + welcome) ends; the music swells from here
-T = t_wel + len(welcome) / SR if WEL else TQ
+T = TQ
+# the welcome starts as the swell after the last quote peaks (about where the theme comes in)
+t_wel = T + 0.2 + M.get("swell", 3.0) + M.get("welcome_delay", 0.0)
 
 intro = load("intro_master.wav") if os.path.exists("intro_master.wav") else None
 slot = None
@@ -90,6 +91,7 @@ if len(lp): lp = lp / (active_rms(lp[:30 * SR]) + 1e-9) * v
 TH_DB = M.get("theme_db", -6); XF = M.get("theme_crossfade", 4.9); SWELL = M.get("swell", 3.0)
 t0 = T + 0.2 + SWELL                                   # the theme comes in about here
 music_end = T + 0.2 + M.get("intro_music_seconds", 12.1)   # the theme's final note, after the animation
+if WEL: music_end = max(music_end, t_wel + len(welcome) / SR + M.get("welcome_tail", 1.5))   # the theme outlasts the welcome
 bed = None
 if len(theme):
     want = max(music_end - t0, 4.0)
@@ -107,7 +109,10 @@ if len(theme):
         Sb, St = spec(lp), spec(theme)
         Lf = int(XF * 40); L_th = len(theme) / SR
         best = (-1, 0, 0)
-        for si in range(max(int((L_th - want - 2.0) * 40), 0), min(int((L_th - want + 2.0) * 40), len(St) - Lf)):
+        si_hi = int((L_th - want + 2.0) * 40)
+        if WEL:   # the theme's last note comes after the welcome, so the folder never cuts the hosts off
+            si_hi = min(si_hi, int((L_th - (t_wel + len(welcome) / SR + M.get("welcome_tail", 1.5) - (t0 - 1.2))) * 40))
+        for si in range(max(int((L_th - want - 2.0) * 40), 0), min(si_hi, len(St) - Lf)):
             for ti in range(max(int((t0 - 1.2) * 40), 0), min(int((t0 + 1.5) * 40), len(Sb) - Lf)):
                 sc = float(np.einsum("ij,ij->", Sb[ti:ti + Lf], St[si:si + Lf])) / Lf
                 if sc > best[0]: best = (sc, si, ti)
@@ -159,7 +164,7 @@ def put(sig, t, gain=1.0):
     i = int(t * SR); j = min(i + len(sig), len(out)); out[i:j] += sig[:j - i] * gain
 
 put(sp[:int(TQ * SR)], 0)
-if WEL: put(welcome, t_wel)
+music = np.zeros_like(out); _out = out; out = music        # music on its own track, so it can be lowered under the welcome
 if bed is not None: put(bed, 0)
 if len(theme):
     env = np.ones(len(theme), np.float32)
@@ -168,6 +173,16 @@ if len(theme):
         env[k:] = g(M.get("under_db", -18) - M.get("theme_db", -6))
         env[max(k - r, 0):k] = np.linspace(1, env[-1], k - max(k - r, 0))
     put(theme * env, t_theme)
+out = _out
+if WEL:
+    a_, b_ = t_wel, t_wel + len(welcome) / SR
+    t = np.arange(len(music)) / SR; r = 0.5; lo = g(M.get("welcome_duck_db", -9))
+    dk = np.ones(len(music), np.float32)
+    dn = (t > a_ - r) & (t < b_ + r)
+    dk[dn] = lo + (1 - lo) * np.clip(np.maximum((a_ - t[dn]) / r, (t[dn] - b_) / r), 0, 1)
+    music *= dk
+    put(welcome, t_wel)
+out += music
 put(intro, t_intro)
 put(sp[int(TQ * SR):], t_body)
 
@@ -187,7 +202,7 @@ if M.get("loop"):
     put(lp * env, t0)
 
 save("episode_mix.wav", out)
-mm = {"cold_open_end": TQ, "welcome": [t_wel, T] if WEL else None, "welcome_words": WEL_WORDS if WEL and os.path.exists(WEL_WORDS) else None,
+mm = {"cold_open_end": TQ, "welcome": [t_wel, t_wel + len(welcome) / SR] if WEL else None, "welcome_words": WEL_WORDS if WEL and os.path.exists(WEL_WORDS) else None,
       "music_up": T + 0.2, "theme": [t_theme, t_theme + len(theme) / SR], "intro": [t_intro, t_intro + len(intro) / SR],
       "intro_is_slot": bool(slot), "music_alone": [T + 0.2, t_intro if len(intro) else t_body], "interview_start": t_body, "speech_end": end_speech,
       "outro": [end_speech - M.get("outro_lead", 5), len(out) / SR], "total": len(out) / SR,

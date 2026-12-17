@@ -21,12 +21,13 @@ is public). The one audio file in the skill is the hosts' welcome, which is alre
 - **Never clip a word.** Not at a cut, not at a quote's end. `edit.py` prints "words cut short",
   which must be empty before anyone hears it.
 - **Each cold-open quote ends exactly where she picks.**
-- **One cold-open quote, then the hosts' welcome, every episode** (her call, Dec 17): the quote,
-  a second of the soft loop, then "Welcome to Creative Conviction. I'm Libbie. And I'm Rayouf.
-  Each episode, we sit down with someone exceptional at their craft across creativity and
-  technology." in their own voices (`assets/cc-welcome.mp3`, from the Kelin episode). Then the
-  swell, the theme and the first question. `mix.py` does this by default; `"welcome": false` in
-  `plan.json` leaves it out.
+- **One cold-open quote, then the hosts' welcome, every episode** (her calls, Dec 17): the quote,
+  the swell, then "Welcome to Creative Conviction. I'm Libbie. And I'm Rayouf. Each episode, we
+  sit down with someone exceptional at their craft across creativity and technology." in their
+  own voices (`assets/cc-welcome.mp3`, from the Kelin episode) over the theme, with the music
+  lowered under it (`welcome_duck_db`, -9). The video shows the wordmark, then the guest card from
+  "Each episode". The theme ends after the welcome, then the first question. `mix.py` does this by
+  default; `"welcome": false` in `plan.json` leaves it out.
 - **The music feels like one song.** The hand-over from the loop to the theme must not jolt.
 - **Wait for all her notes before re-running.** When she says more notes are coming, hold.
 - Never publish, upload or send anything; that is hers.
@@ -86,8 +87,8 @@ only `guest`, the paths and anything that differs need writing:
             "under_cold_open_db": -13, "swell": 3.0, "theme_crossfade": 4.9}
 }
 ```
-`music.welcome_gap` (1.0) is the pause before the welcome and `music.welcome_db` (0) its level
-against the voices. `folder_gap` is the gap after the theme's last note where the video's folder transition plays.
+`music.welcome_db` (0) is the welcome's level against the voices and `welcome_tail` (1.5) how
+long the theme runs on after it. `folder_gap` is the gap after the theme's last note where the video's folder transition plays.
 Leave `intro_slot` out. If she asks for a longer hosts' intro after the theme, run `$S/intro.py` on their recording
 (it writes `intro_master.wav`, which `mix.py` then places after the theme).
 

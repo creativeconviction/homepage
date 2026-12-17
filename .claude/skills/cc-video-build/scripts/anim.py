@@ -163,26 +163,33 @@ class TypedWordmark:
 INOUT2 = bezier(.65, 0, .2, 1)
 
 class HeaderWordmark:
-    """The wordmark as the site's header shows it (her note and screenshot, Dec 17): one line, EB Garamond 400,
-    letter-spacing -.01em, "Creative" upright in ink, "Conviction" italic in the site pink, on the site's paper.
-    It types in at the homepage's pace (first letter at .5 s, one every .1 s, caret after the last letter shown),
-    stays put at the size of the guest card's title for a second, then fades so the card can follow. No grow."""
+    """The wordmark in the site header's look (her notes and screenshot, Dec 17): EB Garamond 400, letter-spacing
+    -.01em, "Creative" upright in ink, "Conviction" italic in the site pink, on the site's paper. Stacked, "Creative"
+    over "Conviction", each centred, at the size of the guest's name on the card (her note, Dec 17, 5:08 PM). It
+    types in at the homepage's pace (first letter at .5 s, one every .1 s, caret after the last letter shown) while
+    the hosts' welcome plays over it, stays put, then fades as the card comes in. No grow.
+    `length`: seconds until the card (the welcome's "Each episode..."); else typed + `hold` + `fade`."""
     START, STEP = .5, .1
-    def __init__(self, size, hold=1.0, fade=.6):
+    def __init__(self, size, hold=1.0, fade=.6, stacked=True, length=None):
         f1, f2 = F.SERIF(size), F.ITAL(size); self.size = size
         ls = -.01 * size
-        chars = [(c, f1, F.INK) for c in "Creative"] + [(" ", f1, F.INK)] + [(c, f2, F.PINK) for c in "Conviction"]
-        x, pos = 0.0, []
-        for c, f, col in chars:
-            pos.append((c, f, col, x)); x += f.getlength(c) + ls
-        w = x - ls
-        x0 = (W - w) / 2
+        lines = [[(c, f1, F.INK) for c in "Creative"], [(c, f2, F.PINK) for c in "Conviction"]]
+        if not stacked: lines = [lines[0] + [(" ", f1, F.INK)] + lines[1]]
         bb = f1.getbbox("C"); self.cap_top, self.base = bb[1], f1.getbbox("e")[3]
-        self.y = (H - (self.base - self.cap_top)) / 2 - self.cap_top
-        self.chars = [(c, f, col, x0 + px) for c, f, col, px in pos]
-        self.letters = [k for k, (c, *_r) in enumerate(self.chars) if c != " "]
+        lead = size * 1.0                                   # baseline to baseline
+        block = (self.base - self.cap_top) + lead * (len(lines) - 1)
+        y0 = (H - block) / 2 - self.cap_top
+        self.chars = []
+        for i, ln in enumerate(lines):
+            x, pos = 0.0, []
+            for c, f, col in ln: pos.append((c, f, col, x)); x += f.getlength(c) + ls
+            x0 = (W - (x - ls)) / 2
+            self.chars += [(c, f, col, x0 + px, y0 + i * lead) for c, f, col, px in pos]
+        self.letters = [k for k, ch in enumerate(self.chars) if ch[0] != " "]
         self.typed = self.START + len(self.letters) * self.STEP + .15
-        self.t_fade, self.d_fade = self.typed + hold, fade
+        self.d_fade = fade
+        self.t_fade = (length - fade) if length else self.typed + hold
+        self.t_fade = max(self.t_fade, self.typed)
         self.length = self.t_fade + fade
     def draw(self, im, t):
         if t < self.START: return
@@ -192,12 +199,12 @@ class HeaderWordmark:
         o = 1 - EASE(clip((t - self.t_fade) / self.d_fade))
         if o <= 0: return
         layer = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
-        for c, f, col, x in self.chars[:upto + 1]:
-            d.text((x, self.y), c, font=f, fill=col + (255,))
+        for c, f, col, x, y in self.chars[:upto + 1]:
+            d.text((x, y), c, font=f, fill=col + (255,))
         if t < self.START + L * self.STEP:
-            c, f, col, x = self.chars[upto]
+            c, f, col, x, y = self.chars[upto]
             cx = x + f.getlength(c) + max(4, self.size * .05)
-            d.rectangle((cx, self.y + self.cap_top, cx + max(3, self.size * .03), self.y + self.base), fill=F.INK + (255,))
+            d.rectangle((cx, y + self.cap_top, cx + max(3, self.size * .03), y + self.base), fill=F.INK + (255,))
         over(im, layer, 0, 0, o)
 
 def _thin(m):
@@ -471,13 +478,13 @@ class NewsCard:
 
 class NewsIntro(Intro):
     """Wordmark (sped up as before), then the newspaper guest card (card_seconds, 6 by default: her pick, Dec 15), then the folder."""
-    def __init__(self, photo, guest, title, grain_png, blue, blue_edge, speed=1.0, role="", recorded="", card_seconds=6.0, highlight=True, wordmark="header"):
+    def __init__(self, photo, guest, title, grain_png, blue, blue_edge, speed=1.0, role="", recorded="", card_seconds=6.0, highlight=True, wordmark="header", wm_seconds=None):
         super().__init__(photo, guest, title, grain_png, blue, blue_edge, speed)
         header = wordmark == "header"
         self.card = NewsCard(photo, guest, title, role, recorded, card_seconds, highlight, typed_title=header)
         self.typed_wm = wordmark in ("typed", "header")
-        if header:          # the header logo, typed at the card title's size, held a second (her note, Dec 17)
-            self.wm = HeaderWordmark(int(round(self.card.t_size))); self.t_card = self.wm.length
+        if header:          # the header logo, stacked, at the guest name's size, until the welcome's "Each episode" (Dec 17)
+            self.wm = HeaderWordmark(self.card.nf.size, length=wm_seconds); self.t_card = self.wm.length
         elif self.typed_wm:   # the homepage's typed wordmark, at the site's own timing (her note, Dec 17)
             self.wm = TypedWordmark(); self.t_card = self.wm.length
         else:

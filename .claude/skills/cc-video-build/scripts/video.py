@@ -32,11 +32,13 @@ for w in wm:
 if os.path.exists("intro_words.json") and not mm.get("intro_is_slot"):
     for w in json.load(open("intro_words.json")):
         wm.append({"w": w["w"], "S": w["s"] + mm["intro"][0], "E": w["e"] + mm["intro"][0], "spk": w["spk"], "role": "intro"})
-# the hosts' welcome after the cold open (every episode, Dec 17): its words file sits next to its audio
-if mm.get("welcome") and mm.get("welcome_words") and os.path.exists(mm["welcome_words"]):
-    for w in json.load(open(mm["welcome_words"])):
-        wm.append({"w": " " + w["w"], "S": w["s"] + mm["welcome"][0], "E": w["e"] + mm["welcome"][0], "spk": w.get("spk", "Hosts"),
-                   "role": "welcome", "piece": w.get("piece", 0)})
+# the hosts' welcome (every episode, Dec 17) has no words on screen: it plays over the wordmark, and the guest
+# card comes in on "Each episode..." (her note, Dec 17, 5:08 PM). Its words file gives that moment.
+WEL = mm.get("welcome")
+t_each = None
+if WEL and mm.get("welcome_words") and os.path.exists(mm["welcome_words"]):
+    ww = json.load(open(mm["welcome_words"]))
+    t_each = next((w["s"] for w in ww if w.get("piece", 0) == 1), None)
 wm.sort(key=lambda w: w["S"])
 # Her rule (Dec 14): a filler can stay in the audio when cutting it would sound worse, but it is never written
 # on screen. A dropped word hands any sentence-ending mark to the word before it.
@@ -96,8 +98,6 @@ BREAKS = {round(x, 2) for x in V.get("cold_open_breaks", [])}
 turns = []
 def same_turn(prev, w):
     if prev[0]["spk"] != w["spk"] or prev[0]["role"] != w["role"]: return False
-    if w["role"] == "welcome":     # two screens: the names, then what the show is
-        return prev[0].get("piece") == w.get("piece")
     if w["role"] == "cold_open":   # one screen per quote, plus any break she asked for (plan video.cold_open_breaks: raw word times)
         return prev[0].get("piece") == w.get("piece") and round(w["t"], 2) not in BREAKS
     gap = w["S"] - prev[-1]["E"]
@@ -155,7 +155,8 @@ _args = (V["cover_photo"], V["guest"], V["title"], G, tuple(V.get("guest_color",
 if V.get("card", "news") == "news":   # the newspaper guest card (Thais, Dec 15): the default; "card": "classic" for the Kelin card
     INTRO = anim.NewsIntro(*_args, speed=V.get("intro_speed", 1.5), role=V.get("role", ""), recorded=V.get("recorded", ""),
                            card_seconds=V.get("card_seconds", 6.0), highlight=V.get("title_highlight", False),
-                           wordmark=V.get("wordmark", "header"))
+                           wordmark=V.get("wordmark", "header"),
+                           wm_seconds=(t_each - 0.15) if t_each else None)
 else:
     INTRO = anim.Intro(*_args, speed=V.get("intro_speed", 1.0))
 # the animation starts as the music swells after the last quote and ends with the theme's final note
@@ -163,6 +164,7 @@ else:
 # with no hosts' intro it opens over the theme's last note, so the animation ends where the folder starts
 t_folder = mm["interview_start"] - 0.25 - INTRO.folder_length
 anim_start = max(mm.get("music_up", mm["theme"][0]), min(mm["theme"][1], t_folder) - INTRO.length)
+if WEL and t_each: anim_start = WEL[0]           # the wordmark starts with the welcome
 cards = [(anim_start, "anim"), (t_folder, "folder"), (mm["speech_end"] + 0.8, "end")]
 if mm.get("intro_is_slot") and not has_intro: cards.append((max(anim_start + INTRO.length, mm["intro"][0]), "slot"))
 events = sorted([(s, "page", i) for i, s in enumerate(starts)] + [(a, c, None) for a, c in cards])

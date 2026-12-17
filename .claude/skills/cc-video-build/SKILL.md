@@ -104,16 +104,17 @@ Chapter phrases must be the words as they are in the edit; fix any the run repor
   sentence never splits mid-clause across a pause; long screens break after a comma.
 - **Cold open:** one quote, words only, no picture. It starts where the article's sentence starts
   (Thais: "At Exa," not "I think at Exa").
-- **Hosts' welcome (every episode):** right after the quote, their own recording from the Kelin
-  episode, in pink, on two screens: "Welcome to Creative Conviction. I'm Libbie. And I'm Rayouf."
-  then "Each episode, we sit down with someone exceptional at their craft across creativity and
-  technology." `mix.py` places it and `video.py` reads its words from
-  `podcast-ready/assets/cc-welcome-words.json`. Don't change these words.
+- **Hosts' welcome (every episode):** their own recording from the Kelin episode plays over the
+  intro, with no words on screen (her note, Dec 17). `mix.py` places it and `video.py` times the
+  intro from `podcast-ready/assets/cc-welcome-words.json`.
 - **Intro, over the theme (`anim.py`, `intro_speed` 1.5):**
-  1. The wordmark exactly as in the site header: one line, EB Garamond 400, "Creative" upright in
-     ink #161514, "Conviction" in the header's pink italic. It types in letter by letter, centred,
-     at the card title's size, holds about a second and fades. No growing, no flying letters.
-  2. The guest card, 6 s (`card: "news"`, `card_seconds: 6`): the article title types in at its
+  1. The wordmark as the site header sets it: EB Garamond 400, "Creative" upright in ink #161514
+     stacked over "Conviction" in the header's pink italic, both centred, at the size of the
+     guest's name on the card. It types in letter by letter as "Welcome to Creative Conviction. I'm
+     Libbie. And I'm Rayouf." plays, stays put, and fades as the card comes in. No growing, no
+     flying letters.
+  2. The guest card, 6 s (`card: "news"`, `card_seconds: 6`), coming in on the welcome's "Each
+     episode...": the article title types in at its
      final small size across the top, with no highlight. Then the full name types out with the
      guest's photo fading in, then the role (bottom left) and "Recorded <Month Year>" (bottom
      right). All EB Garamond regular, black, sizes only. No lines, no logo on the card.
