@@ -21,8 +21,7 @@ html .cc-article-substack a.cc-highlight:hover { background: color-mix(in srgb, 
 /* Text you select is marked in the page's colour */
 html ::selection { background: var(--guest, var(--cc-yellow)); color: #161514; }
 
-/* Inside an interview, the guest's colour runs through the page: a marker under the title, their initials, the section marker, the links */
-html .cc-article-title .cc-mark { background: linear-gradient(color-mix(in srgb, var(--guest) 34%, transparent), color-mix(in srgb, var(--guest) 34%, transparent)) no-repeat 0 60% / 100% 78%; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 .12em; margin-left: -.12em; }
+/* Inside an interview, the guest's colour runs through the page: their initials, the section marker, the links */
 html .cc-speaker.is-guest { width: max-content; justify-self: start; align-self: start; background: color-mix(in srgb, var(--guest, transparent) 34%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--guest, transparent) 34%, transparent); }
 /* the guest's name sits evenly in its highlight: the 6px that lines it up with the answer is outside the colour, not inside it */
 html .cc-speaker.is-guest { padding-top: 0; margin-top: 6px; }
@@ -30,15 +29,10 @@ html .cc-speaker.is-guest { padding-top: 0; margin-top: 6px; }
 /* The Contents tracker: a thin line in the guest's colour that fills down the track as you read (topline.js sets --fill) */
 html .cc-sidebar-track-indicator { display: none; }
 html .cc-sidebar-track::after { content: ""; position: absolute; left: -.5px; top: 0; width: 2px; height: var(--fill, 0px); background: var(--guest, var(--cc-ink)); }
-/* each section name lights up in its own print colour when pointed at; the one you're in keeps the guest's wash */
-html .cc-sidebar-link { padding-inline: 4px; margin-left: -4px; transition: background-color .2s ease, color .2s ease; }
-html .cc-sidebar-link:nth-child(8n+1):hover { background: var(--cc-pink); } html .cc-sidebar-link:nth-child(8n+2):hover { background: var(--cc-yellow); }
-html .cc-sidebar-link:nth-child(8n+3):hover { background: var(--cc-blue-print); } html .cc-sidebar-link:nth-child(8n+4):hover { background: var(--cc-orange-print); }
-html .cc-sidebar-link:nth-child(8n+5):hover { background: var(--cc-green); } html .cc-sidebar-link:nth-child(8n+6):hover { background: var(--cc-lilac); }
-html .cc-sidebar-link:nth-child(8n+7):hover { background: var(--cc-red); } html .cc-sidebar-link:nth-child(8n+8):hover { background: var(--cc-sky); }
-html .cc-sidebar-link:hover { color: #161514; }
-html .cc-sidebar-link.is-active { background: color-mix(in srgb, var(--guest, var(--cc-yellow)) 35%, transparent); }
-html .cc-sidebar-link.is-active { color: var(--cc-ink, #161514); }
+/* Contents: no highlight; the section you're reading is simply set in bold ink */
+html .cc-sidebar-link { background: none; transition: color .2s ease; }
+html .cc-sidebar-link:hover { color: var(--cc-ink, #161514); }
+html .cc-sidebar-link.is-active { background: none; color: var(--cc-ink, #161514); font-weight: 600; }
 html .cc-qa-body a, html .cc-article-dek a { text-decoration-color: var(--guest, currentColor); text-decoration-thickness: 2px; transition: background-color .2s ease; }
 html .cc-qa-body a:hover, html .cc-article-dek a:hover { background: color-mix(in srgb, var(--guest, var(--cc-yellow)) 45%, transparent); }
 .cc-top { position: fixed; top: 0; left: 0; right: 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; padding: 14px clamp(16px, 3vw, 32px); font-family: "Inter", ui-sans-serif, system-ui, sans-serif; font-size: 14px; background: var(--cc-paper, #fff); color: var(--cc-ink, #161514); }
@@ -120,22 +114,21 @@ body.home.docked .cc-top .cc-top-mark, body.home.no-hero .cc-top .cc-top-mark { 
   .cc-article-meta a { order: 3; }
 }
 
-/* Interview header: photo, then the title, then the details as a short labelled list (Guest, Recorded, Published, Also on), then Listen.
-   One left edge, one text size under the title, two colours (ink for facts, grey for labels); small gaps inside a group, larger between groups */
+/* Interview header: photo, then the title, then who it is with, then when it was recorded and published on one line, then Listen.
+   One left edge, one text size under the title, two colours (ink for facts, grey for labels) */
 .cc-article-header .cc-article-thumb { margin-bottom: 32px; }
 .cc-article-header .cc-article-title { margin: 0; }
-.cc-article-details { display: grid; grid-template-columns: 88px minmax(0, 1fr); row-gap: 4px; margin: 24px 0 0; font-family: var(--font-sans, "Inter", ui-sans-serif, system-ui, sans-serif); font-size: 14px; line-height: 1.5; letter-spacing: 0; color: var(--cc-ink, #161514); }
-.cc-article-details dt { color: var(--cc-ink-3, #6E6A63); }
-.cc-article-details dd { margin: 0; }
-.cc-article-details .cc-article-substack { font-size: inherit; letter-spacing: inherit; line-height: inherit; margin: 0; }
+.cc-article-guest, .cc-article-dates { font-family: var(--font-sans, "Inter", ui-sans-serif, system-ui, sans-serif); font-size: 14px; line-height: 1.5; letter-spacing: 0; color: var(--cc-ink, #161514); margin: 0; }
+.cc-article-guest { margin-top: 24px; }
+.cc-article-dates { display: flex; flex-wrap: wrap; gap: 2px 28px; margin-top: 4px; }
+.cc-article-dates .cc-article-label { color: var(--cc-ink-3, #6E6A63); }
 .cc-article-header .cc-listen { margin-top: 28px; font-size: 14px; letter-spacing: 0; }
 .cc-article-header .cc-listen-play { gap: 10px; }
 /* the speed switch only appears once you press play */
 .cc-article-header .cc-listen:not(.is-started) .cc-listen-speed { display: none; }
 @media (max-width: 640px) {
   .cc-article-header .cc-article-thumb { margin-bottom: 24px; }
-  .cc-article-details { grid-template-columns: 80px minmax(0, 1fr); margin-top: 20px; }
+  .cc-article-guest { margin-top: 20px; }
+  .cc-article-dates { gap: 2px 20px; }
   .cc-article-header .cc-listen { margin-top: 24px; }
 }
-/* The title's marker span shares its class name with the site wordmark, so it takes the title's own size and type, not the wordmark's */
-html .cc-article-title .cc-mark { font-family: inherit; font-size: inherit; font-weight: inherit; letter-spacing: inherit; line-height: inherit; color: inherit; white-space: normal; }
