@@ -120,7 +120,7 @@ body.home.docked .cc-top .cc-top-mark, body.home.no-hero .cc-top .cc-top-mark { 
   .cc-article-meta a { order: 3; }
 }
 
-/* Interview header: photo, then the title, then the details as a short labelled list (Guest, Recorded, Published, Also on), then Listen.
+/* Interview header: photo, then the title, then the details as a short labelled list (Guest, Recorded, Published, Also on).
    One left edge, one text size under the title, two colours (ink for facts, grey for labels); small gaps inside a group, larger between groups */
 .cc-article-header .cc-article-thumb { margin-bottom: 32px; }
 .cc-article-header .cc-article-title { margin: 0; }
@@ -128,14 +128,9 @@ body.home.docked .cc-top .cc-top-mark, body.home.no-hero .cc-top .cc-top-mark { 
 .cc-article-details dt { color: var(--cc-ink-3, #6E6A63); }
 .cc-article-details dd { margin: 0; }
 .cc-article-details .cc-article-substack { font-size: inherit; letter-spacing: inherit; line-height: inherit; margin: 0; }
-.cc-article-header .cc-listen { margin-top: 28px; font-size: 14px; letter-spacing: 0; }
-.cc-article-header .cc-listen-play { gap: 10px; }
-/* the speed switch only appears once you press play */
-.cc-article-header .cc-listen:not(.is-started) .cc-listen-speed { display: none; }
 @media (max-width: 640px) {
   .cc-article-header .cc-article-thumb { margin-bottom: 24px; }
   .cc-article-details { grid-template-columns: 80px minmax(0, 1fr); margin-top: 20px; }
-  .cc-article-header .cc-listen { margin-top: 24px; }
 }
 /* The title's marker span shares its class name with the site wordmark, so it takes the title's own size and type, not the wordmark's */
 html .cc-article-title .cc-mark { font-family: inherit; font-size: inherit; font-weight: inherit; letter-spacing: inherit; line-height: inherit; color: inherit; white-space: normal; }
