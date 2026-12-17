@@ -33,7 +33,7 @@ transcripts (the repo is public).
 - Never publish, upload or send anything; that is hers.
 
 ## What you need
-- `$W` after `podcast-ready`: `words_out.json`, `mix_marks.json`, the episode MP3.
+- `$W` after `podcast-ready`: `words_out.json`, `mix_marks.json` and `episode.mp3` (written by its `finalize.py`).
 - `$W/article.txt`: the article's text, one paragraph a line.
 - The article page (`interviews/<slug>/index.html`): title, role, recorded date, cover photo
   (`interviews/images/<slug>.jpg`, already in the guest's colour filter), photos for the quotes.

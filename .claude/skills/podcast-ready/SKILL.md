@@ -103,7 +103,7 @@ and any flags. **Touch no audio until she says yes.**
 python3 $S/edit.py $W --limit 300       # first 5 minutes only, until she likes it; no --limit for the full run
 python3 $S/master.py $W/speech_edit.wav $W/speech_master.wav
 python3 $S/mix.py $W
-python3 $S/finalize.py $W "Guest Name" $OUT   # -16 LUFS MP3 + 2-minute opening preview
+python3 $S/finalize.py $W "Guest Name" $OUT   # -16 LUFS <slug>.mp3 + opening preview, and $W/episode.mp3 for the video
 ```
 How `edit.py` cuts:
 - **In the audio, not the transcript:** silence is judged against this recording's own room tone,

@@ -1,5 +1,5 @@
 """Final loudness (-16 LUFS, -1.5 dBTP, two-pass) and MP3 export with tags, plus a 2-minute
-opening preview for a quick listen.
+opening preview for a quick listen. Also writes WORK/episode.mp3, the file cc-video-build reads.
 Usage: finalize.py WORK "Episode title" [out_dir]"""
 import json, os, subprocess, sys
 W, title = sys.argv[1], sys.argv[2]; out_dir = sys.argv[3] if len(sys.argv) > 3 else W
@@ -15,5 +15,7 @@ mp3 = os.path.join(out_dir, f"{slug}.mp3")
 ff(["-i", f"{W}/episode_mix.wav", "-af", af, "-ar", "44100", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "128k",
     "-metadata", f"title={title}", "-metadata", f"artist={plan.get('show', 'Creative Conviction')}",
     "-metadata", f"comment={credit}", mp3])
+if os.path.abspath(mp3) != os.path.abspath(f"{W}/episode.mp3"):
+    import shutil; shutil.copyfile(mp3, f"{W}/episode.mp3")   # the name cc-video-build reads
 ff(["-i", mp3, "-t", "120", "-c", "copy", os.path.join(out_dir, f"{slug}_opening_preview.mp3")])
 print(mp3)
