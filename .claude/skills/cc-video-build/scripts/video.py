@@ -18,6 +18,8 @@ T0, T1 = arg("--from", 0.0), arg("--to")
 os.chdir(W)
 plan = json.load(open("plan.json")); V = plan["video"]; G = V["grain"]
 F.EDGE_STRIPE = V.get("edge_stripe", True)
+F.SIDE_BAR = V.get("side_bar", True)        # the cover image's bar on every frame (her note, Dec 17)
+F.set_bar(V.get("guest_color", [239, 91, 62]))
 F.GRAIN_STRENGTH = V.get("grain_strength", 0.22)   # 1.0 for the site's baked paper tile (assets/home/paper.png)   # the About page's colour stripe on the right of every words screen (her note, Dec 17)
 wm = json.load(open("words_out.json")); mm = json.load(open("mix_marks.json"))
 PAUSE = plan.get("video", {}).get("pause_new_screen", 1.6)   # a pause this long starts a new screen

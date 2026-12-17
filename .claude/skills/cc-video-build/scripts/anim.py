@@ -7,9 +7,9 @@
   3. the guest's name is typed out, letter by letter, with a caret
   4. the article title is written by hand in one stroke: a round pen travels each letter's centre line
      (no outline, no fill)
-  5. right before the first question, the binder pull: every print colour slides in as a tab, the guest's colour in yellow's
-     place, the guest's tab pops out, all the stripes run across until they cover the screen, then it fades back to the paper
-     (StripeFolder, Dec 17). Flat colour, no outline, no shadow. folder="classic" keeps the single-colour folder.
+  5. right before the first question, the binder pull: the guest's block on the side bar (frames.BAR) pops out as a tab, then
+     every block of the bar runs across until the bands cover the screen, then it fades back to the paper (StripeFolder,
+     Dec 17). Flat colour, no outline, no shadow. folder="classic" keeps the single-colour folder.
 Intro(...).frame(t) -> PIL image for t seconds after the theme starts; Intro.length is when it ends."""
 import math, random
 import numpy as np
@@ -300,32 +300,25 @@ class Folder:
         im.alpha_composite(self.sprite, (int(x), -60))
 
 class StripeFolder:
-    """The binder pull with every print colour as a tab (her note, Dec 17): the site's eight colours stack down the
-    right edge as tabs, in the About page's order but with the guest's colour swapped into yellow's place (second);
-    the tabs slide in, the guest's tab pops out further, then every stripe runs across the screen, the guest's first,
-    the rest close behind, until the eight bands cover the screen."""
-    def __init__(self, color):
-        cols = list(F.PRINT); color = tuple(color)
-        gi = min(range(len(cols)), key=lambda i: sum((a - b) ** 2 for a, b in zip(cols[i], color)))
-        cols[gi], cols[1] = cols[1], cols[gi]          # the guest's colour where yellow was, yellow where the guest's was
-        cols[1] = color
-        self.cols, self.gi = cols, 1
-        self.tab, self.pop, self.r = 60, 130, 24
-        self.t_peek, self.t_pop, self.t_run, self.d_run, self.stagger = .35, (.45, .75), .85, .9, .04
-        self.length = self.t_run + self.d_run + self.stagger * (len(cols) - 1)
-    def left(self, i, t):
-        x = W - self.tab * OUT(clip(t / self.t_peek))
-        if i == self.gi: x -= self.pop * OUT(clip((t - self.t_pop[0]) / (self.t_pop[1] - self.t_pop[0])))
-        lag = abs(i - self.gi) * self.stagger
-        u = INOUT(clip((t - self.t_run - lag) / self.d_run))
-        return x + (-self.r - 40 - x) * u
-    def draw(self, im, t):
-        d = ImageDraw.Draw(im); n = len(self.cols)
-        for i, c in enumerate(self.cols):
-            x = self.left(i, t)
-            if x >= W: continue
-            d.rounded_rectangle((x, round(i * H / n), W + 60, round((i + 1) * H / n) - 1), self.r, fill=c + (255,))
-
+    """The binder pull (her notes, Dec 17): the side bar (frames.BAR, the cover image's bar) is already down the right
+    edge; only the guest's block, second from the top, pops out as a tab; then every block of the bar runs across the
+    screen, the guest's first and the rest close behind, overlaps and all, until the bands cover the screen."""
+    def __init__(self, color=None):
+        self.gi = F.BAR_GUEST; self.n = len(F.BAR)
+        self.pop, self.r = 120, 22
+        self.t_pop, self.t_run, self.d_run, self.stagger = (0, .4), .6, .9, .04
+        self.length = self.t_run + self.d_run + self.stagger * (self.n - 1)
+    def lefts(self, t):
+        out = []
+        for i in range(self.n):
+            x = W - F.BAR_W
+            if i == self.gi: x -= self.pop * OUT(clip((t - self.t_pop[0]) / (self.t_pop[1] - self.t_pop[0])))
+            u = INOUT(clip((t - self.t_run - abs(i - self.gi) * self.stagger) / self.d_run))
+            out.append(x + (-self.r - 40 - x) * u)
+        return out
+    def paint(self, t):
+        rgb, alpha = F.bar_paint(self.lefts(t), r=self.r)
+        return rgb, alpha
 
 class Intro:
     def __init__(self, photo, guest, title, grain_png, blue, blue_edge, speed=1.0):
@@ -527,15 +520,17 @@ class NewsIntro(Intro):
             self.stripes = None
     def folder_frame(self, t, base):
         if not self.stripes: return super().folder_frame(t, base)
+        paper = np.ones((H, W, 3), np.float32) * np.array(F.PAPER, np.float32)
         if t < self.d_folder + self.folder_hold:
-            layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            self.stripes.draw(layer, t)
-            paper = Image.new("RGBA", (W, H), F.PAPER + (255,)); paper.alpha_composite(layer)
-            return Image.composite(F.finish(paper.convert("RGB"), self.G), base.convert("RGB"), layer.split()[3])
+            rgb, alpha = self.stripes.paint(t)
+            col = F.finish(Image.fromarray(np.clip(paper * rgb / 255, 0, 255).astype(np.uint8)), self.G)
+            m = Image.fromarray((alpha * 255).astype(np.uint8))
+            return Image.composite(col, base.convert("RGB"), m)
         k = EASE(clip((t - self.d_folder - self.folder_hold) / self.folder_fade))
-        full = Image.new("RGBA", (W, H), F.PAPER + (255,)); self.stripes.draw(full, self.d_folder)
-        out = Image.blend(full.convert("RGB"), Image.new("RGB", (W, H), F.PAPER), k)
-        return F.finish(out, self.G)
+        rgb, _ = self.stripes.paint(self.d_folder)
+        full = paper * rgb / 255
+        out = full + (paper - full) * k
+        return F.finish(Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)), self.G)
     def frame(self, t):
         im = Image.new("RGBA", (W, H), F.PAPER + (255,))
         if t < self.t_card:

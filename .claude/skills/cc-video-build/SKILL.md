@@ -118,13 +118,17 @@ Chapter phrases must be the words as they are in the edit; fix any the run repor
      final small size across the top, with no highlight. Then the full name types out with the
      guest's photo fading in, then the role (bottom left) and "Recorded <Month Year>" (bottom
      right). All EB Garamond regular, black, sizes only. No lines, no logo on the card.
-  3. The binder pull (her note, Dec 17): the site's eight print colours slide in from the right edge
-     as tabs, in the About page's order but with the guest's colour swapped into yellow's place
-     (second from the top). The guest's tab pops out further, then every stripe runs across the
-     screen, the guest's first and the rest close behind, until the eight bands cover it. Then it
-     fades back to paper and the first question starts. Flat colour, no outline, no shadow.
-     `folder: "classic"` brings back the single-colour folder.
+  3. The binder pull (her notes, Dec 17): only the guest's block on the side bar (second from the top)
+     pops out as a tab; then every block of the bar runs across the screen, the guest's first and the
+     rest close behind, overlaps and all, until the bands cover it. Then it fades back to paper and the
+     first question starts. `folder: "classic"` brings back the single-colour folder.
   `card: "classic"` brings back the Kelin card (photo slides left, name typed, title handwritten).
+- **Side bar (her note, Dec 17):** the podcast cover image's bar, thinner (18 px), down the right edge
+  of every frame of the video. Eight print colour blocks, each an eighth of the height; each pair of
+  neighbours overlaps by 24/886 of the height in the two colours multiplied (the cover's darker bands).
+  Cover order, top to bottom: light blue, pink, yellow, blue, orange, green, purple, red, with the
+  guest's colour swapped into pink's place. It replaces the old thin About-page stripe. `side_bar: false`
+  turns it off.
 - **End card:** the wordmark alone, no URL line.
 - **Thumbnail:** the cover photo as a centred square on paper with grain, 1280x720.
 

@@ -32,7 +32,54 @@ def grain(path, strength=None):
     return _grain[path]
 
 def finish(im, grain_png):
-    return Image.fromarray(np.clip(np.asarray(im, np.float32) * grain(grain_png), 0, 255).astype(np.uint8))
+    a = np.asarray(im, np.float32)
+    if SIDE_BAR:
+        a = a.copy(); a[:, W - BAR_W:] = bar_strip()
+    return Image.fromarray(np.clip(a * grain(grain_png), 0, 255).astype(np.uint8))
+
+# The side bar (her note, Dec 17): the cover image's bar, thinner, down the right edge of every frame of the video.
+# Eight print colour blocks, each H/8 tall, and each pair of neighbours overlaps by 24/886 of the height in the
+# colour the two make multiplied together (the cover's darker bands). Cover order, top to bottom: light blue, pink,
+# yellow, blue, orange, green, purple, red; the guest's colour swaps places with pink (second from the top).
+# video.py sets SIDE_BAR from plan "video": {"side_bar": true} and calls set_bar(guest_color).
+SIDE_BAR, BAR_W, BAR_OV = False, 18, 24 / 886
+LIGHTBLUE, PINK_P, YELLOW, BLUE, ORANGE, GREEN, PURPLE, RED = (159, 211, 242), (243, 125, 182), (246, 222, 61), \
+    (74, 143, 231), (243, 155, 71), (67, 184, 110), (185, 154, 232), (239, 91, 62)
+BAR = [LIGHTBLUE, PINK_P, YELLOW, BLUE, ORANGE, GREEN, PURPLE, RED]
+BAR_GUEST = 1
+_bar_cache = {}
+def set_bar(guest_color):
+    """The guest's colour takes pink's place (second) and pink takes the guest's."""
+    global BAR
+    g = tuple(guest_color); cols = [LIGHTBLUE, PINK_P, YELLOW, BLUE, ORANGE, GREEN, PURPLE, RED]
+    gi = min(range(8), key=lambda i: sum((a - b) ** 2 for a, b in zip(cols[i], g)))
+    cols[gi], cols[BAR_GUEST] = cols[BAR_GUEST], g
+    BAR = cols; _bar_cache.clear()
+def bar_spans(h=None):
+    """[(y0, y1, colour)] for each block, overlaps included (the blocks are taller than h/8 and overlap)."""
+    h = h or H; n = len(BAR); ov = h * BAR_OV
+    return [(max(0, round(i * h / n - ov / 2)), min(h, round((i + 1) * h / n + ov / 2)), c) for i, c in enumerate(BAR)]
+def bar_paint(lefts, h=None, w=None, r=0.0):
+    """Paint the blocks multiplied together. lefts[i]: x where block i starts (it runs to the right edge).
+    Returns (rgb float array h x w x 3, alpha mask h x w). r: corner radius for blocks pulled out past the bar."""
+    h, w = h or H, w or W
+    rgb = np.ones((h, w, 3), np.float32); alpha = np.zeros((h, w), np.float32)
+    for (y0, y1, c), x in zip(bar_spans(h), lefts):
+        x = int(round(x))
+        if x >= w: continue
+        m = Image.new("L", (w - max(x, 0) + 80, y1 - y0), 0)
+        rr = int(min(r, (w - BAR_W - x) / 2, (y1 - y0) / 2)) if x < w - BAR_W else 0
+        ImageDraw.Draw(m).rounded_rectangle((x - max(x, 0), 0, m.width + 40, m.height - 1), rr, fill=255)
+        mk = np.asarray(m, np.float32)[:, :w - max(x, 0)] / 255
+        col = np.array(c, np.float32) / 255
+        sl = rgb[y0:y1, max(x, 0):]
+        sl *= 1 - mk[..., None] * (1 - col)
+        alpha[y0:y1, max(x, 0):] = np.maximum(alpha[y0:y1, max(x, 0):], mk)
+    return rgb * 255, alpha
+def bar_strip():
+    if "s" not in _bar_cache:
+        rgb, _ = bar_paint([0] * len(BAR), w=BAR_W); _bar_cache["s"] = rgb
+    return _bar_cache["s"]
 
 def wordmark(d, size=34, right=W - 72, bottom=H - 72):
     a, b = SERIF(size), ITAL(size)
@@ -100,7 +147,7 @@ class Page:
             self.boxes.append((int(x) - 2, y - 8, int(x + df.textlength(w, font=f)) + 4, y + LH_))
         for d in (dd, df):
             wordmark(d)
-            if EDGE_STRIPE: edge_stripe(d)
+            if EDGE_STRIPE and not SIDE_BAR: edge_stripe(d)
         self.dim, self.full, self.grain_png = dim, full, grain_png
     def gif_index(self, t):
         fr, ends = self.anim; t = t % ends[-1]
