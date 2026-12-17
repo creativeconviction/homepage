@@ -107,7 +107,7 @@
 
   // Once per visit the wordmark assembles from scattered letters and the tagline follows, then it fades straight into the list.
   // TITLE_ONLY skips the Library board and the travelling faces; set it to false to bring the full opening back.
-  const OPENING = true, TITLE_ONLY = true;
+  const OPENING = false, TITLE_ONLY = true; // the title screen belongs to the home page now; this page goes straight to the list
   let seen = false; try { seen = sessionStorage.getItem("cc-opened") === "1"; sessionStorage.setItem("cc-opened", "1"); } catch (e) {}
   let skip = null;
   const finishTitle = () => { if (phase === 3) return; intro.classList.add("out"); body.classList.add("docked"); setTimeout(land, 650); phase = 3; };
