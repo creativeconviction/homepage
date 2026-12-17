@@ -15,6 +15,42 @@
   <link rel="stylesheet" href="../assets/topline.css?v=9ba4324e" />
   <link rel="stylesheet" href="../assets/site.css?v=702e6dd1" />
   <link rel="stylesheet" href="../assets/cursor.css?v=edf361c7" />
+  <style>
+  .folder { --pk:#F37DB6; position:relative; max-width:1040px; margin:clamp(24px,4vw,48px) auto 120px; padding-right:56px; }
+  .folder::after { content:""; position:absolute; top:0; right:0; width:56px; height:260px; background:var(--pk); border-radius:0 18px 18px 0; }
+  .folder::before { content:""; position:absolute; top:0; bottom:0; right:36px; width:20px; background:var(--pk); }
+  .folder .thin { position:absolute; top:0; bottom:0; right:56px; width:5px; z-index:2; background:linear-gradient(180deg, #F37DB6 0 12.5%, #F6DE3D 0 25%, #4A8FE7 0 37.5%, #F39B47 0 50%, #43B86E 0 62.5%, #B99AE8 0 75%, #EF5B3E 0 87.5%, #9FD3F2 0) 0 0 / 100% 192px repeat-y; }
+  .sheet { position:relative; z-index:1; background:#fff; padding:clamp(40px,7vw,96px); }
+  .sheet .inner { max-width:560px; margin-left:auto; margin-right:auto; }
+  .fig { display:flex; gap:16px; }
+  .fig img { width:120px; height:120px; object-fit:cover; display:block; }
+  .title { font-family:var(--serif); font-weight:400; font-size:64px; line-height:1; color:var(--ink); margin:64px 0 40px; }
+  .sheet p { font-family:var(--serif); font-size:20px; line-height:1.55; color:var(--ink); margin:0 0 22px; text-wrap:pretty; }
+  .vh { font-family:var(--serif); font-weight:400; font-size:30px; line-height:1.1; color:var(--ink); margin:88px 0 40px; }
+  @font-face { font-family:"Libbie Hand"; src:url(../assets/fonts/libbie-hand.ttf) format("truetype"); font-display:swap; }
+  @font-face { font-family:"Rayouf Hand"; src:url(../assets/fonts/rayouf-hand.ttf) format("truetype"); font-display:swap; }
+  .lf { --hand:"Libbie Hand"; --ink-h:#EF5B3E; --sz:1; }
+  .ra { --hand:"Rayouf Hand"; --ink-h:#4A8FE7; --sz:.78; }
+  .values { list-style:none; margin:0; padding:0; }
+  .values li { margin-bottom:36px; }
+  .values .nm { display:block; font-family:var(--serif); color:var(--ink); font-size:26px; line-height:1.2; }
+  .values .nm span { padding-bottom:3px; background:linear-gradient(var(--c),var(--c)) no-repeat 0 100% / 100% 3px; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+  .values .d { margin-top:10px !important; }
+  .values .d { display:block; font-family:var(--serif); font-size:20px; line-height:1.5; color:var(--ink-2); margin-top:4px; }
+  .sheet p.sign { display:flex; align-items:center; gap:10px; margin-top:72px; line-height:1; }
+  .sign span { display:inline-flex; align-items:center; font-family:var(--hand), cursive; color:var(--pk); line-height:1; }
+  .sign .lf { font-size:44px; }
+  .sign .ra { font-size:34px; }
+  .sign .plus { font-size:44px; fill:var(--pk); flex:none; }
+
+  .sheet p.end { margin-top:72px; }
+  .sheet a { color:var(--ink); text-decoration:none; box-shadow:inset 0 -2px 0 #F37DB6; }
+  .fig { display:flex; gap:16px; }
+  .fig img { width:120px; height:120px; object-fit:cover; display:block; }
+  @media (max-width:760px){ .folder{padding-right:28px} .folder::after{width:28px} .folder::before{right:16px;width:12px}  .title{font-size:48px} }
+  .sheet a.sub { box-shadow:none; padding:0 0 4px; background:linear-gradient(90deg, #F37DB6 0 12.5%, #F6DE3D 0 25%, #4A8FE7 0 37.5%, #F39B47 0 50%, #43B86E 0 62.5%, #B99AE8 0 75%, #EF5B3E 0 87.5%, #9FD3F2 0) no-repeat 0 100% / 100% 2px; transition:background-size .25s ease; }
+  .sheet a.sub:hover { background-size:100% 5px; }
+</style>
 </head>
 <body class="has-top sub">
   <div class="cc-top" id="topline">
@@ -34,17 +70,25 @@
     </div>
   </div>
   <div id="page">
-    <article class="about">
-    <p>We&rsquo;re <a href="https://libbiefrost.com/" target="_blank" rel="noopener">Libbie</a> and <a href="https://rayouf.com/" target="_blank" rel="noopener">Rayouf</a>.</p>
-    <p>Creative Conviction is a series of conversations with people exceptional at their craft. We talk to founders, developers, designers, studio owners and artists about how they think, where they find inspiration, and how they make decisions.</p>
-    <p>Technology is changing how everything gets made. Our mission is to understand what that means for creativity, and help more builders find their own creative path by learning from those who have forged theirs.</p>
-    <p>We&rsquo;re just getting started, with more interviews, media formats, and mechanisms of bringing this community together. Tell us who or what to feature next!</p>
-    <p>Say hi on <a href="https://x.com/creativecpress" target="_blank" rel="noopener">x.com/creativecpress</a>.</p>
-    <div class="people">
-      <div class="person"><img src="../images/libbie.jpg?v=orig" alt="Libbie Frost" /><a href="https://libbiefrost.com" target="_blank" rel="noopener">libbiefrost.com</a></div>
-      <div class="person"><img src="../images/rayouf.jpg?v=orig" alt="Rayouf Alhumedhi" /><a href="https://rayouf.com" target="_blank" rel="noopener">rayouf.com</a></div>
+  <div class="folder"><i class="thin" aria-hidden="true"></i><article class="sheet"><div class="inner">
+    <div class="fig">
+      <img src="../images/libbie-pink.jpg?v=1" alt="Libbie Frost" />
+      <img src="../images/rayouf-pink.jpg?v=5" alt="Rayouf Alhumedhi" />
     </div>
-  </article>
+    <h1 class="title">About</h1>
+    <p>Hi, we&rsquo;re <a href="https://libbiefrost.com" target="_blank" rel="noopener">Libbie</a> and <a href="https://rayouf.com" target="_blank" rel="noopener">Rayouf</a>. We met as investors at Bessemer in New York. We watched the world move faster and faster, with new technologies arriving every day telling us that anyone can make anything. At the same time, we noticed a specific type of work that stopped us in our tracks. We wanted to slow down and understand how and why those people were able to make things with such craft.</p>
+    <p>These people share something that we call Creative Conviction: the originality to make something new and the firm belief to stand behind it. That idea became an <a href="https://www.bvp.com/atlas/creative-conviction-in-the-ai-era" target="_blank" rel="noopener">essay</a> in February 2026. Since then, Creative Conviction has grown into interviews, gatherings, and a network of creatives and startups.</p>
+    <p>We sit down with founders and creative teams both in and outside of tech to understand how great work gets made, uncover the philosophies behind it, and get to know people&rsquo;s lives outside of work that feed it.</p>
+    <h2 class="vh">What we value</h2>
+    <ul class="values">
+      <li style="--c:#9FD3F2"><span class="nm"><span>Trace it back to the start</span></span><span class="d">Every piece of work starts long before the first draft. We seek to understand the childhoods, philosophies and inspiration sources that shaped people&rsquo;s intuition.</span></li>
+      <li style="--c:#F37DB6"><span class="nm"><span>Look in the margins</span></span><span class="d">We care about the process more than the output. Like an art critic, we study the choices and decisions in detail and notice what&rsquo;s being said and what&rsquo;s left out.</span></li>
+      <li style="--c:#F6DE3D"><span class="nm"><span>Be gracefully shameless</span></span><span class="d">If we&rsquo;re wondering something, we ask it. We share our work in progress, knowing it&rsquo;s not perfect yet.</span></li>
+      <li style="--c:#4A8FE7"><span class="nm"><span>Keep it fun</span></span><span class="d">We&rsquo;re unserious people who can do serious things - just not to the point where too serious becomes cringe.</span></li>
+      <li style="--c:#F39B47"><span class="nm"><span>Find the beauty in people</span></span><span class="d">Behind every artifact of amazing work is a person worth celebrating.</span></li>
+    </ul>
+    <p class="sign"><span class="lf">LF</span><svg class="plus" viewBox="37 -442 340 340" width=".62em" height=".62em" role="img" aria-label="plus"><g transform="scale(1,-1)"><path d="M79 229Q89 227 97 228Q100 228 111.5 230.0Q123 232 136 234Q167 239 254 241L341 243L351 253Q371 273 355 299Q350 307 341.5 311.0Q333 315 310.5 315.5Q288 316 242 315Q204 314 167.5 311.5Q131 309 105.0 305.0Q79 301 71 297Q57 289 53.5 274.5Q50 260 56.5 247.0Q63 234 79 229Z"/><path d="M79 229Q89 227 97 228Q100 228 111.5 230.0Q123 232 136 234Q167 239 254 241L341 243L351 253Q371 273 355 299Q350 307 341.5 311.0Q333 315 310.5 315.5Q288 316 242 315Q204 314 167.5 311.5Q131 309 105.0 305.0Q79 301 71 297Q57 289 53.5 274.5Q50 260 56.5 247.0Q63 234 79 229Z" transform="rotate(90 207.2 271.7)"/></g></svg><span class="ra">RA</span></p>
+  </div></article></div>
   </div>
   <script src="../assets/topline.js?v=6ba36545"></script>
 </body>
