@@ -56,7 +56,7 @@ body.home.docked .cc-top .cc-top-mark, body.home.no-hero .cc-top .cc-top-mark { 
 /* Subscribe is a print-colour button in ink: the guest's colour on their interview, pink elsewhere; each time you point at it, it steps to the next colour */
 /* Subscribe is the word in ink on a thin strip of all eight print colours; pointing at it thickens the strip */
 .cc-top .cc-top-sub { color: #161514; padding: 0 0 4px; text-decoration: none; font-weight: 500;
-  background: linear-gradient(90deg, #F37DB6 0 12.5%, #F6DE3D 0 25%, #4A8FE7 0 37.5%, #F39B47 0 50%, #43B86E 0 62.5%, #B99AE8 0 75%, #EF5B3E 0 87.5%, #9FD3F2 0) no-repeat 0 100% / 100% 2px;
+  background: linear-gradient(90deg, #9FD3F2 0.000% 10.000%, #9867AD 10.000% 12.500%, #F37DB6 12.500% 22.500%, #EA6D2C 22.500% 25.000%, #F6DE3D 25.000% 35.000%, #477C37 35.000% 37.500%, #4A8FE7 37.500% 47.500%, #475740 47.500% 50.000%, #F39B47 50.000% 60.000%, #40701F 60.000% 62.500%, #43B86E 62.500% 72.500%, #316F64 72.500% 75.000%, #B99AE8 75.000% 85.000%, #AD3738 85.000% 87.500%, #EF5B3E 87.500% 97.500%, #954B3B 97.500% 100.000%) no-repeat 0 100% / 100% 2px;
   transition: background-size .25s ease; }
 .cc-top .cc-top-sub:hover { color: #161514; background-size: 100% 5px; }
 
@@ -98,7 +98,7 @@ body.home.docked .cc-top .cc-top-mark, body.home.no-hero .cc-top .cc-top-mark { 
 }
 /* Subscribe: the word in ink on a thin strip of the eight print colours; pointing at it thickens the strip */
 .cc-top .cc-right .cc-act { color: #161514; font-weight: 400; padding: 0 0 4px; text-decoration: none; white-space: nowrap;
-  background: linear-gradient(90deg, #F37DB6 0 12.5%, #F6DE3D 0 25%, #4A8FE7 0 37.5%, #F39B47 0 50%, #43B86E 0 62.5%, #B99AE8 0 75%, #EF5B3E 0 87.5%, #9FD3F2 0) no-repeat 0 100% / 100% 1.5px; transition: background-size .25s ease; }
+  background: linear-gradient(90deg, #9FD3F2 0.000% 10.000%, #9867AD 10.000% 12.500%, #F37DB6 12.500% 22.500%, #EA6D2C 22.500% 25.000%, #F6DE3D 25.000% 35.000%, #477C37 35.000% 37.500%, #4A8FE7 37.500% 47.500%, #475740 47.500% 50.000%, #F39B47 50.000% 60.000%, #40701F 60.000% 62.500%, #43B86E 62.500% 72.500%, #316F64 72.500% 75.000%, #B99AE8 75.000% 85.000%, #AD3738 85.000% 87.500%, #EF5B3E 87.500% 97.500%, #954B3B 97.500% 100.000%) no-repeat 0 100% / 100% 1.5px; transition: background-size .25s ease; }
 .cc-top .cc-right .cc-act:hover { color: #161514; background-size: 100% 4px; }
 @media (max-width: 860px) {
   .cc-index-list .cc-index-mob { display: block; }
