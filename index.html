@@ -48,7 +48,7 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
 .word h1{margin:0;font-family:var(--serif);font-weight:800;letter-spacing:-.025em;white-space:nowrap;transform-origin:0 0;visibility:hidden}
 .word h1 span{display:block;line-height:.78}
 .word h1 span:first-child{text-align:center;padding-top:.2em}
-.word h1 span:nth-child(2){font-style:italic;margin-top:-.5em;padding-top:.3em!important;margin-left:-.24em}
+.word h1 span:nth-child(2){font-style:italic;margin-top:-.42em;padding-top:.3em!important;margin-left:-.24em}
 .word h1{position:relative}
 .word h1 i{font-style:inherit;display:inline-block;visibility:hidden;color:transparent}
 /* paper colour and texture, clipped to the letters of each line */
@@ -242,7 +242,7 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
   // "Creative" keeps its dot; "Conviction" drops its dots so "Creative" can tuck in
   let k=0;
   lines.forEach((l,j)=>{l.innerHTML=[...words[j]].map(c=>{
-    const ch=(j===1&&c==='i')?'ı':c;
+    const ch=c;
     return `<i${c==='C'?' class="cap"':''}>${ch}</i>`}).join('')});
   // typed in, one letter at a time, with a caret
   const letters=[...wm.querySelectorAll('i')];
