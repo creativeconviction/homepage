@@ -30,6 +30,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 html::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:url(/assets/grain.png) 0 0/256px;mix-blend-mode:multiply;opacity:.22}
 @media (prefers-color-scheme:dark){html::after{opacity:.1}}
 @media print{html::after{display:none}}
+/* Conviction in the signature pink, as in the header wordmark */
+.word h1 span:nth-child(2){background-color:var(--pink)}
 </style>
 <link rel="icon" type="image/x-icon" href="/favicon.ico" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -257,7 +259,7 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
     caret.style.left=(l.offsetLeft+l.offsetWidth)+'px';
     caret.style.top=(line.offsetTop+line.offsetHeight-fs*.86)+'px';
     caret.style.height=(fs*.72)+'px';
-    caret.className='caret on';
+    caret.style.background=line===lines[1]?'var(--pink)':'';caret.className='caret on';
   };
   const type=clock=>{
     if(matchMedia('(prefers-reduced-motion:reduce)').matches){letters.forEach(l=>l.classList.add('on'));return}
@@ -304,8 +306,13 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
     v.style.transformOrigin='50% 50%';
     const from='scale(1.2)';
     anims.push(v.animate([{transform:from},{transform:from,offset:hold,easing:io},{transform:'none'}],timing));
-    const r=wm.getBoundingClientRect(), ws=Math.min(side*1.6/r.width,.6);
-    const wf=`translate(${(W-r.width*ws)/2-r.left}px,${H/2-r.top-r.height*ws/2}px) scale(${ws})`;
+    // in the square the whole name sits inside the window, centred on its letters (not its padded box), so nothing runs onto the paper
+    const r=wm.getBoundingClientRect(), lr=letters.map(l=>l.getBoundingClientRect());
+    const L=Math.min(...lr.map(b=>b.left)), R=Math.max(...lr.map(b=>b.right));
+    const s0=getComputedStyle(lines[0]), s1=getComputedStyle(lines[1]), b0=lines[0].getBoundingClientRect(), b1=lines[1].getBoundingClientRect();
+    const T=b0.top+parseFloat(s0.paddingTop), B=b1.bottom-parseFloat(s1.paddingBottom);
+    const ws=Math.min(side*.84/(R-L), side*.8/(B-T), .6), cx=(L+R)/2, cy=(T+B)/2;
+    const wf=`translate(${W/2-r.left-ws*(cx-r.left)}px,${H/2-r.top-ws*(cy-r.top)}px) scale(${ws})`;
     anims.push(wm.animate([{transform:wf},{transform:wf,offset:hold,easing:io},{transform:'none'}],timing));
     // header arrives once the wordmark has docked
     document.querySelectorAll('header').forEach(e=>anims.push(e.animate([{opacity:0},{opacity:1}],{duration:800,delay:TYPED+GROW*.8,fill:'both',easing:'ease'})));
