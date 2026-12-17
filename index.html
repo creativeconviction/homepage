@@ -11,7 +11,7 @@
 <style>
 :root{color-scheme:light dark;--paper:#F1EFEA;--bg:light-dark(#F1EFEA,#161514);--ink:light-dark(#161514,#F1EFEA);--ink2:light-dark(#4A4641,#c9c4bb);--ink3:light-dark(#6E6A63,#a29d94);--sky:#9FD3F2;--pink:#F37DB6;--yellow:#F6DE3D;--blue:#4A8FE7;--orange:#F39B47;--green:#43B86E;--lilac:#B99AE8;--red:#EF5B3E;--serif:"EB Garamond",Garamond,"Iowan Old Style",Georgia,serif;--sans:"Inter",ui-sans-serif,system-ui,-apple-system,sans-serif;--ease:cubic-bezier(.16,1,.3,1);--pad:clamp(16px,2.4vw,28px);--rail:0px;--clear:0px;
   /* type scale: serif for voice, Inter for information. Nothing else. */
-  --t-hero:min(92px,calc((100vw - 64px)/10.9));   /* mission line */
+  --t-hero:min(55px,calc((100vw - 64px)/18.2));   /* mission line: two lines */
   --t-head:clamp(40px,5.2vw,66px);    /* section titles */
   --t-num:64px;                       /* list numbers */
   --t-title:30px;                     /* list titles, contact lines */
@@ -78,6 +78,8 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
 .mission h2{margin:0 auto;max-width:1100px;padding:0 16px;box-sizing:border-box;font:400 var(--t-hero)/1 var(--serif);letter-spacing:-.02em;white-space:nowrap}
 .mission p a{text-decoration:underline;text-decoration-color:var(--hl);text-decoration-thickness:.12em;text-underline-offset:.2em;transition:text-decoration-thickness .2s}
 .mission p a:hover{text-decoration-thickness:.24em}
+.mission h2 br{display:inline}
+@media (max-width:760px){.mission h2{white-space:normal;font-size:30px;line-height:1.12;text-wrap:balance}.mission h2 br{display:none}}
 .mission p{margin:22px auto 0;max-width:34em;font:400 var(--t-lead)/1.5 var(--sans);color:var(--ink);text-wrap:balance}
 </style>
 
@@ -90,10 +92,11 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
 .bar .sub{justify-self:end}
 .cbtn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;justify-self:start}
 .bar .cbtn{padding:12px 0}
-.menu{position:fixed;top:56px;left:var(--pad);z-index:41;margin:0;padding:14px 22px 16px;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);list-style:none;background:url(/assets/home/paper.png) 0 0/256px var(--bg);background-blend-mode:multiply;display:none}
+.menu{position:fixed;top:40px;left:0;z-index:41;margin:0;padding:6px 40px 18px var(--pad);border:0;box-shadow:0 18px 40px -12px rgba(22,21,20,.28);list-style:none;background:url(/assets/home/paper.png) 0 0/256px var(--bg);background-blend-mode:multiply;display:none}
 .menu.open{display:block}
-.menu a{display:block;font:400 var(--t-title)/1.3 var(--serif);color:var(--ink);text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:.08em;text-underline-offset:.18em}
-.menu.hero{top:62px}
+.menu a{display:block;font:400 var(--t-title)/1.3 var(--serif);color:var(--ink);text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:.08em;text-underline-offset:.18em;transition:text-decoration-color .2s}
+.menu a:hover,.menu a:focus-visible{text-decoration-color:var(--c)}
+.menu.hero{top:41px}
 .menu{height:auto!important;bottom:auto!important;max-height:calc(100svh - 80px);overflow:auto}
 @media (max-width:760px){.bar .mark{font-size:20px}}
 </style>
@@ -112,7 +115,7 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
 </ul>
 <div class="paper">
 <section class="sec mission" id="mission" data-c="pink" data-href="https://creativeconviction.ai/about/">
-  <h2>We talk to people exceptional<br> at their craft, across<br> creativity and technology.</h2>
+  <h2>We talk to people exceptional at their craft,<br> across creativity and technology.</h2>
 </section>
 
 <style>
@@ -122,12 +125,12 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
 .block h2 a{color:var(--ink);text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:.06em;text-underline-offset:.14em;transition:text-decoration-color .2s}
 .block h2 a:hover{text-decoration-color:var(--hl)}
 /* the list keeps going: next rows fade into the paper */
-.load{display:inline-block;margin:10px 0 0 16px;padding:8px 0;background:none;border:0;cursor:pointer;font:400 var(--t-small)/18.2px var(--sans);color:var(--ink2);transition:color .2s}
+.load{display:inline-block;margin:10px 0 0;padding:8px 0;background:none;border:0;cursor:pointer;font:400 var(--t-small)/18.2px var(--sans);color:var(--ink2);transition:color .2s}
 .load:hover{color:var(--ink)}
 .load::before{content:"+ "}
 .load[aria-expanded=true]::before{content:"− "}
 @media (max-width:760px){.load{margin-left:0}}
-.row{display:grid;grid-template-columns:110px minmax(0,1fr) 230px;gap:4px 24px;align-items:center;padding:12px 16px}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) 230px;gap:4px 24px;align-items:center;padding:12px 16px;margin:0 -16px}
 .row .n{font:400 var(--t-num)/1 var(--serif);color:var(--c)}
 .row .t{font:400 var(--t-title)/1.1 var(--serif);color:var(--ink);padding-right:48px}
 .row .w{font:400 var(--t-small)/18.2px var(--sans);color:var(--ink2)}
@@ -137,7 +140,7 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
 .row .n,.row .w,.row .w b,.row .d{transition:color .2s}
 /* hover, as on creativeconviction.ai: the row fills with its colour and the text goes to ink */
 @media (hover:hover){.row:hover{background:var(--c)}.row:hover .n,.row:hover .t,.row:hover .w,.row:hover .w b,.row:hover .d{color:#161514}}
-@media (max-width:760px){.row{grid-template-columns:56px minmax(0,1fr);padding:10px 0}.row .n{font-size:44px}.row .t{font-size:22px;line-height:1.15}.row .w{grid-column:2}.block .hd{padding:0}}
+@media (max-width:760px){.row{grid-template-columns:56px minmax(0,1fr);padding:10px 0;margin:0}.row .n{font-size:44px}.row .t{font-size:22px;line-height:1.15}.row .w{grid-column:2}.block .hd{padding:0}}
 </style>
 
 <section class="sec block" id="interviews" data-c="yellow" style="--hl:var(--yellow)" data-href="https://creativeconviction.ai/interviews/">
@@ -157,7 +160,7 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
 <style>
 @font-face{font-family:"Libbie Hand";src:url(/assets/fonts/libbie-hand.ttf) format("truetype");font-display:swap}
 @font-face{font-family:"Rayouf Hand";src:url(/assets/fonts/rayouf-hand.ttf) format("truetype");font-display:swap}
-.about .in{max-width:640px;padding:0 16px}
+.about .in{max-width:640px;padding:0}
 .about .fig{display:flex;gap:16px;margin:8px 0 28px}
 .about .fig img{width:120px;height:120px;object-fit:cover;display:block}
 .about p{margin:0 0 22px;font:400 var(--t-body)/1.55 var(--serif);color:var(--ink);text-wrap:pretty}
@@ -180,11 +183,11 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
   </div>
 </section>
 <style>
-.contact ul{list-style:none;margin:27px 0 0;padding:0 16px}
+.contact ul{list-style:none;margin:27px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 48px}
 .about .in{margin-top:36px}
 #community .hd{margin-bottom:6px}
-.contact li{font:400 var(--t-title)/1.1 var(--serif);padding:12px 0}
-.contact li a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:color-mix(in srgb,currentColor 30%,transparent);transition:text-decoration-color .2s,background-color .25s}
+.contact li{font:400 var(--t-title)/1.1 var(--serif);padding:0}
+.contact li a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:transparent;transition:text-decoration-color .2s,background-color .25s}
 .contact li a:hover{text-decoration-color:currentColor;background:color-mix(in srgb,var(--lilac) 45%,transparent)}
 .contact li a.sub{text-decoration:none;padding-bottom:4px;background:linear-gradient(90deg,#F37DB6 0 12.5%,#F6DE3D 0 25%,#4A8FE7 0 37.5%,#F39B47 0 50%,#43B86E 0 62.5%,#B99AE8 0 75%,#EF5B3E 0 87.5%,#9FD3F2 0) 0 100%/100% 2px no-repeat}
 .contact li span{font:400 13px/1 var(--sans);color:var(--ink3);margin-left:10px}
@@ -211,7 +214,7 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
 @keyframes rl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .tile{position:relative;flex:none;width:var(--t);aspect-ratio:1;overflow:hidden;display:block;background:var(--bg)}
 .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-@media (max-width:760px){.contact ul{padding:0}.contact li{font-size:24px}}
+@media (max-width:760px){.contact ul{gap:8px 28px}.contact li{font-size:24px}}
 </style>
 
 <section class="sec block contact" id="contact" data-c="lilac" style="--hl:var(--lilac)" data-href="https://creativeconvictionpress.substack.com/">
