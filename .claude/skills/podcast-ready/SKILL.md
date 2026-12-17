@@ -1,191 +1,160 @@
 ---
 name: podcast-ready
-description: Turn a raw Creative Conviction interview recording into a podcast-ready episode. Builds a cold open from 2–3 of the guest's most interesting lines, a calm music bed that rises and then sits under the hosts' (Libbie & Rayouf) intro, cuts behind-the-scenes talk, ums and long pauses, reorders sections so the conversation follows the written interview, and masters to -16 LUFS MP3. Use when the user shares a raw interview/podcast audio or video file and wants it edited, cleaned up, "made podcast ready", or turned into an episode.
+description: Turn a raw Creative Conviction interview recording (audio, or video whose audio is used) into the podcast-ready episode MP3, using the published article as the cut guide and CC's own music (Postcast Intro + Postcast Loop). Cuts on the audio so no word is ever clipped, removes fillers and long pauses, follows the article's order, builds the cold open, blends the music into one song, and masters to -16 LUFS. Stops for Libbie's sign-off on a timestamped cut list before touching audio. Use when someone shares a raw interview/podcast recording and wants it edited, cleaned up, "made podcast ready", or turned into an episode. For the YouTube video, run cc-video-build on the same work folder afterwards.
 ---
 
 # Podcast-ready episode from a raw recording
 
-You are the editor. The scripts do the audio work; your job is the editorial judgment:
-which lines open the show, what is behind-the-scenes talk, and what order the
-conversation should run in. Never change what the guest means.
+You are the editor. The article on creativeconviction.ai is what the conversation became, so it
+decides what stays, in what order, and how names are spelled. The scripts do the audio work; your
+job is the editorial judgment, and it has to be perfect: there is no room for error. Never change
+what the guest means.
 
-Scripts live in `.claude/skills/podcast-ready/scripts/` (call it `$S`). Do all work in a
-scratch folder (call it `$W`), never in the repo.
+**The Thais Castello Branco episode (Dec 2026) is the master.** Where anything here or in older
+notes (the Kelin episode) disagrees with how Thais was made, Thais wins.
 
-## What you need from the user
+Scripts live in `.claude/skills/podcast-ready/scripts/` (`$S`). Work in a scratch folder (`$W`),
+never in the repo, and never commit an episode's plan, audio, transcripts or the music (the repo
+is public). The video is a second skill, `cc-video-build`, that reads this skill's outputs.
 
-| Input | Required | Notes |
-|---|---|---|
-| Raw interview (audio or video, any format) | yes | |
-| Hosts' recorded intro | usually | If missing, offer a script (template below) and build the episode without it in the meantime |
-| Guest name + slug | yes | slug like `kelin-carolyn-zhang` |
-| Alternate recording of a host's intro lines (e.g. a phone memo) | optional | Use when one host sounds worse or louder on the main intro file |
-| Music track | optional | Default: a calm, jazzy royalty-free track (see Music) |
+## Her rules for the audio
+- **Never clip a word.** Not at a cut, not at a quote's end. `edit.py` prints "words cut short",
+  which must be empty before anyone hears it.
+- **Each cold-open quote ends exactly where she picks.**
+- **No hosts' intro** by default (her call, Thais): cold open, then the theme, then the first
+  question. Add one only if she asks.
+- **The music feels like one song.** The hand-over from the loop to the theme must not jolt.
+- **Wait for all her notes before re-running.** When she says more notes are coming, hold.
+- Never publish, upload or send anything; that is hers.
 
-Uploaded files usually land in the session's uploads folder; copy them into `$W/in/`.
-If there is a written version of the interview (`interviews/<slug>/index.html` in this
-repo, or a Google Doc), read it: its order is the order the episode should follow.
+## What you need
+
+| Input | Where it comes from |
+|---|---|
+| Raw recording (audio or iPhone video) | Her. Uploads over 30 MB fail in chat: ask her to split it in two in QuickTime (Cmd+T, halves that overlap a little), then line the halves up on the audio (cross-correlate the overlap) and join them. Only the audio is used. |
+| Word-timed transcript of the **raw** audio | `$S/transcribe.py` where huggingface.co is reachable. Otherwise faster-whisper (large-v3, word timestamps) run in a claude.ai chat and dropped in as a JSON file. An edited transcript can't time cuts on its own (`align.py` + `refine.py` map one back onto the raw file if that's all there is). |
+| The article | `interviews/<slug>/index.html` in this repo: order, quotes, names. Save its text, one paragraph a line, as `$W/article.txt`. |
+| Her Granola notes | Speaker labels and what was really said where Whisper is unsure. |
+| Music | "Postcast Intro.wav" and "Postcast Loop.wav" in the "Podcast recordings" Drive folder, copied to `$W/in/music_intro.wav` and `$W/in/music_loop.wav`. Never commit them. |
+
+Ask only for what you can't get yourself.
 
 ## Steps
 
-### 1. Setup and prep
+### 1. Prep
 ```bash
-bash $S/setup.sh $W/venv          # ffmpeg + faster-whisper, one time per machine
-PY=$W/venv/bin/python
-ffmpeg -v error -y -i $W/in/raw.m4a -ac 1 -ar 48000 $W/full48k.wav
-ffmpeg -v error -y -i $W/in/raw.m4a -ac 1 -ar 16000 $W/mono16k.wav
+bash $S/setup.sh $W/venv                          # ffmpeg + faster-whisper (once per machine)
+ffmpeg -v error -y -i $W/in/raw.m4a -vn -ac 1 -ar 48000 $W/full48k.wav
+ffmpeg -v error -y -i $W/in/raw.m4a -vn -ac 1 -ar 16000 $W/mono16k.wav
+$W/venv/bin/python $S/transcribe.py $W/mono16k.wav $W/transcript_raw.json
 ```
+`transcript_raw.json` is a list of segments, each with `words: [{"w", "s", "e", "spk"}]`. Label
+speakers (`spk`) from the Granola notes.
 
-### 2. Transcribe (word timestamps)
-```bash
-$PY $S/transcribe.py $W/mono16k.wav $W/transcript.json      # ~1× real time on CPU; run in background
-```
-Read `$W/transcript.txt`. Each line starts with `#<word index> [mm:ss]`.
-
-### 3. Write `$W/plan.json` (the editorial pass)
-
+### 2. Plan: read the article against the transcript
+Write `$W/timeplan.json` (all times in the raw recording):
 ```json
 {
-  "show": "Creative Conviction",
-  "slug": "Kelin_Carolyn_Zhang",
-  "cold_open": [
-    {"from": "the people who run the world", "to": "any more than you or I"},
-    {"from": "ideas are just everywhere", "to": "from a tree"},
-    {"from": "when a machine can make anything", "to": "time or effort to do"}
-  ],
-  "body": [
-    {"from": "who are you", "to": "what's your story", "after": 400},
-    {"from": "who am I", "until": "You wrote about letting go"},
-    {"from": "I saw your syllabus for RISD", "to": "approach to teaching software"},
-    {"from": "that class is really such a creative act", "to": "so fascinating"},
-    {"from": "You wrote about letting go", "until": "Okay, so I'm so excited to like share"},
-    {"from": "Thank you so so much", "to": "wait to meet y'all in person"}
-  ],
-  "cut": [
-    {"from": "And I'm gonna pause real quick", "to": "I'm personally super interested"},
-    {"from": "do you want to do the next question", "to": "Oh, I forgot to touch"}
-  ],
-  "max_gap": 0.7,
-  "intro": {
-    "file": "in/intro.mp3",
-    "speakers": {"Libbie": [[0, 2.98], [9.86, 25.95]], "Rayouf": [[2.98, 9.86], [25.95, 27.5]]},
-    "gains_db": {"Rayouf": -1},
-    "replace": {"Rayouf": "in/rayouf_memo.m4a"}
-  },
-  "music": {"file": "in/track.mp3", "start": 0, "bed_db": -22, "clear_db": -7, "under_db": -24,
-            "alone": 3.5, "fade": 5,
-            "credit": "Music: \"Smooth Lovin\" by Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0."}
+  "cold_open": [{"t0": 1017.2, "t1": 1021.3, "photo": ".../photos/guest-red.jpg"}],
+  "body": [[282.2, 520.5], [821.8, 928.8]],
+  "cuts": [[289.7, 291.8, "why, in a few words"]],
+  "max_gap": 0.5, "turn_gap": 0.6
 }
 ```
+- **Cold open:** 3 or 4 quotes from the article. Offer options; she picks, and she picks where
+  each ends. Each starts and ends on a whole sentence and makes sense with zero context. Vary
+  them (one personal, one concrete image, end on the biggest idea). Avoid anything sensitive or
+  off the record. Pick lines that are still in the edited interview.
+- **Body:** the conversation in the article's order, from the first real question. Leave out mic
+  checks, small talk, consent, format preambles and anything the article left out. Move whole
+  question-and-answer units only; a reordered piece must not make the question sound like it
+  jumps, and never splice two thoughts into a new claim.
+- **Cuts:** cuts inside a body piece, each with its reason. Cut hosts coordinating ("do you want
+  to take the next one"), logistics, tech problems and restarts (keep the clean take), anything
+  off the record (always tell her), and everything after the goodbye. Keep the warm goodbye.
 
-How the fields work:
-- `from` / `to`: a phrase copied from the transcript (case and punctuation ignored), or a
-  word index like `"#2210"`. `from` is the first word kept; `to` is the last word kept
-  (inclusive). Use `until` instead of `to` to stop just before a phrase. `"START"` and `"END"` work too. `after` (a word index) makes the search
-  start later, for phrases that appear more than once.
-- `cold_open`, then `body`, play in the order listed. This is how you reorder.
-- `cut` removes words from `from` up to, **not including**, `to`, wherever that range falls inside a piece.
-- Paths in `intro` and `music` are relative to `$W` (run the scripts from `$W`).
-- `intro.speakers`: who talks when (seconds) in the intro file. Find the boundaries by
-  transcribing the intro the same way (step 2) and looking at word times.
-- `replace`: the script finds each line in the alternate recording by itself and prints a
-  match score; below ~0.6, listen to check it.
-- `gains_db`: each host relative to the first listed host after level-matching. Rayouf has
-  preferred sitting about 1 dB under Libbie so she never sounds louder.
-
-Editorial rules (this is the part that matters):
-
-**Cold open: 2–3 guest lines, 30–60 s total**
-- Each line must make sense with zero context. It should be surprising, quotable, or
-  vivid, not a setup for something later.
-- Vary them: one personal or funny, one concrete image, and the last one big-picture.
-  End on the strongest line, often a question or a belief.
-- Avoid anything sensitive (health, family deaths, money troubles, gossip) and anything
-  said off the record.
-- Pick lines that are still in the edited interview, so listeners hear them again in context.
-- Cut each line at a natural sentence end. Read the word times so the last word isn't
-  clipped (the default tail is 0.3 s; raise `tail` on a piece if needed).
-
-**Where the interview starts**
-- Start at the first real question. Cut mic checks, "can you hear me", recording
-  consent, small talk and format preambles ("feel free to interrupt me…").
-- The guest's answer can start at the meat ("So, who am I? …").
-
-**Behind-the-scenes talk to cut**
-- Hosts coordinating: "do you want to take the next one", "let's jump to rapid fire",
-  re-reading or clarifying a question to each other.
-- Logistics: drafts, timelines, photo/asset requests, scheduling, "we'll send you…".
-- Tech problems, interruptions, restarts. When the guest restarts a sentence, keep the
-  clean take.
-- Anything flagged off the record. Always cut it and tell the user.
-- Everything after the goodbye: "did you record this?", "stop recording", note-taker apps.
-- Keep the warm goodbye ("Thank you so much… can't wait to meet you") and the hosts' thanks.
-  End the last piece on the goodbye with `to`, never `"END"`, because raw files almost always run on.
-
-**Reorder so the logic flows**
-- Match the written interview's order when one exists. If a question was asked late but
-  belongs early (as the RISD syllabus question did for Kelin), move the question and its
-  answer together.
-- Move whole Q+A units only. Never splice inside an answer in a way that changes what the
-  guest meant or joins two separate thoughts into a new claim.
-
-**Leave alone**
-- "like", "you know", "I mean", laughter and natural breaths. Removing them sounds choppy.
-  `edit.py` only removes short um/uh/hmm.
-
-### 4. Edit, master and assemble
-```bash
-cd $W
-$PY $S/edit.py $W                                   # -> edited_speech.wav, marks.json, edit_log.txt
-$PY $S/master.py $W/edited_speech.wav $W/speech_master.wav
-$PY $S/intro.py $W                                  # -> intro_master.wav (skip if no intro yet)
-$PY $S/mix.py $W                                    # -> episode_mix.wav, mix_marks.json
-$PY $S/finalize.py $W "Kelin Carolyn Zhang" $OUT     # -> <slug>.mp3 + <slug>_opening_preview.mp3
-$PY $S/qa.py $W $OUT/<slug>.mp3                      # -> qa.txt
+Then the `plan.json` blocks this skill uses. The Thais values are the defaults in the code, so
+only `guest`, the paths and anything that differs need writing:
+```json
+{
+  "guest": "Full Name", "hosts": ["Libbie", "Rayouf"], "folder_gap": 1.0,
+  "music": {"theme": "in/music_intro.wav", "loop": "in/music_loop.wav", "intro_music_seconds": 12.1,
+            "under_cold_open_db": -13, "swell": 3.0, "theme_crossfade": 4.9}
+}
 ```
-If `edit.py` says a phrase was not found, check how Whisper spelled it in
-`transcript.txt` (names are often wrong, e.g. "Colleen" for Kelin, and "you or I" came out as "URI") or use a `#index`.
-Word splits don't matter ("y'all" matches "y 'all").
+`folder_gap` is the gap after the theme's last note where the video's folder transition plays.
+Leave `intro_slot` out. If she asks for a hosts' intro, run `$S/intro.py` on their recording
+(it writes `intro_master.wav`, which `mix.py` then places after the theme).
 
-### 5. QA (do this before showing the user)
-- `qa.txt` section loudness: cold open, intro and interview within ~2 LU of each other;
-  music alone ~3–6 LU below speech. If the intro is louder than the guest, lower it.
-- Read every join transcript in `qa.txt`. A join that ends mid-word means the piece needs
-  a longer `tail` or a later `to`. Fix and rerun from step 4.
-- Listen to (or transcribe) the opening preview: music fades in quietly under the cold
-  open, rises after the last line, then tucks under the hosts and is gone by the time
-  the guest speaks.
+Give the transcript the article's casing and punctuation (the filler rules lean on it):
+```bash
+python3 $S/article_style.py $W $W/article.txt
+```
+
+### 3. Checkpoint: the cut list
+```bash
+python3 $S/cutlist.py $W
+```
+Send her `cutlist.md`: the quotes, the pieces in order with raw times, every cut with its reason,
+and any flags. **Touch no audio until she says yes.**
+
+### 4. Edit, master, mix
+```bash
+python3 $S/edit.py $W --limit 300       # first 5 minutes only, until she likes it; no --limit for the full run
+python3 $S/master.py $W/speech_edit.wav $W/speech_master.wav
+python3 $S/mix.py $W
+python3 $S/finalize.py $W "Guest Name" $OUT   # -16 LUFS MP3 + 2-minute opening preview
+```
+How `edit.py` cuts:
+- **In the audio, not the transcript:** silence is judged against this recording's own room tone,
+  and every cut edge snaps to the quietest point nearby.
+- **Never clip a word:** if part of a kept word's sound falls in a gap (or past a quote's end),
+  the edge moves out to the next silence (the rescue pass). "words cut short" must be empty.
+- **Fillers:** um, uh, a filler "like" or "you know" (one the article didn't keep), stutters and
+  restarts are removed, unless the filler runs into the next word with no quiet point; then it
+  stays in the audio and is hidden on screen. Laughter and breaths stay.
+- **Pauses:** capped at `max_gap`, or `turn_gap` between speakers.
+- **Joins:** a 25 ms crossfade inside silence. `cuts_review.md` lists every cut with episode times.
+- **Word keys:** `words_out.json` gives each kept word `t`, its start in the raw recording, so
+  caption fixes in the video survive any change to the cuts. Words cut from the audio never
+  reach the screen.
+
+How `mix.py` uses the music (it must feel like one song):
+- The loop plays softly under the cold open, then swells over 3 s after the last quote.
+- The theme takes over where it sounds most like what the loop is playing: lined up to the
+  sample, about two bars of equal-power crossfade (`theme_crossfade` 4.9), loudness matched. Check
+  the level in half-second steps through the hand-over: it should hold within about 2 dB.
+- The theme is trimmed from the front, so it always ends on its own last note.
+- The first question follows about a second (`folder_gap`) after that note.
+- The loop comes back under the goodbye and rises after the last word.
+
+### 5. QA before she hears it
+```bash
+python3 $S/qa.py $W $OUT/<slug>.mp3       # needs the venv's faster-whisper
+```
+- Section loudness: cold open and interview within ~2 LU; music alone a few LU quieter.
+- Read every join's transcript in `qa.txt`; a join that ends mid-word is a bug to fix.
+- "words cut short" from `edit.py` is empty, and each quote ends where she picked.
 
 ### 6. Hand-off
-Send the MP3 and the opening preview with SendUserFile. Then summarize:
-- Length before and after.
-- The cold open lines.
-- Every BTS cut (one line each).
-- Any reorders.
-- Number of ums removed.
-- The music credit line for the show notes (required for CC BY tracks).
-
-Offer specific tweaks: a different cold-open line, music level, or the track.
+Send the MP3 and the opening preview. Summarize: length before and after, the cold-open lines,
+every cut (one line each), any reorders, and fillers removed. Then build the video with
+`cc-video-build` from the same `$W`. Fix each note she gives, turn it into a rule for the rest of
+the episode, and wait for all her notes before the next run.
 
 ## Music
-- Calm and jazzy, not upbeat. Low under voices, and it should never compete.
-  Rayouf rejected upbeat/funky tracks and a loud opening.
-- Royalty-free sources:
-  - Kevin MacLeod at incompetech.com (CC BY 4.0, credit required). Calm jazz picks: Smooth Lovin (used for Kelin), Sweeter Vermouth, Deuces, Lobby Time, Night on the Docks – Sax, Blue Feather.
-  - Pixabay Music and the Free Music Archive. Check each track's license.
-- Use the same track every episode unless the user asks otherwise, so the show has a sound.
-- If you change track, render a short sampler (several 20 s excerpts with spoken
-  separators or gaps) and let the user choose before mixing the full episode.
-- `start` skips an intro on the track. Pick a calm, steady passage.
-- Level knobs are in `plan.json` `music`:
-  - Too loud at the start: lower `bed_db` (e.g. -26).
-  - Swell too strong: lower `clear_db` (e.g. -10).
+- CC's own tracks: "Postcast Intro" (the theme) and "Postcast Loop". Same tracks every episode.
+- Too loud under the quotes: lower `under_cold_open_db`. A jolt at the hand-over: raise
+  `theme_crossfade` or check that the theme lands on the loop's beat.
 
-## Host intro template (if the hosts haven't recorded one)
+## Older path (Kelin era, kept working)
+`edit_phrases.py` (phrase-based `plan.json` with `cold_open`/`body`/`cut` by quoted phrases,
+writes `edited_speech.wav`) and `mix_track.py` (one licensed track with a bed under a hosts'
+intro, `music.credit` for the show notes) are the original podcast-ready path. Use them only if
+someone asks for that style; the Thais path above is the default.
+
+If a hosts' intro is ever recorded, keep it under 40 seconds, both hosts on one mic:
 > **Libbie:** Hi, I'm Libbie.
-> **Rayouf:** And I'm Rayouf. Welcome to Creative Conviction, where we talk to people building with taste and conviction.
-> **Libbie:** Today we're joined by [guest], [one line: what they make / why they matter].
-> **Rayouf:** [one line: what this conversation gets into].
+> **Rayouf:** And I'm Rayouf. Welcome to Creative Conviction: conversations with people exceptional at their craft, across technology and culture.
+> **Libbie:** Today we're joined by [guest], [one line: what they make].
 > **Libbie:** Here's [guest first name].
-
-Keep it under 40 seconds. Recording both hosts on the same mic, in a quiet room, avoids level matching.

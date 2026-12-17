@@ -1,4 +1,4 @@
-"""Render the episode video in the style of the latest Kelin YouTube video: full-screen
+"""Render the episode video in the CC style (the Thais episode, Dec 2026, is the master): full-screen
 karaoke words on paper grain (hosts pink, guest ink), title card over the theme, end card
 over the outro. No footage, ever.
 Usage: video.py WORK episode.(mp3|wav) out.mp4 [--from SECONDS --to SECONDS]   (a range renders a preview)
@@ -139,10 +139,10 @@ starts = [max(p[0]["S"] - 0.25, 0) for p in pages]
 has_intro = any(p[0]["role"] == "intro" for p in pages)
 # over the theme: the animated intro (anim.py); with no hosts' intro recorded yet, a quiet placeholder marks its slot
 import anim
-_args = (V["cover_photo"], V["guest"], V["title"], G, tuple(V.get("guest_color", [94, 158, 231])),
-         tuple(V.get("guest_color_edge", [50, 95, 170])))
+_args = (V["cover_photo"], V["guest"], V["title"], G, tuple(V.get("guest_color", [239, 91, 62])),
+         tuple(V.get("guest_color_edge", [180, 55, 35])))
 if V.get("card", "news") == "news":   # the newspaper guest card (Thais, Dec 15): the default; "card": "classic" for the Kelin card
-    INTRO = anim.NewsIntro(*_args, speed=V.get("intro_speed", 1.0), role=V.get("role", ""), recorded=V.get("recorded", ""),
+    INTRO = anim.NewsIntro(*_args, speed=V.get("intro_speed", 1.5), role=V.get("role", ""), recorded=V.get("recorded", ""),
                            card_seconds=V.get("card_seconds", 6.0))
 else:
     INTRO = anim.Intro(*_args, speed=V.get("intro_speed", 1.0))

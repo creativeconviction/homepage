@@ -1,0 +1,125 @@
+---
+name: cc-video-build
+description: Build the YouTube video for a Creative Conviction episode in the CC style (the Thais episode, Dec 2026, is the master): spoken words on paper grain with captions checked against the article, cold-open photos, the animated intro with the newspaper guest card, the guest's colour, chapters and a thumbnail. Runs on a work folder that podcast-ready has already edited and mixed. Stops for Libbie's sign-off on a 5-minute preview before the full render. Use when someone wants the episode's video, preview, guest card, captions or thumbnail made or changed.
+---
+
+# CC episode video
+
+You are the editor of what's on screen. Every word shown reads as CC's own writing, so the bar is
+the same as the article's: there is no room for error.
+
+**The Thais Castello Branco episode (Dec 2026) is the master.** Where anything here or in older
+notes (the Kelin episode) disagrees with how Thais was made, Thais wins.
+
+Scripts are in `.claude/skills/cc-video-build/scripts/` (`$V`), fonts in `../fonts`. Run it on the
+work folder (`$W`) that `podcast-ready` produced: it reads `plan.json`, `words_out.json`,
+`mix_marks.json` and the episode audio. Never commit an episode's plan, audio, photos or
+transcripts (the repo is public).
+
+## Her rules (each one is a note she gave; they apply to every episode)
+- **Captions:** every sentence on screen is grammatically correct with perfect punctuation, and
+  matches what is said. The article and her Granola notes are the source of truth for what each
+  sentence says. No filler is ever written on screen ("I don't know", a leading "so" / "and so",
+  "yeah", "like", repeats such as "we're, we're", stray starts such as "It's I'm"). No capital
+  letter mid-sentence when a sentence carries over to the next screen.
+- **Design:** never italic EB Garamond. If a second style is needed, use Inter. Change one element
+  at a time (size or colour), not several. Highlights are always the full stripe (a solid block
+  behind the text, touching the top and bottom of the letters like the site's titles), never a
+  thin marker stripe. Use only CC's own colours and the site's paper grain.
+- **Guest colour:** each guest gets the next colour in the site's cover colour cycle
+  (`assets/topline.js`): Kelin blue, Thais red (#EF5B3E). Use it for every asset of that guest:
+  the portrait filter, the folder, the site page.
+- **Re-renders:** when she says she has more notes coming, wait for all of them before rendering.
+- Never publish, upload or send anything; that is hers.
+
+## What you need
+- `$W` after `podcast-ready`: `words_out.json`, `mix_marks.json`, the episode MP3.
+- `$W/article.txt`: the article's text, one paragraph a line.
+- The article page (`interviews/<slug>/index.html`): title, role, recorded date, cover photo
+  (`interviews/images/<slug>.jpg`, already in the guest's colour filter), photos for the quotes.
+- The site grain: `assets/grain.png` in this repo.
+- Her Granola notes, for the caption check.
+
+## The plan
+Add a `video` block to `$W/plan.json`, and a photo per cold-open quote. Thais's values are the
+defaults in the code, so write what differs per guest:
+```json
+{
+  "cold_open": [{"photo": ".../photos/q1.jpg"}, {"photo": ".../photos/q3.gif", "photo_trim": 8}],
+  "chapters": [{"at": "first words of the section, as they are in the edit", "title": "Short title"}],
+  "video": {"guest": "Full Name", "title": "Article title", "cover_photo": ".../guest-red.jpg",
+            "grain": ".../assets/grain.png", "guest_color": [239, 91, 62], "guest_color_edge": [180, 55, 35],
+            "intro_speed": 1.5, "card": "news", "card_seconds": 6.0,
+            "role": "Founder and CEO of Company", "recorded": "Recorded November 2026",
+            "text_fixes": {"Libby": "Libbie"}}
+}
+```
+- `role` and `recorded` come from the article's header. Check the recorded month with her if the
+  page's date was a guess.
+- `text_fixes` corrects how Whisper heard names and brands, with the article's spelling. Two-word
+  fixes are applied before one-word ones.
+
+## Steps
+
+### 1. Captions, checked by hand
+```bash
+python3 $V/align_captions.py $W     # captions_auto.json + captions_review.txt
+```
+`captions_review.txt` lists the on-screen text in order and marks every run the article doesn't
+have word for word. The article is condensed, so many spoken lines won't be in it: read each of
+those against the audio and her Granola notes. Write the result to `$W/captions.json`:
+```json
+{"t:314.81": "here.", "t:307.31": "space,", "t:494.65": "generation-defining", "t:495.30": ""}
+```
+A key is `t:` and the word's raw start time from `words_out.json` (2 decimals), never a word
+index: an index shifts when a cut changes and puts fixes on the wrong words. A value is shown
+exactly as written; `""` keeps a word off screen. Before any render, print the full on-screen
+text and read it sentence by sentence: grammar, punctuation, capitals, names, no filler, and the
+meaning matches what was said.
+
+### 2. Preview (checkpoint)
+```bash
+rm -rf $W/frames && python3 $V/video.py $W $W/episode.mp3 $W/preview.mp4 --to 300
+```
+Look at still frames through the cold open, the intro and the first screens before you send it.
+Fix each note she gives, turn it into a rule for the rest of the episode, and wait for all her
+notes before the next render.
+
+### 3. Full episode, after her yes
+Re-run `podcast-ready` with no `--limit`, check the captions for the whole episode (step 1), then:
+```bash
+python3 $V/video.py $W $W/episode.mp3 $W/episode.mp4         # also writes chapters.txt
+python3 $V/thumbnail.py <cover photo> <grain.png> $W/thumbnail.png --scale 2
+```
+Chapter phrases must be the words as they are in the edit; fix any the run reports as not found.
+
+## The video
+- **Page:** 1920x1080, CC paper #F1EFEA with the site grain. Spoken words fill the screen in
+  EB Garamond regular and reveal as they're said. Hosts in pink #F37DB6, the guest in ink. No name
+  labels. A pause over 1.6 s starts a new screen, but a sentence never splits mid-clause across a
+  pause; long screens break after a comma.
+- **Cold open:** each quote with a picture in the left half. By default the picture fills the half
+  edge to edge. A picture that must be seen whole (a logo, a circle, artwork) is shown on paper:
+  `python3 $V/contain_photo.py in.png out.jpg` and use `out.jpg`. An animated GIF loops in the left
+  half (`photo_trim` trims a border).
+- **Intro, over the theme (`anim.py`, `intro_speed` 1.5):**
+  1. The Creative Conviction wordmark assembles like the first load of creativeconviction.ai, with
+     no tagline.
+  2. The guest card, 6 s (`card: "news"`, `card_seconds: 6`): the article title is wiped on in a
+     full highlight band, left to right like a highlighter, big, filling the top down to the name
+     line, then shrinks into a band across the top. The guest's photo fades in as it shrinks. The
+     full name types out across the width. Then the role (bottom left) and "Recorded <Month Year>"
+     (bottom right), level with the bottom of the photo, type out at the same time. All EB Garamond
+     regular, black, sizes only. No lines, no logo on the card.
+  3. A flat folder in the guest's colour (no outline, no shadow) is pulled in by its tab until it
+     covers the screen, then fades back to paper, and the first question starts. No hosts' intro.
+  `card: "classic"` brings back the Kelin card (photo slides left, name typed, title handwritten).
+- **End card:** the wordmark alone, no URL line.
+- **Thumbnail:** the cover photo as a centred square on paper with grain, 1280x720.
+
+Known gap: the wordmark (`frames.py`) still sets "Conviction" in italic EB Garamond, as the site
+logo does. Her rule bans italic Garamond; ask her before changing the logo.
+
+## Hand-off
+Copy the deliverables (`episode.mp4`, `chapters.txt`, `thumbnail.png`) to the project files and
+attach them to your message. Publishing to YouTube and Substack is hers.
