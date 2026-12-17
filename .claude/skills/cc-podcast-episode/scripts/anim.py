@@ -243,7 +243,7 @@ class NewsCard:
       the name is typed out with a caret; then the role and the date are typed out at the same time; a short hold."""
     M, GAP, BAND_H, SIDE = 96, 56, 84, 48
     HL = (242, 191, 177)
-    def __init__(self, photo, guest, title, role, recorded, total=5.0):
+    def __init__(self, photo, guest, title, role, recorded, total=6.0):
         self.guest, self.title = guest, title
         d = ImageDraw.Draw(Image.new("RGB", (8, 8))); self.d = d
         x0, x1 = self.M, W - self.M; self.x0, self.x1 = x0, x1
@@ -339,8 +339,8 @@ class NewsCard:
 
 
 class NewsIntro(Intro):
-    """Wordmark (sped up as before), then the newspaper guest card (card_seconds, 5 by default), then the folder."""
-    def __init__(self, photo, guest, title, grain_png, blue, blue_edge, speed=1.0, role="", recorded="", card_seconds=5.0):
+    """Wordmark (sped up as before), then the newspaper guest card (card_seconds, 6 by default: her pick, Dec 15), then the folder."""
+    def __init__(self, photo, guest, title, grain_png, blue, blue_edge, speed=1.0, role="", recorded="", card_seconds=6.0):
         super().__init__(photo, guest, title, grain_png, blue, blue_edge, speed)
         self.card = NewsCard(photo, guest, title, role, recorded, card_seconds)
         self.t_card = (self.t_wm_out + .95) / self.speed     # real seconds when the wordmark has gone
