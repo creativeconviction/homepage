@@ -26,6 +26,10 @@ a{color:inherit;text-decoration:none;text-decoration-skip-ink:none}
 a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:760px){:root{--pad:16px}}
+/* one paper for the whole site: flat #F1EFEA with the site's film grain laid over every page (the same as /interviews/ and the rest of the site) */
+html::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:url(/assets/grain.png) 0 0/256px;mix-blend-mode:multiply;opacity:.22}
+@media (prefers-color-scheme:dark){html::after{opacity:.1}}
+@media print{html::after{display:none}}
 </style>
 <link rel="icon" type="image/x-icon" href="/favicon.ico" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -37,26 +41,27 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;margin:0 calc(var(--pad) + var(--rail)) 0 var(--pad);padding:20px 0 16px;font:400 var(--t-small)/21px var(--sans);color:var(--paper);opacity:0}
 .sub{padding-bottom:4px;background:linear-gradient(90deg,#F37DB6 0 12.5%,#F6DE3D 0 25%,#4A8FE7 0 37.5%,#F39B47 0 50%,#43B86E 0 62.5%,#B99AE8 0 75%,#EF5B3E 0 87.5%,#9FD3F2 0) 0 100%/100% 1.5px no-repeat;transition:background-size .25s}
 .sub:hover{background-size:100% 3px}
-.hero{position:relative;height:100svh;background:url(/assets/home/paper.png) 0 0/256px var(--paper);background-blend-mode:multiply;overflow:hidden}
+.hero{position:relative;height:100svh;background:var(--paper);overflow:hidden}
 .win{position:absolute;inset:0;clip-path:inset(50% 50% 50% 50%)}
 .win video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.word{position:absolute;left:var(--pad);right:calc(var(--pad) + var(--rail));top:72px;z-index:10;color:var(--paper);pointer-events:none}
-.word h1{margin:0;font-family:var(--serif);font-weight:800;letter-spacing:-.025em;white-space:nowrap;transform-origin:0 0;visibility:hidden}
-.word h1 span{display:block;line-height:.78}
-.word h1 span:first-child{text-align:center;padding-top:.2em}
-.word h1 span:nth-child(2){font-style:italic;margin-top:-.5em;padding-top:.3em!important;margin-left:-.24em}
+.word{position:absolute;left:var(--pad);right:calc(var(--pad) + var(--rail));top:14px;z-index:10;color:var(--paper);pointer-events:none}
+/* the wordmark as in the top bar: regular weight, paper "Creative", pink italic "Conviction", on one line; a soft shadow keeps it legible over the picture */
+.word h1{width:max-content;margin:0 auto;font-family:var(--serif);font-weight:400;letter-spacing:-.01em;white-space:nowrap;transform-origin:0 0;visibility:hidden;filter:drop-shadow(0 0 .5px rgba(22,21,20,.55)) drop-shadow(0 1px 14px rgba(22,21,20,.6))}
+.word h1 span{display:inline-block;line-height:.78;padding-top:.1em!important}
+.word h1 span:nth-child(2){font-style:italic}
 .word h1{position:relative}
-.word h1 i{font-style:inherit;display:inline-block;opacity:0;color:transparent}
+.word h1 i{font-style:inherit;display:inline-block;visibility:hidden;color:transparent}
 /* paper colour and texture, clipped to the letters of each line */
-.word h1 span{background:url(/assets/home/paper.png) 0 0/256px var(--paper);background-blend-mode:multiply;-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .2em .12em;margin-left:-.2em;margin-right:-.2em}
-.word h1 i.on{opacity:1}
+.word h1 span{background:var(--paper);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .2em .12em;margin-left:-.2em;margin-right:-.2em}
+.word h1 span:nth-child(2){background:none;-webkit-background-clip:border-box;background-clip:border-box;margin-left:.04em}
+.word h1 span:nth-child(2) i{color:var(--pink)}
+.word h1 i.on{visibility:visible}
 .caret{position:absolute;left:0;top:0;width:.045em;background:var(--paper);opacity:0;pointer-events:none}
 .caret.on{opacity:1}
 .caret.blink{animation:blink .5s step-end 2}
 @keyframes blink{50%{opacity:0}}
-.word h1 i.cap{font-size:1.3em;line-height:0;vertical-align:baseline;padding-left:.25em;margin-left:-.25em}
 @keyframes fade{to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.win{clip-path:none!important}.word h1 i,header,.replay{opacity:1}}
+@media (prefers-reduced-motion:reduce){.win{clip-path:none!important}.word h1 i{visibility:visible}header,.replay{opacity:1}}
 </style>
 
 <section class="hero" aria-label="Intro">
@@ -72,7 +77,7 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
 
 <style>
 /* paper: the site's grain tile, baked at its 22% multiply strength */
-.paper{background:url(/assets/home/paper.png) 0 0/256px var(--bg);background-blend-mode:multiply;padding:0 calc(var(--pad) + var(--clear)) 0 var(--pad)}
+.paper{background:var(--bg);padding:0 calc(var(--pad) + var(--clear)) 0 var(--pad)}
 .sec{scroll-margin-top:56px;position:relative;padding-block:clamp(52px,5.5vw,76px)}
 .mission{text-align:center;padding-top:clamp(48px,6vw,88px)}
 .mission h2{margin:0 auto;max-width:1100px;padding:0 16px;box-sizing:border-box;font:400 var(--t-hero)/1 var(--serif);letter-spacing:-.02em;white-space:nowrap}
@@ -85,14 +90,14 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
 
 <style>
 /* top bar: slides in once the paper reaches the top, like the live site */
-.bar{position:fixed;top:0;left:0;right:var(--rail);z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:56px;padding:0 var(--pad);background:url(/assets/home/paper.png) 0 0/256px var(--bg);background-blend-mode:multiply;color:var(--ink);font:400 var(--t-small)/1 var(--sans);transform:translateY(-100%);transition:transform .45s var(--ease)}
+.bar{position:fixed;top:0;left:0;right:var(--rail);z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:56px;padding:0 var(--pad);background:var(--bg);color:var(--ink);font:400 var(--t-small)/1 var(--sans);transform:translateY(-100%);transition:transform .45s var(--ease)}
 .bar.on{transform:none}
 .bar .mark{font:400 var(--t-mark)/1 var(--serif);letter-spacing:-.01em}
 .bar .mark em{font-style:italic;color:var(--pink)}
 .bar .sub{justify-self:end}
 .cbtn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;justify-self:start}
 .bar .cbtn{padding:12px 0}
-.menu{position:fixed;top:40px;left:0;z-index:41;margin:0;padding:6px 40px 18px var(--pad);border:0;box-shadow:0 18px 40px -12px rgba(22,21,20,.28);list-style:none;background:url(/assets/home/paper.png) 0 0/256px var(--bg);background-blend-mode:multiply;display:none}
+.menu{position:fixed;top:40px;left:0;z-index:41;margin:0;padding:6px 40px 18px var(--pad);border:0;box-shadow:0 18px 40px -12px rgba(22,21,20,.28);list-style:none;background:var(--bg);display:none}
 .menu.open{display:block}
 .menu a{display:block;font:400 var(--t-title)/1.3 var(--serif);color:var(--ink);text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:.08em;text-underline-offset:.18em;transition:text-decoration-color .2s}
 .menu a:hover,.menu a:focus-visible{text-decoration-color:var(--c)}
@@ -111,7 +116,6 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
   <li><a href="https://creativeconviction.ai/community/" style="--c:var(--orange)">Community</a></li>
   <li><a href="https://creativeconviction.ai/about/" style="--c:var(--green)">About</a></li>
   <li><a href="#contact" style="--c:var(--lilac)">Contact</a></li>
-  <li><a href="https://creativeconviction.ai/library/" style="--c:var(--red)">Library</a></li>
 </ul>
 <div class="paper">
 <section class="sec mission" id="mission" data-c="pink" data-href="https://creativeconviction.ai/about/">
@@ -187,9 +191,8 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
 .about .in{margin-top:36px}
 #community .hd{margin-bottom:6px}
 .contact li{font:400 var(--t-title)/1.1 var(--serif);padding:0}
-.contact li a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:transparent;transition:text-decoration-color .2s,background-color .25s}
-.contact li a:hover{text-decoration-color:currentColor;background:color-mix(in srgb,var(--lilac) 45%,transparent)}
-.contact li a.sub{text-decoration:none;padding-bottom:4px;background:linear-gradient(90deg,#F37DB6 0 12.5%,#F6DE3D 0 25%,#4A8FE7 0 37.5%,#F39B47 0 50%,#43B86E 0 62.5%,#B99AE8 0 75%,#EF5B3E 0 87.5%,#9FD3F2 0) 0 100%/100% 2px no-repeat}
+.contact li a{text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:.1em;text-underline-offset:.2em;transition:text-decoration-color .2s,text-decoration-thickness .2s}
+.contact li a:hover,.contact li a:focus-visible{text-decoration-color:var(--lilac);text-decoration-thickness:.2em}
 .contact li span{font:400 13px/1 var(--sans);color:var(--ink3);margin-left:10px}
 /* library: the site's image wall, repainted in the street video's inks and grain, with a gouache-speckle dissolve between pictures */
 .library{padding-bottom:0;max-width:none}
@@ -200,7 +203,7 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
 .lane:hover .track,.lane.hold .track{animation-play-state:paused}
 .libveil{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(22,21,20,.38);opacity:0;pointer-events:none;transition:opacity .25s ease}
 .libveil.on{opacity:1;pointer-events:auto}
-.libcard{position:relative;width:min(460px,100%);max-height:100%;overflow:auto;background:url(/assets/home/paper.png) 0 0/256px var(--paper);background-blend-mode:multiply;box-shadow:0 20px 60px rgba(22,21,20,.28);transform:translateY(10px) scale(.97);transition:transform .3s var(--ease)}
+.libcard{position:relative;width:min(460px,100%);max-height:100%;overflow:auto;background:var(--paper);box-shadow:0 20px 60px rgba(22,21,20,.28);transform:translateY(10px) scale(.97);transition:transform .3s var(--ease)}
 .libveil.on .libcard{transform:none}
 .libcard img{display:block;width:100%;max-height:46vh;object-fit:cover}
 .libcard .cap{padding:18px 20px 20px;background:var(--g)}
@@ -240,11 +243,9 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
   v.src=matchMedia('(max-width:760px)').matches?'/assets/home/hero8_m.mp4':'/assets/home/hero8.mp4'; v.play().catch(()=>{});
   const lines=[...wm.querySelectorAll('span')];
   const words=lines.map(l=>l.textContent);
-  // "Creative" keeps its dot; "Conviction" drops its dots so "Creative" can tuck in
   let k=0;
   lines.forEach((l,j)=>{l.innerHTML=[...words[j]].map(c=>{
-    const ch=(j===1&&c==='i')?'ı':c;
-    return `<i${c==='C'?' class="cap"':''}>${ch}</i>`}).join('')});
+    return `<i>${c}</i>`}).join('')});
   // typed in, one letter at a time, with a caret
   const letters=[...wm.querySelectorAll('i')];
   const START=500, STEP=100, TYPED=START+letters.length*STEP+150; // ms until the last letter is down
@@ -274,17 +275,15 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
   };
 
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const RATIO=.75;
   let anims=[];
   // layout widths ignore the intro's scale transform, so a re-fit mid-animation can't blow the size up
   const textW=el=>[...el.querySelectorAll('i')].reduce((w,i)=>w+i.offsetWidth-(parseFloat(getComputedStyle(i).paddingLeft)||0),0);
+  // one line, about a quarter of the width (more on phones), centred at the top
   const fit=()=>{
-    const avail=word.clientWidth,[top,bot]=lines;
-    bot.style.fontSize='100px';
-    const F=100*avail/textW(bot);
-    bot.style.fontSize=F+'px';
-    const G=F*avail/textW(bot);
-    bot.style.fontSize=G+'px'; top.style.fontSize=(G*RATIO)+'px';
+    const avail=word.clientWidth*(innerWidth<700?.55:.26),[top,bot]=lines;
+    top.style.fontSize=bot.style.fontSize='100px';
+    const F=100*avail/(textW(top)+textW(bot));
+    top.style.fontSize=bot.style.fontSize=F+'px';
   };
   const play=()=>{
     fit(); wm.style.visibility='visible';
@@ -305,7 +304,7 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
     v.style.transformOrigin='50% 50%';
     const from='scale(1.2)';
     anims.push(v.animate([{transform:from},{transform:from,offset:hold,easing:io},{transform:'none'}],timing));
-    const r=wm.getBoundingClientRect(), ws=Math.min(side*1.6/r.width,.6);
+    const r=wm.getBoundingClientRect(), ws=Math.min(side*.8/r.width,1);
     const wf=`translate(${(W-r.width*ws)/2-r.left}px,${H/2-r.top-r.height*ws/2}px) scale(${ws})`;
     anims.push(wm.animate([{transform:wf},{transform:wf,offset:hold,easing:io},{transform:'none'}],timing));
     // header arrives once the wordmark has docked
@@ -317,21 +316,24 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
   };
   // measure only once the real EB Garamond weights are in, never a fallback font
   const fontsIn=document.fonts?Promise.race([
-    Promise.all(['800 100px "EB Garamond"','italic 800 100px "EB Garamond"'].map(f=>document.fonts.load(f,'Conviction'))).then(()=>document.fonts.ready),
+    Promise.all(['400 100px "EB Garamond"','italic 400 100px "EB Garamond"'].map(f=>document.fonts.load(f,'Conviction'))).then(()=>document.fonts.ready),
     new Promise(r=>setTimeout(r,3000))
   ]):Promise.resolve();
   let started=false, intro=false, refit=false;
   const later=()=>{if(!started)return; if(intro){refit=true}else fit()};
   // a refresh always starts the intro from the top of the page
   if('scrollRestoration' in history)history.scrollRestoration='manual';
-  scrollTo(0,0);
+  if(!location.hash)scrollTo(0,0);
   // start only once the page is actually on screen: a tab opened in the background, or a frame that loads
   // before it is shown, otherwise plays the whole intro unseen and you land on the finished wordmark
   const onScreen=new Promise(r=>{
     const go=()=>{if(document.visibilityState==='visible')requestAnimationFrame(()=>requestAnimationFrame(r))};
     go(); document.addEventListener('visibilitychange',go);
   });
-  fontsIn.then(()=>onScreen).then(()=>{if(started)return;started=true;const clock=play();type(clock||document.timeline)});
+  // arriving at a section (e.g. Contact from another page's Contents) skips the intro and goes straight there
+  const jumpTo=location.hash&&location.hash.length>1&&document.getElementById(location.hash.slice(1));
+  fontsIn.then(()=>jumpTo?null:onScreen).then(()=>{if(started)return;started=true;const clock=play();type(clock||document.timeline);
+    if(jumpTo){anims.forEach(a=>a.finish());requestAnimationFrame(()=>jumpTo.scrollIntoView())}});
   // if a font or the frame size changes later, re-fit without replaying
   document.fonts?.addEventListener('loadingdone',later);
   new ResizeObserver(later).observe(word);
