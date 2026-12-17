@@ -11,7 +11,7 @@
 <style>
 :root{color-scheme:light dark;--paper:#F1EFEA;--bg:light-dark(#F1EFEA,#161514);--ink:light-dark(#161514,#F1EFEA);--ink2:light-dark(#4A4641,#c9c4bb);--ink3:light-dark(#6E6A63,#a29d94);--sky:#9FD3F2;--pink:#F37DB6;--yellow:#F6DE3D;--blue:#4A8FE7;--orange:#F39B47;--green:#43B86E;--lilac:#B99AE8;--red:#EF5B3E;--serif:"EB Garamond",Garamond,"Iowan Old Style",Georgia,serif;--sans:"Inter",ui-sans-serif,system-ui,-apple-system,sans-serif;--ease:cubic-bezier(.16,1,.3,1);--pad:clamp(16px,2.4vw,28px);--rail:0px;--clear:0px;
   /* type scale: serif for voice, Inter for information. Nothing else. */
-  --t-hero:clamp(40px,9.3vw,138px);   /* mission line */
+  --t-hero:min(92px,calc((100vw - 64px)/10.9));   /* mission line */
   --t-head:clamp(40px,5.2vw,66px);    /* section titles */
   --t-num:64px;                       /* list numbers */
   --t-title:30px;                     /* list titles, contact lines */
@@ -34,7 +34,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 <body>
 
 <style>
-header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;margin:0 calc(var(--pad) + var(--rail)) 0 var(--pad);padding:20px 0 16px;font:400 var(--t-small)/21px var(--sans);color:var(--paper);opacity:0;animation:fade .8s 2.9s forwards}
+header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;margin:0 calc(var(--pad) + var(--rail)) 0 var(--pad);padding:20px 0 16px;font:400 var(--t-small)/21px var(--sans);color:var(--paper);opacity:0}
 .sub{padding-bottom:4px;background:linear-gradient(90deg,#F37DB6 0 12.5%,#F6DE3D 0 25%,#4A8FE7 0 37.5%,#F39B47 0 50%,#43B86E 0 62.5%,#B99AE8 0 75%,#EF5B3E 0 87.5%,#9FD3F2 0) 0 100%/100% 1.5px no-repeat;transition:background-size .25s}
 .sub:hover{background-size:100% 3px}
 .hero{position:relative;height:100svh;background:url(/assets/home/paper.png) 0 0/256px var(--paper);background-blend-mode:multiply;overflow:hidden}
@@ -75,7 +75,7 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
 .paper{background:url(/assets/home/paper.png) 0 0/256px var(--bg);background-blend-mode:multiply;padding:0 calc(var(--pad) + var(--clear)) 0 var(--pad)}
 .sec{scroll-margin-top:56px;position:relative;padding-block:clamp(52px,5.5vw,76px)}
 .mission{text-align:center;padding-top:clamp(48px,6vw,88px)}
-.mission h2{margin:0 auto;max-width:11.5em;font:400 var(--t-hero)/1 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+.mission h2{margin:0 auto;max-width:1100px;padding:0 16px;box-sizing:border-box;font:400 var(--t-hero)/1 var(--serif);letter-spacing:-.02em;white-space:nowrap}
 .mission p a{text-decoration:underline;text-decoration-color:var(--hl);text-decoration-thickness:.12em;text-underline-offset:.2em;transition:text-decoration-thickness .2s}
 .mission p a:hover{text-decoration-thickness:.24em}
 .mission p{margin:22px auto 0;max-width:34em;font:400 var(--t-lead)/1.5 var(--sans);color:var(--ink);text-wrap:balance}
@@ -112,7 +112,7 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
 </ul>
 <div class="paper">
 <section class="sec mission" id="mission" data-c="pink" data-href="https://creativeconviction.ai/about/">
-  <h2>We talk to people exceptional at their craft, across creativity and technology.</h2>
+  <h2>We talk to people exceptional<br> at their craft, across<br> creativity and technology.</h2>
 </section>
 
 <style>
@@ -234,20 +234,28 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
   const letters=[...wm.querySelectorAll('i')];
   const START=500, STEP=100, TYPED=START+letters.length*STEP+150; // ms until the last letter is down
   const caret=document.createElement('span');caret.className='caret';caret.setAttribute('aria-hidden','true');wm.appendChild(caret);
-  let typeT=[];
-  const type=()=>{
-    typeT.forEach(clearTimeout); typeT=[];
-    letters.forEach(l=>l.classList.remove('on')); caret.className='caret';
+  let shown=-1;
+  const show=n=>{ // show the first n letters; caret after the last one shown
+    if(n===shown)return; shown=n;
+    letters.forEach((l,i)=>l.classList.toggle('on',i<n));
+    if(n<=0||n>letters.length){caret.className='caret';return}
+    const l=letters[n-1], line=l.parentElement, fs=parseFloat(line.style.fontSize)||100;
+    caret.style.left=(l.offsetLeft+l.offsetWidth)+'px';
+    caret.style.top=(line.offsetTop+line.offsetHeight-fs*.86)+'px';
+    caret.style.height=(fs*.72)+'px';
+    caret.className='caret on';
+  };
+  const type=clock=>{
     if(matchMedia('(prefers-reduced-motion:reduce)').matches){letters.forEach(l=>l.classList.add('on'));return}
-    letters.forEach((l,i)=>typeT.push(setTimeout(()=>{
-      l.classList.add('on');
-      const line=l.parentElement, fs=parseFloat(line.style.fontSize)||100;
-      caret.style.left=(l.offsetLeft+l.offsetWidth)+'px';
-      caret.style.top=(line.offsetTop+line.offsetHeight-fs*.86)+'px';
-      caret.style.height=(fs*.72)+'px';
-      caret.classList.add('on');
-      if(i===letters.length-1){typeT.push(setTimeout(()=>caret.className='caret',STEP))}
-    },START+i*STEP)));
+    const tick=()=>{
+      const t=clock.currentTime??0;
+      // letters land every STEP ms; the caret stays one beat after the last letter, then goes
+      const n=t<START?0:Math.min(letters.length,Math.floor((t-START)/STEP)+1);
+      show(t>=START+letters.length*STEP?letters.length+1:n);
+      if(n===letters.length&&shown>letters.length)return;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
   };
 
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -268,7 +276,7 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
     anims.forEach(a=>a.cancel()); anims=[];
     if(reduce){win.style.clipPath='none';return}
     const W=innerWidth,H=innerHeight, side=Math.min(W,H)*(W<700?.5:.36), t=(H-side)/2, l=(W-side)/2;
-    const D0=350, OPEN=800, GROW=1500, total=(TYPED-D0)+GROW, at=ms=>ms/total;
+    const D0=350, OPEN=800, GROW=1200, total=(TYPED-D0)+GROW, at=ms=>ms/total;
     const timing={duration:total,delay:D0,easing:'linear',fill:'both'};
     const io='cubic-bezier(.65,0,.2,1)', out='cubic-bezier(.16,1,.3,1)';
     const hold=at(TYPED-D0);
@@ -285,19 +293,27 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
     const r=wm.getBoundingClientRect(), ws=Math.min(side*1.6/r.width,.6);
     const wf=`translate(${(W-r.width*ws)/2-r.left}px,${H/2-r.top-r.height*ws/2}px) scale(${ws})`;
     anims.push(wm.animate([{transform:wf},{transform:wf,offset:hold,easing:io},{transform:'none'}],timing));
-    // header and replay arrive once the wordmark has docked
-    document.querySelectorAll('header').forEach(e=>e.style.animationDelay=((TYPED+GROW*.8)/1000).toFixed(2)+'s');
+    // header arrives once the wordmark has docked
+    document.querySelectorAll('header').forEach(e=>anims.push(e.animate([{opacity:0},{opacity:1}],{duration:800,delay:TYPED+GROW*.8,fill:'both',easing:'ease'})));
+    // re-fit only after the intro: a re-fit mid-flight moves the letters away from the transforms computed above
+    intro=true;
+    Promise.all(anims.map(a=>a.finished)).then(()=>{intro=false;if(refit){refit=false;fit()}}).catch(()=>{});
+    return anims[0];
   };
   // measure only once the real EB Garamond weights are in, never a fallback font
   const fontsIn=document.fonts?Promise.race([
     Promise.all(['800 100px "EB Garamond"','italic 800 100px "EB Garamond"'].map(f=>document.fonts.load(f,'Conviction'))).then(()=>document.fonts.ready),
     new Promise(r=>setTimeout(r,3000))
   ]):Promise.resolve();
-  let started=false;
-  fontsIn.then(()=>{started=true;play();type()});
+  let started=false, intro=false, refit=false;
+  const later=()=>{if(!started)return; if(intro){refit=true}else fit()};
+  // a refresh always starts the intro from the top of the page
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  scrollTo(0,0);
+  fontsIn.then(()=>{started=true;const clock=play();type(clock||document.timeline)});
   // if a font or the frame size changes later, re-fit without replaying
-  document.fonts?.addEventListener('loadingdone',()=>{if(started)fit()});
-  new ResizeObserver(()=>{if(started){fit()}}).observe(word);
+  document.fonts?.addEventListener('loadingdone',later);
+  new ResizeObserver(later).observe(word);
 
   // lists, copied from creativeconviction.ai (colours as the site sets them; --k is the darker text shade where the site uses one)
   const S='https://creativeconviction.ai';
