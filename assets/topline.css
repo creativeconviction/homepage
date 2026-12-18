@@ -136,11 +136,11 @@ body.home.docked .cc-top .cc-top-mark, body.home.no-hero .cc-top .cc-top-mark { 
   .cc-article-header .cc-listen { margin-top: 24px; }
 }
 
-/* Contents: the same box as the home page on every page — a paper card pinned to the left edge right under the button, no stroke, a soft shadow; each section in the serif, its colour line only on hover */
-.cc-index-menu { top: 100%; left: 0; padding: 4px 40px 18px clamp(16px, 3vw, 32px); border: 0; box-shadow: 0 18px 40px -12px rgba(22, 21, 20, .28);
+/* Contents: the same box as the home page on every page — a paper card pinned to the left edge right under the button, no stroke, no shadow; each section in the serif, its colour line only on hover */
+.cc-index-menu { top: 100%; left: 0; padding: 10px 56px 24px clamp(16px, 3vw, 32px); border: 0; box-shadow: none;
   background: var(--cc-paper, #F1EFEA); max-height: calc(100svh - 80px); overflow: auto; }
 .cc-index-list { display: block; padding: 0; gap: 0; }
-.cc-index-list a, .cc-top.open .cc-index-list a { display: block; opacity: 1; transform: none; transition: none; font-family: "EB Garamond", Garamond, Georgia, serif; font-size: 30px; line-height: 1.3; color: var(--cc-ink, #161514);
+.cc-index-list a, .cc-top.open .cc-index-list a { display: block; opacity: 1; transform: none; transition: none; font-family: "EB Garamond", Garamond, Georgia, serif; font-size: 22px; line-height: 1.5; color: var(--cc-ink, #161514);
   text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: .08em; text-underline-offset: .18em; }
 .cc-top .cc-index-list a { text-decoration: underline; text-decoration-color: transparent; transition: text-decoration-color .2s; }
 .cc-top .cc-index-list a:hover, .cc-top .cc-index-list a:focus-visible { text-decoration-color: var(--m); }
