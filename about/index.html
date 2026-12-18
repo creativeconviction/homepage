@@ -63,21 +63,27 @@
   .sheet a.sub { box-shadow:none; padding:0 0 4px; background:linear-gradient(90deg, #9FD3F2 0.000% 10.000%, #9867AD 10.000% 12.500%, #F37DB6 12.500% 22.500%, #EA6D2C 22.500% 25.000%, #F6DE3D 25.000% 35.000%, #477C37 35.000% 37.500%, #4A8FE7 37.500% 47.500%, #475740 47.500% 50.000%, #F39B47 50.000% 60.000%, #40701F 60.000% 62.500%, #43B86E 62.500% 72.500%, #316F64 72.500% 75.000%, #B99AE8 75.000% 85.000%, #AD3738 85.000% 87.500%, #EF5B3E 87.500% 97.500%, #954B3B 97.500% 100.000%) no-repeat 0 100% / 100% 2px; transition:background-size .25s ease; }
   .sheet a.sub:hover { background-size:100% 5px; }
 </style>
-</head>
+<script>/* preview only */(function(){var m=location.pathname.match(/^(\/[^/]+\/[^/]+\/[^/]+\/)/);var B=m?m[1]:'/';
+function fix(h){try{var u=new URL(h,location.href);}catch(e){return null}
+if(/(^|\.)creativeconviction\.ai$/.test(u.hostname)){u=new URL(B+u.pathname.replace(/^\//,'')+u.search+u.hash,location.href);}
+else if(u.host!==location.host)return null;
+if(u.pathname.indexOf(B)!==0)u=new URL(B+u.pathname.replace(/^\//,'')+u.search+u.hash,location.href);
+if(/\/$/.test(u.pathname))u.pathname+='index.html';return u.href}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||e.defaultPrevented)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(mailto|tel|javascript):/.test(h))return;var f=fix(a.href);if(!f||f===a.href)return;var cur=location.href.split('#')[0],nf=f.split('#');if(nf[0]===cur&&nf[1]!==undefined){return}e.preventDefault();location.href=f;},true);})();</script></head>
 <body class="has-top sub">
   <div class="cc-top" id="topline">
     <button class="cc-index-btn" type="button" aria-expanded="false" aria-controls="cc-index-menu"><i aria-hidden="true"></i>Contents</button>
-    <a class="cc-top-mark" href="/">Creative <em>Conviction</em></a>
+    <a class="cc-top-mark" href="../index.html">Creative <em>Conviction</em></a>
     <div class="cc-right">
       <a class="cc-act cc-top-sub" href="https://creativeconvictionpress.substack.com/" target="_blank" rel="noopener">Subscribe</a>
     </div>
     <div class="cc-index-menu" id="cc-index-menu" role="navigation" aria-label="Site" hidden>
       <div class="cc-index-list">
-        <a href="/interviews/"><span>Interviews</span></a>
-        <a href="/writing/"><span>Writing</span></a>
-        <a href="/community/"><span>Community</span></a>
-        <a href="/about/" aria-current="page"><span>About</span></a>
-        <a href="/#contact"><span>Contact</span></a>
+        <a href="../interviews/index.html"><span>Interviews</span></a>
+        <a href="../writing/index.html"><span>Writing</span></a>
+        <a href="../community/index.html"><span>Community</span></a>
+        <a href="../about/index.html" aria-current="page"><span>About</span></a>
+        <a href="../index.html#contact"><span>Contact</span></a>
       </div>
     </div>
   </div>
