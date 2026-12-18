@@ -20,7 +20,7 @@
   <style>
     /* A Talent Network profile: a creative's or a startup's answers, laid out as a quiet printed page.
        Anyone with the link can read it. The owner's link (#edit=...) adds Edit, and for creatives the Live/Hidden switch. */
-    :root { --radius: 4px; --q-size: 12px; --paper: var(--cc-paper, #F1EFEA); --ink: #161514; --ink-2: #4A4641; --ink-3: #6E6A63; --rule: #D9D3C8;
+    :root { --radius: 0; --q-size: 12px; --paper: var(--cc-paper, #F1EFEA); --ink: #161514; --ink-2: #4A4641; --ink-3: #6E6A63; --rule: #E3DED4;
       --pink: var(--cc-pink, #F37DB6); --pink-deep: color-mix(in srgb, var(--pink) 82%, #161514); --pink-wash: color-mix(in srgb, var(--pink) 34%, transparent);
       --pink-tint: color-mix(in srgb, var(--pink) 14%, var(--paper));
       --serif: "EB Garamond", Garamond, "Iowan Old Style", Georgia, serif; --sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -58,8 +58,8 @@
     /* the profile */
     .wrap { max-width: 816px; margin: 0 auto; padding: 48px var(--pad) 80px; }
     .note { font-size: var(--q-size); color: var(--ink-3); margin: 0; }
-    h1 { font-family: var(--serif); font-weight: 400; font-size: 56px; line-height: 1.02; letter-spacing: -.02em; margin: 0 0 24px; overflow-wrap: anywhere; }
-    @media (max-width: 720px) { h1 { font-size: 42px; margin-bottom: 28px; } }
+    h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4.4vw, 48px); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 24px; overflow-wrap: anywhere; }
+    @media (max-width: 720px) { h1 { margin-bottom: 28px; } }
     body:not(.editing) h1 [data-f]:empty, body.editing h1 .fb, h1 [data-f]:not(:empty) + .fb { display: none; }
     section { padding: 20px 0 4px; }
     h2 { font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.2; margin: 0 0 8px; }
@@ -78,7 +78,7 @@
     /* view mode hides empty answers and empty sections; edit mode shows every field */
     body:not(.editing) .row.empty, body:not(.editing) section.empty { display: none; }
     body.editing .x, body.editing .add { display: inline; }
-    body.editing [data-f], body.editing .tag span { outline: none; background: var(--pink-tint); border-radius: 2px; padding: 0 3px; cursor: text; }
+    body.editing [data-f], body.editing .tag span { outline: none; background: var(--pink-tint); border-radius: 0; padding: 0 3px; cursor: text; }
     body.editing [data-f]:focus, body.editing .tag span:focus { background: var(--pink-wash); }
     body.editing [data-f]:empty::before { content: attr(data-ph); color: var(--ink-3); }
     body.editing .ans a { text-decoration: none; }
@@ -97,8 +97,11 @@
 </head>
 <body class="has-top no-hero">
 <div class="cc-top" id="topline">
-  <button class="cc-index-btn" type="button" aria-expanded="false" aria-controls="cc-index-menu"><i aria-hidden="true"></i>Index</button>
+  <button class="cc-index-btn" type="button" aria-expanded="false" aria-controls="cc-index-menu"><i aria-hidden="true"></i>Contents</button>
   <a class="cc-top-mark" href="/">Creative <em>Conviction</em></a>
+  <div class="cc-right">
+    <a class="cc-act cc-top-sub" href="https://creativeconvictionpress.substack.com/" target="_blank" rel="noopener">Subscribe</a>
+  </div>
   <div class="cc-index-menu" id="cc-index-menu" role="navigation" aria-label="Site" hidden>
     <div class="cc-index-list">
       <a href="/interviews/"><span>Interviews</span></a>

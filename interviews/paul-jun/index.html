@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png" />
   <script>document.documentElement.setAttribute("data-bg","paper")</script>
 
-  <link rel="stylesheet" href="../../assets/topline.css?v=c20fabd3" />
+  <link rel="stylesheet" href="../../assets/topline.css?v=8db52fb8" />
   <title>Paul Jun — Creative Conviction</title>
   <meta name="cc-person" content="Paul Jun">
   <meta name="cc-role" content="Creative Director, Brand at Ramp">
@@ -34,10 +34,10 @@
     html { scroll-behavior: smooth; }
 
     :root {
-      --cc-magenta:   #D8016A;
-      --cc-orange:    #FF6514;
-      --cc-blue:      #1A0AE6;
-      --cc-indigo:    #361C76;
+      --cc-magenta:   #CE136D;  /* pink, darkened for small text */
+      --cc-orange:    #F39B47;
+      --cc-blue:      #4A8FE7;
+      --cc-indigo:    #161514;
       --cc-magenta-tint: #FBE0EC;
 
       --cc-paper:        #F1EFEA;
@@ -45,10 +45,10 @@
       --cc-white:        #F8F6F2;
 
       --cc-ink:    #161514;
-      --cc-ink-2:  #33302C;
+      --cc-ink-2:  #4A4641;
       --cc-ink-3:  #6E6A63;
       --cc-ink-4:  #9D978D;
-      --cc-rule:        #D6D0C5;
+      --cc-rule:        #E3DED4;
       --cc-rule-soft:   #E3DED4;
 
       --fg-1: var(--cc-ink);
@@ -188,7 +188,7 @@
     .cc-article { max-width: 640px; margin: 0 auto; }
     @media (min-width: 1060px) { .cc-article { margin: 0; } }
 
-    .cc-article-header { margin-bottom: 40px; }
+    .cc-article-header { margin-bottom: 56px; }
     .cc-article-thumb {
       display: block;
       width: 168px;
@@ -346,7 +346,6 @@
       .cc-shell { padding: 24px 24px 64px; }
       .cc-header { margin-bottom: 48px; }
       .cc-article-header { margin-bottom: 40px; }
-      .cc-article-dek { margin: 24px 0 40px; }
       .cc-qa { grid-template-columns: 1fr; gap: 6px; }
       .cc-speaker { padding-top: 0; }
       .cc-hot-take { grid-template-columns: 1fr; gap: 6px; }
@@ -375,8 +374,8 @@
       .cc-nav-link { font-size: 12px; }
     }
   </style>
-  <link rel="stylesheet" href="../../assets/cursor.css?v=edf361c7" />
-  <link rel="stylesheet" href="../../assets/listen.css?v=76ebd210" />
+  <link rel="stylesheet" href="../../assets/cursor.css?v=5aeffbd4" />
+  <link rel="stylesheet" href="../../assets/listen.css?v=3c79f333" />
 </head>
 
 <body class="has-top">
@@ -401,7 +400,6 @@
     <div class="cc-article-layout">
 
       <aside class="cc-sidebar" id="cc-sidebar">
-        <div class="cc-sidebar-eyebrow">Contents</div>
         <div class="cc-sidebar-nav">
           <div class="cc-sidebar-track">
             <div class="cc-sidebar-track-indicator" id="cc-track-indicator"></div>
@@ -732,7 +730,7 @@
       update();
     })();
   </script>
-  <script src="../../share-quote.js?v=d66940bf"></script>
+  <script src="../../share-quote.js?v=8369130f"></script>
   <script>
     (function () {
       if (!window.matchMedia || !window.matchMedia('(hover: none)').matches) return;

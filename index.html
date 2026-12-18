@@ -17,7 +17,7 @@
   --t-title:30px;                     /* list titles, contact lines */
   --t-body:20px;                      /* reading text (About) */
   --t-lead:16px;                      /* Inter: intro paragraph */
-  --t-mark:24px;                      /* wordmark in the top bar */
+  --t-mark:20px;                      /* wordmark in the top bar, as on every page */
   --t-small:13px}                     /* Inter: meta, dates, nav, buttons */
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -38,7 +38,7 @@ html::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:
 <body>
 
 <style>
-header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;margin:0 calc(var(--pad) + var(--rail)) 0 var(--pad);padding:20px 0 16px;font:400 var(--t-small)/21px var(--sans);color:var(--paper);opacity:0}
+header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;margin:0 calc(var(--pad) + var(--rail)) 0 var(--pad);padding:20px 0 16px;font:400 14px/21px var(--sans);color:var(--paper);opacity:0}
 .sub{padding-bottom:4px;background:linear-gradient(90deg, #9FD3F2 0.000% 10.000%, #9867AD 10.000% 12.500%, #F37DB6 12.500% 22.500%, #EA6D2C 22.500% 25.000%, #F6DE3D 25.000% 35.000%, #477C37 35.000% 37.500%, #4A8FE7 37.500% 47.500%, #475740 47.500% 50.000%, #F39B47 50.000% 60.000%, #40701F 60.000% 62.500%, #43B86E 62.500% 72.500%, #316F64 72.500% 75.000%, #B99AE8 75.000% 85.000%, #AD3738 85.000% 87.500%, #EF5B3E 87.500% 97.500%, #954B3B 97.500% 100.000%) 0 100%/100% 1.5px no-repeat;transition:background-size .25s}
 .sub:hover{background-size:100% 3px}
 .hero{position:relative;height:100svh;background:var(--paper);overflow:hidden}
@@ -60,7 +60,7 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
 
 <section class="hero" aria-label="Intro">
   <header>
-    <a class="cbtn" href="#menu" role="button" aria-expanded="false" aria-controls="menu">+ Contents</a>
+    <a class="cbtn" href="#menu" role="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Contents</a>
     <a class="sub" href="https://creativeconvictionpress.substack.com/">Subscribe</a>
   </header>
   <div class="win" id="win">
@@ -84,23 +84,29 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
 
 <style>
 /* top bar: slides in once the paper reaches the top, like the live site */
-.bar{position:fixed;top:0;left:0;right:var(--rail);z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:56px;padding:0 var(--pad);background:var(--bg);color:var(--ink);font:400 var(--t-small)/1 var(--sans);transform:translateY(-100%);transition:transform .45s var(--ease)}
+.bar{position:fixed;top:0;left:0;right:var(--rail);z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:56px;padding:0 var(--pad);background:var(--bg);color:var(--ink);font:400 14px/1 var(--sans);transform:translateY(-100%);transition:transform .45s var(--ease)}
 .bar.on{transform:none}
 .bar .mark{font:400 var(--t-mark)/1 var(--serif);letter-spacing:-.01em}
 .bar .mark em{font-style:italic;color:var(--pink)}
 .bar .sub{justify-self:end}
 .cbtn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;justify-self:start}
 .bar .cbtn{padding:12px 0}
+.cbtn{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.cbtn i{position:relative;width:11px;height:11px;flex:none;transition:transform .35s var(--ease)}
+.cbtn i::before,.cbtn i::after{content:"";position:absolute;background:currentColor}
+.cbtn i::before{left:0;right:0;top:5px;height:1px}.cbtn i::after{top:0;bottom:0;left:5px;width:1px}
+.cbtn[aria-expanded=true] i{transform:rotate(45deg)}
+@media (max-width:360px){.cbtn{gap:7px}}
 .menu{position:fixed;top:40px;left:0;z-index:41;margin:0;padding:6px 40px 18px var(--pad);border:0;box-shadow:0 18px 40px -12px rgba(22,21,20,.28);list-style:none;background:var(--bg);display:none}
 .menu.open{display:block}
 .menu a{display:block;font:400 var(--t-title)/1.3 var(--serif);color:var(--ink);text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:.08em;text-underline-offset:.18em;transition:text-decoration-color .2s}
 .menu a:hover,.menu a:focus-visible{text-decoration-color:var(--c)}
 .menu.hero{top:41px}
 .menu{height:auto!important;bottom:auto!important;max-height:calc(100svh - 80px);overflow:auto}
-@media (max-width:760px){.bar .mark{font-size:20px}}
+@media (max-width:720px){.bar .mark{font-size:18px}}@media (max-width:360px){.bar .mark{font-size:16px}}
 </style>
 <div class="bar" id="bar">
-  <button class="cbtn" type="button" aria-expanded="false" aria-controls="menu">+ Contents</button>
+  <button class="cbtn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Contents</button>
   <a class="mark" href="#mission">Creative <em>Conviction</em></a>
   <a class="sub" href="https://creativeconvictionpress.substack.com/">Subscribe</a>
 </div>
@@ -165,7 +171,7 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
 .about p a{text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:.1em;text-underline-offset:.2em;transition:text-decoration-thickness .2s}
 .about p a:hover{text-decoration-thickness:.2em}
 .about .sign{margin-top:36px;font-size:58px;line-height:1}
-.about .sign span{color:var(--green)}
+.about .sign span{color:var(--pink)}
 .about .sign .lf{font-family:"Libbie Hand",cursive}
 .about .sign .ra{font-family:"Rayouf Hand",cursive;font-size:45px}
 .about .sign i{font-style:normal;font-family:var(--serif);color:var(--ink3);font-size:26px;margin:0 4px}
@@ -338,12 +344,15 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
 
   // lists, copied from creativeconviction.ai (colours as the site sets them; --k is the darker text shade where the site uses one)
   const S='https://creativeconviction.ai';
-  const row=({n,t,l1,l2,co,d,c,k,href})=>`<a class="row" style="--c:${c};${k?`--k:${k}`:''}" href="${href}"><span class="n">${n}</span><span class="t">${t}</span><span class="w">${l1}<br>${l2}${co?`<b>${co}</b>`:''}<span class="d">${d}</span></span></a>`;
+  // small coloured text uses each print colour's darker text shade, so it reads on paper (4.5:1); numbers keep the print colour
+  const K={'#F37DB6':'#CE136D','#F6DE3D':'#786906','#4A8FE7':'#1B69CC','#F39B47':'#A6560B','#43B86E':'#2C7848','#B99AE8':'#824BD6','#EF5B3E':'#CB2F11','#9FD3F2':'#1771A7'};
+  const row=({n,t,l1,l2,co,d,c,k,href})=>`<a class="row" style="--c:${c};--k:${K[c]||k||c}" href="${href}"><span class="n">${n}</span><span class="t">${t}</span><span class="w">${l1}<br>${l2}${co?`<b>${co}</b>`:''}<span class="d">${d}</span></span></a>`;
   const iv=(n,t,p,role,co,d,c,k,slug)=>({slug,n,t,l1:p,l2:role+', ',co,d,c,k,href:`${S}/interviews/${slug}/`});
   const wr=(n,t,a,kind,d,c,k,slug)=>({n,t,l1:a,l2:'',co:kind,d,c,k,href:`${S}/writing/${slug}/`});
   const cm=(n,t,who,d,c,k,href)=>({n,t,l1:'cohosted with',l2:'',co:who,d,c,k,href});
   const lists={
     ivs:[
+      iv('17','Decoding the subjective','Thais Castello Branco','Founder and CEO','Taste Labs','Dec 2026','#EF5B3E','','thais-castello-branco'),
       iv('16','Living in a tenderworld','Kelin Carolyn Zhang','Founder','tenderworld','Dec 2026','#9FD3F2','#3B88B8','kelin-carolyn-zhang'),
       iv('15','For the love of the game','Surya','Designer','WebSim','Oct 2026','#F37DB6','','surya'),
       iv('14','The painter who built the canvas','Steve Ruiz','Founder','tldraw','Oct 2026','#F6DE3D','#A98B00','steve-ruiz'),

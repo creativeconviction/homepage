@@ -16,6 +16,6 @@
 .cc-listen-bar::-webkit-slider-thumb { -webkit-appearance: none; width: 10px; height: 10px; margin-top: -4px; border: 0; border-radius: 50%; background: var(--cc-ink, #161514); }
 .cc-listen-bar::-moz-range-thumb { width: 10px; height: 10px; border: 0; border-radius: 50%; background: var(--cc-ink, #161514); }
 .cc-listen-time { flex: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.cc-listen-speed { flex: none; min-width: 42px; margin: 0; padding: 2px 6px; border: 1px solid var(--cc-rule, #D6D0C5); border-radius: 6px; background: none; font: inherit; letter-spacing: inherit; font-variant-numeric: tabular-nums; color: var(--cc-ink, #161514); cursor: pointer; transition: background-color .2s ease, border-color .2s ease; }
+.cc-listen-speed { flex: none; min-width: 42px; margin: 0; padding: 2px 6px; border: 1px solid var(--cc-rule, #E3DED4); border-radius: 0; background: none; font: inherit; letter-spacing: inherit; font-variant-numeric: tabular-nums; color: var(--cc-ink, #161514); cursor: pointer; transition: background-color .2s ease, border-color .2s ease; }
 .cc-listen-speed:hover { background: color-mix(in srgb, var(--guest, var(--cc-yellow, #F6DE3D)) 34%, transparent); border-color: transparent; }
 @media (max-width: 640px) { .cc-listen { gap: 10px; margin-top: 18px; font-size: 12px; } .cc-listen-track { gap: 8px; } }
