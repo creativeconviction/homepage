@@ -20,7 +20,7 @@
   // The list, one row per guest in their print colour (counted as in topline.js, so the number matches the portrait): on a wide screen a magazine contents page (big coloured numbers, titles, faces);
   // on a phone stacked colour bands. Each face from the opening lands in its row.
   main.innerHTML = `<section class="interviews" id="interviews"><ul class="list spines v-contents" id="list">${CC.interviews.map((x, i) => `
-    <li class="row" style="--i:${i};${(g => `--g:var(--cc-${g});--gt:var(--cc-${g.replace("-print", "")}-text)`)(["pink", "yellow", "blue-print", "orange-print", "green", "lilac", "red", "sky"][((i + 15 - CC.interviews.length) % 8 + 8) % 8])}"><a${x.soon ? ' class="soon" aria-disabled="true" tabindex="-1"' : ` href="${x.url}"`}>
+    <li class="row" style="--i:${i};${(g => `--g:var(--cc-${g})${g === "yellow" ? ";--gt:#A98B00" : g === "sky" ? ";--gt:#3B88B8" : `;--gt:var(--cc-${g})`}`)(["pink", "yellow", "blue-print", "orange-print", "green", "lilac", "red", "sky"][((i + 15 - CC.interviews.length) % 8 + 8) % 8])}"><a${x.soon ? ' class="soon" aria-disabled="true" tabindex="-1"' : ` href="${x.url}"`}>
       <img class="ph" src="${PORTS[x.slug]}" alt="" width="56" height="56" data-slug="${x.slug}" />
       <span class="sp-label" aria-hidden="true"><b>${String(CC.interviews.length - i).padStart(2, "0")}</b>${esc(x.name)}</span>
       <span class="sp-open">
@@ -100,8 +100,8 @@
   addEventListener("touchmove", e => { if (ty !== null && ty - e.touches[0].clientY > 12) { ty = null; onScrollIntent(); } }, { passive: true });
   addEventListener("keydown", e => { if (["ArrowDown", "PageDown", " "].includes(e.key)) onScrollIntent(); });
 
-  // A link to #interviews or #library (the Index menu, the old /interviews/ and /library/ addresses) skips the opening and goes straight there
-  const target = () => ["#interviews", "#library"].includes(location.hash) ? location.hash.slice(1) : null;
+  // A link to #interviews (the Contents menu, the old /interviews/ address) skips the opening and goes straight there
+  const target = () => ["#interviews"].includes(location.hash) ? location.hash.slice(1) : null;
   const go = () => { const id = target(); if (id) requestAnimationFrame(() => document.getElementById(id).scrollIntoView()); };
   addEventListener("hashchange", () => { if (!target()) return; if (phase !== 3) land(); go(); });
 

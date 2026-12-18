@@ -4,10 +4,8 @@
 
 /* The eight print colours, always in this order; each guest keeps one (topline.js sets --guest on their interview) */
 :root { --cc-pink: #F37DB6; --cc-yellow: #F6DE3D; --cc-blue-print: #4A8FE7; --cc-orange-print: #F39B47; --cc-green: #43B86E; --cc-lilac: #B99AE8; --cc-red: #EF5B3E; --cc-sky: #9FD3F2; }
-/* Each print colour's text shade: the same hue darkened until it reads on paper (4.5:1). Used only for small coloured words; big numbers and fills keep the print colour */
-:root { --cc-pink-text: #CE136D; --cc-yellow-text: #786906; --cc-blue-text: #1B69CC; --cc-orange-text: #A6560B; --cc-green-text: #2C7848; --cc-lilac-text: #824BD6; --cc-red-text: #CB2F11; --cc-sky-text: #1771A7; }
 /* Older page styles named colours outside the eight (a magenta, an orange, a blue, a second grey, three rule greys). Here they all map back to the system: html:root outranks each page's own :root */
-html:root { --cc-magenta: var(--cc-pink-text); --cc-magenta-tint: color-mix(in srgb, var(--cc-pink) 22%, transparent);
+html:root { --cc-magenta: var(--cc-pink); --cc-magenta-tint: color-mix(in srgb, var(--cc-pink) 22%, transparent);
   --cc-orange: var(--cc-orange-print); --cc-blue: var(--cc-blue-print); --cc-indigo: #161514; --cc-ink-2: #4A4641; --cc-rule: #E3DED4; --cc-rule-soft: #E3DED4; }
 
 /* A light film grain over every page, like ink on paper. It never takes clicks */

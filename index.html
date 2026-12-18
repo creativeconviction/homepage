@@ -144,7 +144,7 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
 .row .n,.row .w,.row .w b,.row .d{transition:color .2s}
 /* hover, as on creativeconviction.ai: the row fills with its colour and the text goes to ink */
 @media (hover:hover){.row:hover{background:var(--c)}.row:hover .n,.row:hover .t,.row:hover .w,.row:hover .w b,.row:hover .d{color:#161514}}
-@media (max-width:760px){.row{grid-template-columns:56px minmax(0,1fr);padding:10px 0;margin:0}.row .n{font-size:44px}.row .t{font-size:22px;line-height:1.15}.row .w{grid-column:2}.block .hd{padding:0}}
+@media (max-width:760px){.row{grid-template-columns:56px minmax(0,1fr);padding:10px 0;margin:0}.row .n{font-size:44px}.row .t{font-size:22px;line-height:1.15}.row .w{grid-column:2;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .w br,.row .w .r,.row .d{display:none}.row .w b::before{content:", ";color:var(--ink2)}.row .w.with{white-space:normal}.row .w.with b::before{content:" "}.block .hd{padding:0}}
 </style>
 
 <section class="sec block" id="interviews" data-c="yellow" style="--hl:var(--yellow)" data-href="https://creativeconviction.ai/interviews/">
@@ -345,8 +345,7 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
   // lists, copied from creativeconviction.ai (colours as the site sets them; --k is the darker text shade where the site uses one)
   const S='https://creativeconviction.ai';
   // small coloured text uses each print colour's darker text shade, so it reads on paper (4.5:1); numbers keep the print colour
-  const K={'#F37DB6':'#CE136D','#F6DE3D':'#786906','#4A8FE7':'#1B69CC','#F39B47':'#A6560B','#43B86E':'#2C7848','#B99AE8':'#824BD6','#EF5B3E':'#CB2F11','#9FD3F2':'#1771A7'};
-  const row=({n,t,l1,l2,co,d,c,k,href})=>`<a class="row" style="--c:${c};--k:${K[c]||k||c}" href="${href}"><span class="n">${n}</span><span class="t">${t}</span><span class="w">${l1}<br>${l2}${co?`<b>${co}</b>`:''}<span class="d">${d}</span></span></a>`;
+  const row=({n,t,l1,l2,co,d,c,k,href})=>`<a class="row" style="--c:${c};${k?`--k:${k}`:''}" href="${href}"><span class="n">${n}</span><span class="t">${t}</span><span class="w${l1==='cohosted with'?' with':''}">${l1}<br>${l2?`<span class="r">${l2}</span>`:''}${co?`<b>${co}</b>`:''}<span class="d">${d}</span></span></a>`;
   const iv=(n,t,p,role,co,d,c,k,slug)=>({slug,n,t,l1:p,l2:role+', ',co,d,c,k,href:`${S}/interviews/${slug}/`});
   const wr=(n,t,a,kind,d,c,k,slug)=>({n,t,l1:a,l2:'',co:kind,d,c,k,href:`${S}/writing/${slug}/`});
   const cm=(n,t,who,d,c,k,href)=>({n,t,l1:'cohosted with',l2:'',co:who,d,c,k,href});
