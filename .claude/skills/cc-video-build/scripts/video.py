@@ -42,6 +42,10 @@ if WEL and mm.get("welcome_words") and os.path.exists(mm["welcome_words"]):
     ww = json.load(open(mm["welcome_words"]))
     t_each = next((w["s"] for w in ww if w.get("piece", 0) == 1), None)
 wm.sort(key=lambda w: w["S"])
+# a turn the transcript gave the wrong speaker: plan video.speaker_fixes [[raw_t_from, raw_t_to, "Hosts"], ...]
+for t0, t1, who in V.get("speaker_fixes", []):
+    for w in wm:
+        if "t" in w and t0 - 0.005 <= w["t"] <= t1 + 0.005: w["spk"] = who
 # Her rule (Dec 14): a filler can stay in the audio when cutting it would sound worse, but it is never written
 # on screen. A dropped word hands any sentence-ending mark to the word before it.
 # Her rule (Dec 15): every caption on screen is a correct sentence. captions.json in the work folder holds the
@@ -50,8 +54,14 @@ wm.sort(key=lambda w: w["S"])
 CAP = json.load(open("captions.json")) if os.path.exists("captions.json") else {}
 # keys are the word's start time in the raw recording ("t:1017.23"), so a change to the cut or the cold open
 # can never move a fix onto another word (Dec 15: index keys did, and a caption read "It's you consider yourself an app layer")
+# two words can share one start time in the transcript; the second is "t:1079.44#2", the third "#3"
+_seen = {}
 for w in wm:
-    k = f"t:{w['t']:.2f}" if "t" in w else None
+    if "t" in w:
+        k = f"t:{w['t']:.2f}"; r = (w.get("role"), k); _seen[r] = _seen.get(r, 0) + 1   # a cold-open quote reuses
+        w["key"] = k if _seen[r] == 1 else f"{k}#{_seen[r]}"                          # body words: same key, same fix
+for w in wm:
+    k = w.get("key")
     if k in CAP:
         if CAP[k] == "": w["hide"] = True; w["cap"] = True
         else: w["w"] = " " + CAP[k]; w["hide"] = False; w["cap"] = True
@@ -60,7 +70,8 @@ for w in wm:
     if w.get("hide"):
         if w.get("cap"): continue
         end = re.search(r"[.?!]+$", w["w"].strip())
-        if end and kept and kept[-1].get("role") == w.get("role") and not re.search(r"[.?!]$", kept[-1]["w"]):
+        # a word set in captions.json keeps exactly the text given there
+        if end and kept and kept[-1].get("role") == w.get("role") and not kept[-1].get("cap") and not re.search(r"[.?!]$", kept[-1]["w"]):
             kept[-1] = dict(kept[-1], w=re.sub(r"[,;:]$", "", kept[-1]["w"].strip()) + end.group(0))
         continue
     kept.append(w)
@@ -135,6 +146,7 @@ for p in pages:
         j = 1 if p[0]["w"][:1] in "“\"" else 0
         p[0]["w"] = p[0]["w"][:j] + p[0]["w"][j:j + 1].upper() + p[0]["w"][j + 1:]
 # every screen's text, for a read-through before anyone watches
+json.dump([[[w.get("key"), w["w"].strip()] for w in p] for p in pages], open("pages_keys.json", "w"))
 open("pages.txt", "w").write("\n".join(f'{p[0]["S"]:7.1f} {p[0]["spk"][:6]:6} | ' + " ".join(w["w"].strip() for w in p) for p in pages))
 
 # ---- timeline of frames ----
@@ -233,7 +245,9 @@ def at_time(phrase):
         while j < len(wm) and len(s_) < len(t): s_ += re.sub(r"[^a-z0-9']", "", wm[j]["w"].lower().replace("’", "'")); j += 1
         if s_ == t: return w["S"]
     print(f"chapter phrase not found: {phrase!r}"); return None
-ch = [(0, "Cold open"), (mm["intro"][0] if has_intro or mm.get("intro_is_slot") else mm["interview_start"], "Intro")]
+# the intro chapter starts with the hosts' welcome where the episode has one (every episode from Dec 17)
+ch = [(0, "Cold open"), (max(mm["welcome"][0] - 0.3, 0) if mm.get("welcome") else
+                         mm["intro"][0] if has_intro or mm.get("intro_is_slot") else mm["interview_start"], "Intro")]
 for c in plan.get("chapters", []):
     t = at_time(c["at"])
     if t is not None: ch.append((max(t - 0.3, 0), c["title"]))

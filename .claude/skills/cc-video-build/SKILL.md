@@ -61,6 +61,9 @@ defaults in the code, so write what differs per guest:
   like..." opens screen two, with "We're creating...").
 - `text_fixes` corrects how Whisper heard names and brands, with the article's spelling. Two-word
   fixes are applied before one-word ones.
+- `speaker_fixes`: `[[start, end, "Hosts"], ...]` in raw times, for runs where the transcript gave a
+  line to the wrong speaker (Thais: two host questions read as hers). Check every speaker change on
+  screen against the audio and the article.
 
 ## Steps
 
@@ -76,7 +79,10 @@ those against the audio and her Granola notes. Write the result to `$W/captions.
 ```
 A key is `t:` and the word's raw start time from `words_out.json` (2 decimals), never a word
 index: an index shifts when a cut changes and puts fixes on the wrong words. A value is shown
-exactly as written; `""` keeps a word off screen. Before any render, print the full on-screen
+exactly as written; `""` keeps a word off screen. When two words in one part (cold open or body)
+share a start time, the second is `t:<time>#2`; the cold open and the body share keys, so one fix
+covers the quote in both. `video.py` writes `pages_keys.json` with each screen's keys, so a screen
+can be rewritten whole: line its corrected words up against those keys. Before any render, print the full on-screen
 text and read it sentence by sentence: grammar, punctuation, capitals, names, no filler, and the
 meaning matches what was said.
 
@@ -92,7 +98,7 @@ notes before the next render.
 Re-run `podcast-ready` with no `--limit`, check the captions for the whole episode (step 1), then:
 ```bash
 python3 $V/video.py $W $W/episode.mp3 $W/episode.mp4         # also writes chapters.txt
-python3 $V/thumbnail.py <cover photo> <grain.png> $W/thumbnail.png --scale 2
+python3 $V/thumbnail.py <cover photo> <grain.png> $W/thumbnail.jpg --scale 1.5 --bar <guest R,G,B>
 ```
 Chapter phrases must be the words as they are in the edit; fix any the run reports as not found.
 
@@ -130,12 +136,13 @@ Chapter phrases must be the words as they are in the edit; fix any the run repor
   guest's colour swapped into pink's place. It replaces the old thin About-page stripe. `side_bar: false`
   turns it off.
 - **End card:** the wordmark alone, no URL line.
-- **Thumbnail:** the cover photo as a centred square on paper with grain, 1280x720.
+- **Thumbnail:** the cover photo as a centred square on the site paper, with the side bar at the
+  right edge, 1920x1080 (`--scale 1.5`; `--bar` puts the guest colour in pink's place).
 
 The wordmark matches the site header, italic "Conviction" included (her note, Dec 17: "the same
 colors + thickness as my logo as it appears on the header on my website"). Take exact values from
 this repo's CSS, never by eye.
 
 ## Hand-off
-Copy the deliverables (`episode.mp4`, `chapters.txt`, `thumbnail.png`) to the project files and
+Copy the deliverables (`episode.mp4`, `episode.mp3`, `chapters.txt`, `thumbnail.jpg`) to the project files and
 attach them to your message. Publishing to YouTube and Substack is hers.
