@@ -12,13 +12,13 @@ def lufs(a, b):
     err = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-ss", str(a), "-t", str(max(b - a, 0.5)), "-i", mp3,
                           "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
     return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", err)[-1])
-secs = [("cold open", 0, mk["cold_open_end"]), ("music alone", *mk["music_alone"]), ("hosts' intro", *mk["intro"]),
+secs = [("cold open", 0, mk["cold_open_end"]), ("music alone", *mk["music_alone"]), ("hosts' intro", *mk.get("intro", [0, 0])),
         ("interview (first 5 min)", mk["interview_start"], mk["interview_start"] + 300)]
 for name, a, b in secs:
     if b - a > 0.5: lines.append(f"{name:24s} {lufs(a, b):6.1f} LUFS")
 from faster_whisper import WhisperModel
 model = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=4)
-sp = load(f"{W}/edited_speech.wav", 16000)
+sp = load(f"{W}/speech_edit.wav" if os.path.exists(f"{W}/speech_edit.wav") else f"{W}/edited_speech.wav", 16000)
 lines.append("\nJoins between pieces (listen to any that look cut off):")
 for k in range(1, len(em["starts"])):
     t = em["starts"][k]; a, b = int(max(t - 2.5, 0) * 16000), int((t + 2.5) * 16000)
