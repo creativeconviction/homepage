@@ -150,3 +150,11 @@ body.home.docked .cc-top .cc-top-mark, body.home.no-hero .cc-top .cc-top-mark { 
 .cc-index-list a:nth-child(4) { --m: var(--cc-green); } .cc-index-list a:nth-child(5) { --m: var(--cc-lilac); }
 @media (max-width: 720px) { .cc-index-menu { padding-left: max(20px, env(safe-area-inset-left, 0px)); } }
 @media (max-width: 360px) { .cc-index-menu { padding-left: max(14px, env(safe-area-inset-left, 0px)); } }
+/* Phones: Contents opens full screen behind the top bar, each section big with its colour square */
+@media (max-width: 720px) {
+  .cc-index-menu { position: fixed; inset: 0; z-index: -1; height: 100svh; max-height: none; padding: 112px max(20px, env(safe-area-inset-right, 0px)) 32px max(20px, env(safe-area-inset-left, 0px)); }
+  .cc-index-list a, .cc-top.open .cc-index-list a { display: flex; align-items: center; gap: 16px; font-size: 46px; line-height: 1.2; margin-bottom: 6px; }
+  .cc-index-list a::before { content: ""; width: 12px; height: 12px; background: var(--m); flex: none; }
+  html:has(.cc-top.open) { overflow: hidden; }
+}
+@media (max-width: 360px) { .cc-index-menu { padding-left: max(14px, env(safe-area-inset-left, 0px)); } }
