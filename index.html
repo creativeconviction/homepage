@@ -139,12 +139,12 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
 .row .t{font:400 var(--t-title)/1.1 var(--serif);color:var(--ink);padding-right:48px}
 .row .w{font:400 var(--t-small)/18.2px var(--sans);color:var(--ink2)}
 .row .w b{font-weight:400;color:var(--k,var(--c))}
-.row .d{display:block;margin-top:2px;font:400 var(--t-small)/18px var(--sans);color:var(--ink3)}
+.row .d{display:none;margin-top:2px;font:400 var(--t-small)/18px var(--sans);color:var(--ink3)}
 .row{transition:color .2s,background-color .25s,box-shadow .25s}
 .row .n,.row .w,.row .w b,.row .d{transition:color .2s}
 /* hover, as on creativeconviction.ai: the row fills with its colour and the text goes to ink */
 @media (hover:hover){.row:hover{background:var(--c)}.row:hover .n,.row:hover .t,.row:hover .w,.row:hover .w b,.row:hover .d{color:#161514}}
-@media (max-width:760px){.row{grid-template-columns:56px minmax(0,1fr);padding:10px 0;margin:0}.row .n{font-size:44px}.row .t{font-size:22px;line-height:1.15}.row .w{grid-column:2;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .w br,.row .w .r,.row .d{display:none}.row .w b::before{content:", ";color:var(--ink2)}.row .w.with{white-space:normal}.row .w.with b::before{content:" "}.block .hd{padding:0}}
+@media (max-width:760px){.row{grid-template-columns:56px minmax(0,1fr);align-items:start;padding:10px 0;margin:0}.row .n{font-size:44px;grid-row:1 / span 2}.row .t{font-size:22px;line-height:1.15}.row .w{grid-column:2;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .w br,.row .w .r,.row .d{display:none}.row .w b::before{content:", ";color:var(--ink2)}.row .w.with{white-space:normal}.row .w.with b::before{content:" "}.block .hd{padding:0}}
 </style>
 
 <section class="sec block" id="interviews" data-c="yellow" style="--hl:var(--yellow)" data-href="https://creativeconviction.ai/interviews/">
