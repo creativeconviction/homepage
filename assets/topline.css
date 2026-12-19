@@ -25,7 +25,9 @@ html .cc-article-substack a.cc-highlight:hover { background: color-mix(in srgb, 
 html ::selection { background: var(--guest, var(--cc-yellow)); color: #161514; }
 
 /* Inside an interview, the guest's colour runs through the page: their initials, the section marker, the links */
-html .cc-speaker.is-guest { width: max-content; justify-self: start; align-self: start; background: color-mix(in srgb, var(--guest, transparent) 34%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--guest, transparent) 34%, transparent); }
+html .cc-speaker.is-guest { width: max-content; justify-self: start; align-self: start; background: none; box-shadow: none; color: var(--cc-ink-2, #4A4641); }
+/* Each speaker label matches its text: LF + RA in ink like the questions, the guest in gray like the answers. No colour block */
+html .cc-speaker.is-interviewer { color: var(--cc-ink, #161514); }
 /* the guest's name sits evenly in its highlight: the 6px that lines it up with the answer is outside the colour, not inside it */
 html .cc-speaker.is-guest { padding-top: 0; margin-top: 6px; }
 @media (max-width: 640px) { html .cc-speaker.is-guest { margin-top: 0; } }
