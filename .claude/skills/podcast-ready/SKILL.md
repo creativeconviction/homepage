@@ -1,6 +1,6 @@
 ---
 name: podcast-ready
-description: Turn a raw Creative Conviction interview recording (audio, or video whose audio is used) into the podcast-ready episode MP3, using the published article as the cut guide and CC's own music (Postcast Intro + Postcast Loop). Cuts on the audio so no word is ever clipped, removes fillers and long pauses, follows the article's order, builds the cold open, blends the music into one song, and masters to -16 LUFS. Stops for Libbie's sign-off on a timestamped cut list before touching audio. Use when someone shares a raw interview/podcast recording and wants it edited, cleaned up, "made podcast ready", or turned into an episode. For the YouTube video, run cc-video-build on the same work folder afterwards.
+description: Turn a raw Creative Conviction interview recording (audio, or video whose audio is used) into the podcast-ready episode MP3, using the published article as the cut guide and CC's own music (Postcast Intro + Postcast Loop). Cuts on the audio so no word is ever clipped, removes fillers and long pauses, follows the article's order, builds the cold open from the guest's single strongest line (with 10 alternates offered), blends the music into one song, and masters to -16 LUFS. Stops for Libbie's sign-off on a timestamped cut list before touching audio. Use when someone shares a raw interview/podcast recording and wants it edited, cleaned up, "made podcast ready", or turned into an episode. For the YouTube video, run cc-video-build on the same work folder afterwards.
 ---
 
 # Podcast-ready episode from a raw recording
@@ -66,10 +66,13 @@ Write `$W/timeplan.json` (all times in the raw recording):
   "max_gap": 0.5, "turn_gap": 0.6
 }
 ```
-- **Cold open:** 3 or 4 quotes from the article. Offer options; she picks, and she picks where
-  each ends. Each starts and ends on a whole sentence and makes sense with zero context. Vary
-  them (one personal, one concrete image, end on the biggest idea). Avoid anything sensitive or
-  off the record. Pick lines that are still in the edited interview.
+- **Cold open: one guest line.** Libbie wants a single quote, never a montage (Dec 2026), so put
+  exactly one entry in `cold_open`. It starts and ends on a whole sentence, makes sense with zero
+  context and is surprising, quotable or vivid; a belief or a vivid image usually wins, and the
+  article's title line is a strong default. Avoid anything sensitive or off the record, and pick a
+  line that is still in the edited interview. Render with your pick, and in the hand-off list 10
+  other strong options, each with its timestamp, so she can swap one in without another
+  listen-through. Vary them: funny, concrete, big-picture, about the company.
 - **Body:** the conversation in the article's order, from the first real question. Leave out mic
   checks, small talk, consent, format preambles and anything the article left out. Move whole
   question-and-answer units only; a reordered piece must not make the question sound like it
@@ -143,7 +146,8 @@ python3 $S/qa.py $W $OUT/<slug>.mp3       # needs the venv's faster-whisper
 - "words cut short" from `edit.py` is empty, and each quote ends where she picked.
 
 ### 6. Hand-off
-Send the MP3 and the opening preview. Summarize: length before and after, the cold-open lines,
+Send the MP3 and the opening preview. Summarize: length before and after, the cold-open line plus 10 numbered alternates (quote +
+timestamp),
 every cut (one line each), any reorders, and fillers removed. Then build the video with
 `cc-video-build` from the same `$W`. Fix each note she gives, turn it into a rule for the rest of
 the episode, and wait for all her notes before the next run.

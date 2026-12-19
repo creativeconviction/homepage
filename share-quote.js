@@ -6,8 +6,8 @@
   var PAD = 96;
   var BG = '#F1EFEA';
   var INK = '#161514';
-  var MAGENTA = '#D8016A';
-  var INDIGO = '#D8016A';   // the big opening quote mark, in the brand magenta
+  var MAGENTA = '#F37DB6';  // the logo pink
+  var INDIGO = '#F37DB6';   // the big opening quote mark, in the logo pink
   var SERIF = '"EB Garamond", "Iowan Old Style", Charter, Georgia, serif';
   var SANS  = '"Inter", ui-sans-serif, system-ui, sans-serif';
 
@@ -265,13 +265,13 @@
     ctx.textAlign    = 'left';
     ctx.font         = lsz + 'px ' + SERIF;
     var cw           = ctx.measureText('Creative ').width;
-    ctx.font         = lsz + 'px ' + SERIF;
+    ctx.font         = 'italic ' + lsz + 'px ' + SERIF;   // the wordmark, as in the site header
     var kw           = ctx.measureText('Conviction').width;
     var lx           = CARD_W - PAD - cw - kw;
     ctx.font         = lsz + 'px ' + SERIF;
     ctx.fillStyle    = INK;
     ctx.fillText('Creative ', lx, bottomY);
-    ctx.font         = lsz + 'px ' + SERIF;
+    ctx.font         = 'italic ' + lsz + 'px ' + SERIF;
     ctx.fillStyle    = MAGENTA;
     ctx.fillText('Conviction', lx + cw, bottomY);
 

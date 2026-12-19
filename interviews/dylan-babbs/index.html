@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png" />
   <script>document.documentElement.setAttribute("data-bg","paper")</script>
 
-  <link rel="stylesheet" href="../../assets/topline.css?v=2cd72850" />
+  <link rel="stylesheet" href="../../assets/topline.css?v=spk1" />
   <title>Dylan Babbs — Creative Conviction</title>
   <meta name="cc-person" content="Dylan Babbs">
   <meta name="cc-role" content="Co-founder &amp; CTO, Profound">
@@ -19,11 +19,11 @@
   <meta property="og:title" content="Dylan Babbs &mdash; Designing for trust in new categories" />
   <meta property="og:description" content="Squashing skepticism in new markets through design. An interview with Dylan Babbs, Co-founder and CTO of Profound." />
   <meta property="og:url" content="https://creativeconviction.ai/interviews/dylan-babbs/" />
-  <meta property="og:image" content="https://creativeconviction.ai/interviews/images/dylan-babbs.jpg?v=ink2" />
+  <meta property="og:image" content="https://creativeconviction.ai/interviews/images/dylan-babbs.jpg?v=ink4" />
   <meta property="og:image:width" content="336" />
   <meta property="og:image:height" content="336" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:image" content="https://creativeconviction.ai/interviews/images/dylan-babbs.jpg?v=ink2" />
+  <meta name="twitter:image" content="https://creativeconviction.ai/interviews/images/dylan-babbs.jpg?v=ink4" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,10 +34,10 @@
     html { scroll-behavior: smooth; }
 
     :root {
-      --cc-magenta:   #D8016A;
-      --cc-orange:    #FF6514;
-      --cc-blue:      #1A0AE6;
-      --cc-indigo:    #361C76;
+      --cc-magenta:   #F37DB6;  /* pink, darkened for small text */
+      --cc-orange:    #F39B47;
+      --cc-blue:      #4A8FE7;
+      --cc-indigo:    #161514;
       --cc-magenta-tint: #FBE0EC;
 
       --cc-paper:        #F1EFEA;
@@ -45,10 +45,10 @@
       --cc-white:        #F8F6F2;
 
       --cc-ink:    #161514;
-      --cc-ink-2:  #33302C;
+      --cc-ink-2:  #4A4641;
       --cc-ink-3:  #6E6A63;
       --cc-ink-4:  #9D978D;
-      --cc-rule:        #D6D0C5;
+      --cc-rule:        #E3DED4;
       --cc-rule-soft:   #E3DED4;
 
       --fg-1: var(--cc-ink);
@@ -184,7 +184,7 @@
     .cc-article { max-width: 640px; margin: 0 auto; }
     @media (min-width: 1060px) { .cc-article { margin: 0; } }
 
-    .cc-article-header { margin-bottom: 40px; }
+    .cc-article-header { margin-bottom: 56px; }
     .cc-article-thumb {
       display: block;
       width: 168px;
@@ -302,8 +302,7 @@
     @media (max-width: 640px) {
       .cc-shell { padding: 24px 24px 64px; }
       .cc-header { margin-bottom: 48px; }
-      .cc-article-header { margin-bottom: 32px; }
-      .cc-article-dek { margin: 24px 0 40px; }
+      .cc-article-header { margin-bottom: 40px; }
       .cc-qa { grid-template-columns: 1fr; gap: 6px; }
       .cc-speaker { padding-top: 0; }
     
@@ -330,25 +329,25 @@
       .cc-nav-link { font-size: 12px; }
     }
   </style>
-  <link rel="stylesheet" href="../../assets/cursor.css?v=edf361c7" />
-  <link rel="stylesheet" href="../../assets/listen.css?v=76ebd210" />
+  <link rel="stylesheet" href="../../assets/cursor.css?v=5aeffbd4" />
+  <link rel="stylesheet" href="../../assets/listen.css?v=3c79f333" />
 </head>
 
 <body class="has-top">
   <div class="cc-shell">
   <div class="cc-top" id="topline">
     <button class="cc-index-btn" type="button" aria-expanded="false" aria-controls="cc-index-menu"><i aria-hidden="true"></i>Contents</button>
-    <a class="cc-top-mark" href="../../#interviews">Creative <em>Conviction</em></a>
+    <a class="cc-top-mark" href="/">Creative <em>Conviction</em></a>
     <div class="cc-right">
       <a class="cc-act cc-top-sub" href="https://creativeconvictionpress.substack.com/" target="_blank" rel="noopener">Subscribe</a>
     </div>
     <div class="cc-index-menu" id="cc-index-menu" role="navigation" aria-label="Site" hidden>
       <div class="cc-index-list">
-        <a href="../../#interviews"><span>Interviews</span></a>
-        <a href="../../writing/"><span>Writing</span></a>
-        <a href="../../community/"><span>Community</span></a>
-        <a href="../../#library"><span>Library</span></a>
-        <a href="../../about/"><span>About</span></a>
+        <a href="/interviews/"><span>Interviews</span></a>
+        <a href="/writing/"><span>Writing</span></a>
+        <a href="/community/"><span>Community</span></a>
+        <a href="/about/"><span>About</span></a>
+        <a href="/#contact"><span>Contact</span></a>
       </div>
     </div>
   </div>
@@ -356,7 +355,6 @@
     <div class="cc-article-layout">
 
       <aside class="cc-sidebar" id="cc-sidebar">
-        <div class="cc-sidebar-eyebrow">Contents</div>
         <div class="cc-sidebar-nav">
           <div class="cc-sidebar-track">
             <div class="cc-sidebar-track-indicator" id="cc-track-indicator"></div>
@@ -378,11 +376,11 @@
       <main class="cc-article">
 
         <div class="cc-article-header">
-          <img class="cc-article-thumb" src="../images/dylan-babbs.jpg?v=ink2" alt="" width="168" height="168" />
-          <p class="cc-article-eyebrow">An interview with Dylan Babbs<span class="cc-eb-c">,</span><br class="cc-eb-br"> Co-founder and CTO of Profound</p>
+          <img class="cc-article-thumb" src="../images/dylan-babbs.jpg?v=ink4" alt="" width="168" height="168" />
           <h1 class="cc-article-title">Designing for trust in new categories</h1>
-          <p class="cc-article-substack cc-article-meta"><a href="https://creativeconvictionpress.substack.com/p/dylan-babbs-designing-for-trust-in" target="_blank" rel="noopener" class="cc-highlight">Substack version</a><span>Jun 2026</span></p>
-          <div class="cc-listen" data-src="../../assets/audio/interviews/dylan-babbs.mp3?v=eeaa6d51" data-duration="944"></div>
+          <p class="cc-article-guest">An interview with Dylan Babbs, Co-founder and CTO of Profound</p>
+          <p class="cc-article-dates"><span><span class="cc-article-label">Date</span> June 2026</span></p>
+          <div class="cc-listen" data-src="../../assets/audio/interviews/dylan-babbs.mp3?v=79e7adc5" data-duration="817"></div>
         </div>
 
         <p class="cc-article-dek">Most of what Creative Conviction studies lives at the place where product, GTM, and brand stop being separate disciplines and start being one thing. <a href="https://www.linkedin.com/in/babbsdj" target="_blank" rel="noopener">Dylan Babbs</a> is building a company that sits right in this theme. He is co-founder and CTO of <a href="http://tryprofound.com" target="_blank" rel="noopener">Profound</a>, which began as the SEO for AI search &mdash; the analytics layer that helps brands see what people are asking and how they show up inside answers from the models most people use. Built fast and at a high quality bar, it landed Target, Figma, Ramp, MongoDB, Plaid, Clay, Chime, Indeed, U.S. Bank, and Walmart. Now Profound is into what Dylan calls its second chapter. The bet is that the same way Cursor is to developers, Profound can be the AI native application layer where marketers do their work. Before Profound, Dylan was a design engineer at Uber, before that title was commonplace, and he has strong opinions about most of what follows. He thinks design oriented founding teams win on an advantage others can&rsquo;t easily copy. He thinks a lot of brilliant people are pouring their lives into businesses with physical limits on how far they can go. And he thinks the interface of an AI is still a big problem not totally solved yet.</p>
@@ -687,7 +685,7 @@
       update();
     })();
   </script>
-  <script src="../../share-quote.js?v=d66940bf"></script>
+  <script src="../../share-quote.js?v=8369130f"></script>
   <script>
     (function () {
       if (!window.matchMedia || !window.matchMedia('(hover: none)').matches) return;
@@ -697,6 +695,6 @@
     })();
   </script>
   <script src="../../assets/listen.js?v=229272e2"></script>
-  <script src="../../assets/topline.js?v=22dc6894"></script>
+  <script src="../../assets/topline.js?v=6ba36545"></script>
 </body>
 </html>

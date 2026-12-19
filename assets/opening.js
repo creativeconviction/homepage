@@ -100,14 +100,14 @@
   addEventListener("touchmove", e => { if (ty !== null && ty - e.touches[0].clientY > 12) { ty = null; onScrollIntent(); } }, { passive: true });
   addEventListener("keydown", e => { if (["ArrowDown", "PageDown", " "].includes(e.key)) onScrollIntent(); });
 
-  // A link to #interviews or #library (the Index menu, the old /interviews/ and /library/ addresses) skips the opening and goes straight there
-  const target = () => ["#interviews", "#library"].includes(location.hash) ? location.hash.slice(1) : null;
+  // A link to #interviews (the Contents menu, the old /interviews/ address) skips the opening and goes straight there
+  const target = () => ["#interviews"].includes(location.hash) ? location.hash.slice(1) : null;
   const go = () => { const id = target(); if (id) requestAnimationFrame(() => document.getElementById(id).scrollIntoView()); };
   addEventListener("hashchange", () => { if (!target()) return; if (phase !== 3) land(); go(); });
 
   // Once per visit the wordmark assembles from scattered letters and the tagline follows, then it fades straight into the list.
   // TITLE_ONLY skips the Library board and the travelling faces; set it to false to bring the full opening back.
-  const OPENING = true, TITLE_ONLY = true;
+  const OPENING = false, TITLE_ONLY = true; // the title screen belongs to the home page now; this page goes straight to the list
   let seen = false; try { seen = sessionStorage.getItem("cc-opened") === "1"; sessionStorage.setItem("cc-opened", "1"); } catch (e) {}
   let skip = null;
   const finishTitle = () => { if (phase === 3) return; intro.classList.add("out"); body.classList.add("docked"); setTimeout(land, 650); phase = 3; };

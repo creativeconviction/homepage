@@ -4,6 +4,9 @@
 
 /* The eight print colours, always in this order; each guest keeps one (topline.js sets --guest on their interview) */
 :root { --cc-pink: #F37DB6; --cc-yellow: #F6DE3D; --cc-blue-print: #4A8FE7; --cc-orange-print: #F39B47; --cc-green: #43B86E; --cc-lilac: #B99AE8; --cc-red: #EF5B3E; --cc-sky: #9FD3F2; }
+/* Older page styles named colours outside the eight (a magenta, an orange, a blue, a second grey, three rule greys). Here they all map back to the system: html:root outranks each page's own :root */
+html:root { --cc-magenta: var(--cc-pink); --cc-magenta-tint: color-mix(in srgb, var(--cc-pink) 22%, transparent);
+  --cc-orange: var(--cc-orange-print); --cc-blue: var(--cc-blue-print); --cc-indigo: #161514; --cc-ink-2: #4A4641; --cc-rule: #E3DED4; --cc-rule-soft: #E3DED4; }
 
 /* A light film grain over every page, like ink on paper. It never takes clicks */
 html::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; background: url(grain.png) 0 0 / 256px; mix-blend-mode: multiply; opacity: .22; }
@@ -21,24 +24,20 @@ html .cc-article-substack a.cc-highlight:hover { background: color-mix(in srgb, 
 /* Text you select is marked in the page's colour */
 html ::selection { background: var(--guest, var(--cc-yellow)); color: #161514; }
 
-/* Inside an interview, the guest's colour runs through the page: a marker under the title, their initials, the section marker, the links */
-html .cc-article-title .cc-mark { background: linear-gradient(color-mix(in srgb, var(--guest) 34%, transparent), color-mix(in srgb, var(--guest) 34%, transparent)) no-repeat 0 60% / 100% 78%; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 .12em; margin-left: -.12em; }
-html .cc-speaker.is-guest { width: max-content; justify-self: start; align-self: start; background: color-mix(in srgb, var(--guest, transparent) 34%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--guest, transparent) 34%, transparent); }
+/* Inside an interview, the guest's colour runs through the page: their initials, the section marker, the links */
+html .cc-speaker.is-guest { width: max-content; justify-self: start; align-self: start; background: none; box-shadow: none; color: var(--cc-ink-2, #4A4641); }
+/* Each speaker label matches its text: LF + RA in ink like the questions, the guest in gray like the answers. No colour block */
+html .cc-speaker.is-interviewer { color: var(--cc-ink, #161514); }
 /* the guest's name sits evenly in its highlight: the 6px that lines it up with the answer is outside the colour, not inside it */
 html .cc-speaker.is-guest { padding-top: 0; margin-top: 6px; }
 @media (max-width: 640px) { html .cc-speaker.is-guest { margin-top: 0; } }
 /* The Contents tracker: a thin line in the guest's colour that fills down the track as you read (topline.js sets --fill) */
 html .cc-sidebar-track-indicator { display: none; }
 html .cc-sidebar-track::after { content: ""; position: absolute; left: -.5px; top: 0; width: 2px; height: var(--fill, 0px); background: var(--guest, var(--cc-ink)); }
-/* each section name lights up in its own print colour when pointed at; the one you're in keeps the guest's wash */
-html .cc-sidebar-link { padding-inline: 4px; margin-left: -4px; transition: background-color .2s ease, color .2s ease; }
-html .cc-sidebar-link:nth-child(8n+1):hover { background: var(--cc-pink); } html .cc-sidebar-link:nth-child(8n+2):hover { background: var(--cc-yellow); }
-html .cc-sidebar-link:nth-child(8n+3):hover { background: var(--cc-blue-print); } html .cc-sidebar-link:nth-child(8n+4):hover { background: var(--cc-orange-print); }
-html .cc-sidebar-link:nth-child(8n+5):hover { background: var(--cc-green); } html .cc-sidebar-link:nth-child(8n+6):hover { background: var(--cc-lilac); }
-html .cc-sidebar-link:nth-child(8n+7):hover { background: var(--cc-red); } html .cc-sidebar-link:nth-child(8n+8):hover { background: var(--cc-sky); }
-html .cc-sidebar-link:hover { color: #161514; }
-html .cc-sidebar-link.is-active { background: color-mix(in srgb, var(--guest, var(--cc-yellow)) 35%, transparent); }
-html .cc-sidebar-link.is-active { color: var(--cc-ink, #161514); }
+/* Contents: no highlight; the section you're reading is simply set in bold ink */
+html .cc-sidebar-link { background: none; transition: color .2s ease; }
+html .cc-sidebar-link:hover { color: var(--cc-ink, #161514); }
+html .cc-sidebar-link.is-active { background: none; color: var(--cc-ink, #161514); font-weight: 600; }
 html .cc-qa-body a, html .cc-article-dek a { text-decoration-color: var(--guest, currentColor); text-decoration-thickness: 2px; transition: background-color .2s ease; }
 html .cc-qa-body a:hover, html .cc-article-dek a:hover { background: color-mix(in srgb, var(--guest, var(--cc-yellow)) 45%, transparent); }
 .cc-top { position: fixed; top: 0; left: 0; right: 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; padding: 14px clamp(16px, 3vw, 32px); font-family: "Inter", ui-sans-serif, system-ui, sans-serif; font-size: 14px; background: var(--cc-paper, #fff); color: var(--cc-ink, #161514); }
@@ -62,7 +61,7 @@ body.home.docked .cc-top .cc-top-mark, body.home.no-hero .cc-top .cc-top-mark { 
 /* Subscribe is a print-colour button in ink: the guest's colour on their interview, pink elsewhere; each time you point at it, it steps to the next colour */
 /* Subscribe is the word in ink on a thin strip of all eight print colours; pointing at it thickens the strip */
 .cc-top .cc-top-sub { color: #161514; padding: 0 0 4px; text-decoration: none; font-weight: 500;
-  background: linear-gradient(90deg, #F37DB6 0 12.5%, #F6DE3D 0 25%, #4A8FE7 0 37.5%, #F39B47 0 50%, #43B86E 0 62.5%, #B99AE8 0 75%, #EF5B3E 0 87.5%, #9FD3F2 0) no-repeat 0 100% / 100% 2px;
+  background: linear-gradient(90deg, #9FD3F2 0.000% 10.000%, #9867AD 10.000% 12.500%, #F37DB6 12.500% 22.500%, #EA6D2C 22.500% 25.000%, #F6DE3D 25.000% 35.000%, #477C37 35.000% 37.500%, #4A8FE7 37.500% 47.500%, #475740 47.500% 50.000%, #F39B47 50.000% 60.000%, #40701F 60.000% 62.500%, #43B86E 62.500% 72.500%, #316F64 72.500% 75.000%, #B99AE8 75.000% 85.000%, #AD3738 85.000% 87.500%, #EF5B3E 87.500% 97.500%, #954B3B 97.500% 100.000%) no-repeat 0 100% / 100% 2px;
   transition: background-size .25s ease; }
 .cc-top .cc-top-sub:hover { color: #161514; background-size: 100% 5px; }
 
@@ -104,7 +103,7 @@ body.home.docked .cc-top .cc-top-mark, body.home.no-hero .cc-top .cc-top-mark { 
 }
 /* Subscribe: the word in ink on a thin strip of the eight print colours; pointing at it thickens the strip */
 .cc-top .cc-right .cc-act { color: #161514; font-weight: 400; padding: 0 0 4px; text-decoration: none; white-space: nowrap;
-  background: linear-gradient(90deg, #F37DB6 0 12.5%, #F6DE3D 0 25%, #4A8FE7 0 37.5%, #F39B47 0 50%, #43B86E 0 62.5%, #B99AE8 0 75%, #EF5B3E 0 87.5%, #9FD3F2 0) no-repeat 0 100% / 100% 1.5px; transition: background-size .25s ease; }
+  background: linear-gradient(90deg, #9FD3F2 0.000% 10.000%, #9867AD 10.000% 12.500%, #F37DB6 12.500% 22.500%, #EA6D2C 22.500% 25.000%, #F6DE3D 25.000% 35.000%, #477C37 35.000% 37.500%, #4A8FE7 37.500% 47.500%, #475740 47.500% 50.000%, #F39B47 50.000% 60.000%, #40701F 60.000% 62.500%, #43B86E 62.500% 72.500%, #316F64 72.500% 75.000%, #B99AE8 75.000% 85.000%, #AD3738 85.000% 87.500%, #EF5B3E 87.500% 97.500%, #954B3B 97.500% 100.000%) no-repeat 0 100% / 100% 1.5px; transition: background-size .25s ease; }
 .cc-top .cc-right .cc-act:hover { color: #161514; background-size: 100% 4px; }
 @media (max-width: 860px) {
   .cc-index-list .cc-index-mob { display: block; }
@@ -119,3 +118,45 @@ body.home.docked .cc-top .cc-top-mark, body.home.no-hero .cc-top .cc-top-mark { 
   .cc-article-meta { flex-direction: column; align-items: flex-start; gap: 4px; }
   .cc-article-meta a { order: 3; }
 }
+
+/* Interview header: photo, then the title, then who it is with, then when it was recorded and published on one line, then Listen.
+   One left edge, one text size under the title, two colours (ink for facts, grey for labels) */
+.cc-article-header .cc-article-thumb { margin-bottom: 32px; }
+.cc-article-header .cc-article-title { margin: 0; }
+.cc-article-guest, .cc-article-dates { font-family: var(--font-sans, "Inter", ui-sans-serif, system-ui, sans-serif); font-size: 14px; line-height: 1.5; letter-spacing: 0; color: var(--cc-ink, #161514); margin: 0; }
+.cc-article-guest { margin-top: 24px; }
+.cc-article-dates { display: flex; flex-wrap: wrap; gap: 2px 28px; margin-top: 4px; }
+.cc-article-dates .cc-article-label { color: var(--cc-ink-3, #6E6A63); }
+.cc-article-header .cc-listen { margin-top: 28px; font-size: 14px; letter-spacing: 0; }
+.cc-article-header .cc-listen-play { gap: 10px; }
+/* the speed switch only appears once you press play */
+.cc-article-header .cc-listen:not(.is-started) .cc-listen-speed { display: none; }
+@media (max-width: 640px) {
+  .cc-article-header .cc-article-thumb { margin-bottom: 24px; }
+  .cc-article-guest { margin-top: 20px; }
+  .cc-article-dates { gap: 2px 20px; }
+  .cc-article-header .cc-listen { margin-top: 24px; }
+}
+
+/* Contents: the same box as the home page on every page — a paper card pinned to the left edge right under the button, no stroke, no shadow; each section in the serif, its colour line only on hover */
+.cc-index-menu { top: 100%; left: 0; padding: 10px 56px 24px clamp(16px, 3vw, 32px); border: 0; box-shadow: none;
+  background: var(--cc-paper, #F1EFEA); max-height: calc(100svh - 80px); overflow: auto; }
+.cc-index-list { display: block; padding: 0; gap: 0; }
+.cc-index-list a, .cc-top.open .cc-index-list a { display: block; opacity: 1; transform: none; transition: none; font-family: "EB Garamond", Garamond, Georgia, serif; font-size: 22px; line-height: 1.5; color: var(--cc-ink, #161514);
+  text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: .08em; text-underline-offset: .18em; }
+.cc-top .cc-index-list a { text-decoration: underline; text-decoration-color: transparent; transition: text-decoration-color .2s; }
+.cc-top .cc-index-list a:hover, .cc-top .cc-index-list a:focus-visible { text-decoration-color: var(--m); }
+.cc-index-list a:hover, .cc-index-list a[aria-current="page"] { color: var(--cc-ink, #161514); }
+.cc-index-list a span, .cc-index-list a:hover span, .cc-index-list a[aria-current="page"] span { padding: 0; margin: 0; background: none; }
+.cc-index-list a:nth-child(1) { --m: var(--cc-yellow); } .cc-index-list a:nth-child(2) { --m: var(--cc-blue-print); } .cc-index-list a:nth-child(3) { --m: var(--cc-orange-print); }
+.cc-index-list a:nth-child(4) { --m: var(--cc-green); } .cc-index-list a:nth-child(5) { --m: var(--cc-lilac); }
+@media (max-width: 720px) { .cc-index-menu { padding-left: max(20px, env(safe-area-inset-left, 0px)); } }
+@media (max-width: 360px) { .cc-index-menu { padding-left: max(14px, env(safe-area-inset-left, 0px)); } }
+/* Phones: Contents opens full screen behind the top bar, each section big with its colour square */
+@media (max-width: 720px) {
+  .cc-index-menu { position: fixed; inset: 0; z-index: -1; height: 100svh; max-height: none; padding: 112px max(20px, env(safe-area-inset-right, 0px)) 32px max(20px, env(safe-area-inset-left, 0px)); }
+  .cc-index-list a, .cc-top.open .cc-index-list a { display: flex; align-items: center; gap: 16px; font-size: 46px; line-height: 1.2; margin-bottom: 6px; }
+  .cc-index-list a::before { content: ""; width: 12px; height: 12px; background: var(--m); flex: none; }
+  html:has(.cc-top.open) { overflow: hidden; }
+}
+@media (max-width: 360px) { .cc-index-menu { padding-left: max(14px, env(safe-area-inset-left, 0px)); } }

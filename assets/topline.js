@@ -7,7 +7,7 @@
   // On an interview page it becomes --guest, which colours that interview's highlighted lines.
   // Colours were set when there were 15 guests (Surya pink). A new guest goes on top of the list and takes the colour
   // before the newest one, so nobody else's colour (or their printed portrait) changes.
-  var GUESTS = ["kelin-carolyn-zhang", "surya", "steve-ruiz", "jacob-thornton", "mihika-kapoor", "adam-ho", "liz-dorman", "colin-daymond-hanna", "noah-kerner",
+  var GUESTS = ["nicholas-schroder", "thais-castello-branco", "kelin-carolyn-zhang", "surya", "steve-ruiz", "jacob-thornton", "mihika-kapoor", "adam-ho", "liz-dorman", "colin-daymond-hanna", "noah-kerner",
     "diego-segura", "quinten-farmer", "paul-jun", "ben-and-zubin-raindrop", "nir-zicherman", "stephen-haney", "dylan-babbs"];
   var PRINT = ["pink", "yellow", "blue-print", "orange-print", "green", "lilac", "red", "sky"];
   var m = location.pathname.match(/\/interviews\/([^\/]+)/), slug = m && (m[1] === "ben-hylak" ? "ben-and-zubin-raindrop" : m[1]);
@@ -15,10 +15,6 @@
   if (gi > -1) gi = ((gi + 15 - GUESTS.length) % 8 + 8) % 8;
   if (gi > -1) document.documentElement.style.setProperty("--guest", "var(--cc-" + PRINT[gi % 8] + ")");
   var HEX = ["#F37DB6", "#F6DE3D", "#4A8FE7", "#F39B47", "#43B86E", "#B99AE8", "#EF5B3E", "#9FD3F2"];
-
-  // The interview title gets a marker stroke in the guest's colour
-  var title = gi > -1 && document.querySelector(".cc-article-title");
-  if (title && !title.querySelector(".cc-mark")) title.innerHTML = '<span class="cc-mark">' + title.innerHTML + "</span>";
 
   // On an interview the cursor dot is the guest's colour
   if (gi > -1) {

@@ -1,54 +1,465 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="icon" type="image/x-icon" href="./favicon.ico" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
-  <title>Creative Conviction</title>
-  <meta name="description" content="A platform sparking conversations around creativity, capital, and AI." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Inter:wght@400..700&display=swap" />
-  <script>document.documentElement.setAttribute("data-bg","paper")</script>
-  <link rel="stylesheet" href="./assets/topline.css?v=2cd72850" />
-  <link rel="stylesheet" href="./assets/site.css?v=702e6dd1" />
-  <link rel="stylesheet" href="./assets/library.css?v=357b31af" />
-  <link rel="stylesheet" href="./assets/opening.css?v=42a18cbf" />
-  <link rel="stylesheet" href="assets/cursor.css?v=edf361c7" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creative Conviction</title>
+<meta name="claude:search" content="A landing page for Creative Conviction that opens on textured paper, reveals a square window of a grainy illustrated West Village crosswalk, types the wordmark in paper-coloured serif letters, then opens the video full screen. Below are a large mission line, numbered lists of interviews, writing and community events, an about note, contact links and three drifting rows of library images.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--paper:#F1EFEA;--cream:#F3E6CB;--bg:light-dark(#F1EFEA,#161514);--ink:light-dark(#161514,#F1EFEA);--ink2:light-dark(#4A4641,#c9c4bb);--ink3:light-dark(#6E6A63,#a29d94);--sky:#9FD3F2;--pink:#F37DB6;--yellow:#F6DE3D;--blue:#4A8FE7;--orange:#F39B47;--green:#43B86E;--lilac:#B99AE8;--red:#EF5B3E;--serif:"EB Garamond",Garamond,"Iowan Old Style",Georgia,serif;--sans:"Inter",ui-sans-serif,system-ui,-apple-system,sans-serif;--ease:cubic-bezier(.16,1,.3,1);--pad:clamp(16px,2.4vw,28px);--rail:0px;--clear:0px;
+  /* type scale: serif for voice, Inter for information. Nothing else. */
+  --t-hero:min(92px,calc((100vw - 64px)/10.9));   /* mission line: three big lines */
+  --t-head:clamp(40px,5.2vw,66px);    /* section titles */
+  --t-num:64px;                       /* list numbers */
+  --t-title:30px;                     /* list titles, contact lines */
+  --t-body:20px;                      /* reading text (About) */
+  --t-lead:16px;                      /* Inter: intro paragraph */
+  --t-mark:20px;                      /* wordmark in the top bar, as on every page */
+  --t-small:13px}                     /* Inter: meta, dates, nav, buttons */
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);overflow-x:clip}
+a{color:inherit;text-decoration:none;text-decoration-skip-ink:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:760px){:root{--pad:16px}}
+/* one paper for the whole site: flat #F1EFEA with the site's film grain laid over every page (the same as /interviews/ and the rest of the site) */
+html::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:url(/assets/grain.png) 0 0/256px;mix-blend-mode:multiply;opacity:.22}
+@media (prefers-color-scheme:dark){html::after{opacity:.1}}
+@media print{html::after{display:none}}
+</style>
+<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 </head>
-<body class="has-top home">
-  <div class="cc-top" id="topline">
-    <button class="cc-index-btn" type="button" aria-expanded="false" aria-controls="cc-index-menu"><i aria-hidden="true"></i>Contents</button>
-    <a class="cc-top-mark" href="./#interviews">Creative <em>Conviction</em></a>
-    <div class="cc-right">
-      <a class="cc-act cc-top-sub" href="https://creativeconvictionpress.substack.com/" target="_blank" rel="noopener">Subscribe</a>
-    </div>
-    <div class="cc-index-menu" id="cc-index-menu" role="navigation" aria-label="Site" hidden>
-      <div class="cc-index-list">
-        <a href="./#interviews"><span>Interviews</span></a>
-        <a href="./writing/"><span>Writing</span></a>
-        <a href="./community/"><span>Community</span></a>
-        <a href="./#library"><span>Library</span></a>
-        <a href="./about/"><span>About</span></a>
-      </div>
-    </div>
+<body>
+
+<style>
+header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;margin:0 calc(var(--pad) + var(--rail)) 0 var(--pad);padding:20px 0 16px;font:400 14px/21px var(--sans);color:var(--cream);opacity:0}
+.sub{padding-bottom:4px;background:linear-gradient(90deg, #9FD3F2 0.000% 10.000%, #9867AD 10.000% 12.500%, #F37DB6 12.500% 22.500%, #EA6D2C 22.500% 25.000%, #F6DE3D 25.000% 35.000%, #477C37 35.000% 37.500%, #4A8FE7 37.500% 47.500%, #475740 47.500% 50.000%, #F39B47 50.000% 60.000%, #40701F 60.000% 62.500%, #43B86E 62.500% 72.500%, #316F64 72.500% 75.000%, #B99AE8 75.000% 85.000%, #AD3738 85.000% 87.500%, #EF5B3E 87.500% 97.500%, #954B3B 97.500% 100.000%) 0 100%/100% 1.5px no-repeat;transition:background-size .25s}
+.sub:hover{background-size:100% 3px}
+.hero{position:relative;height:100svh;background:var(--paper);overflow:hidden}
+.win{position:absolute;inset:0;clip-path:inset(50% 50% 50% 50%)}
+.win video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.word{position:absolute;inset:0;z-index:10;display:grid;place-items:center;pointer-events:none}
+/* the wordmark, as in the header: Creative upright in paper, Conviction italic in pink, stacked and centred.
+   It types in light inside the square, then grows bigger and heavier as the window opens */
+.word h1{position:relative;margin:0;font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1;white-space:nowrap;text-align:center;transform-origin:50% 50%;visibility:hidden}
+.word h1 .ln{display:block;background:var(--paper);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.1em .3em .16em}
+.word h1 .ln+.ln{font-style:italic;background-color:var(--pink);margin-top:-.4em}
+.word h1 i{font-style:inherit;display:inline-block;visibility:hidden;color:transparent}
+.word h1 i.on{visibility:visible}
+.caret{position:absolute;left:0;top:0;width:.04em;background:var(--paper);opacity:0;pointer-events:none}
+.caret.on{opacity:1}
+@keyframes fade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.win{clip-path:none!important}.word h1 i{visibility:visible}header,.replay{opacity:1}}
+</style>
+
+<section class="hero" aria-label="Intro">
+  <header>
+    <a class="cbtn" href="#menu" role="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Contents</a>
+    <a class="sub" href="https://creativeconvictionpress.substack.com/">Subscribe</a>
+  </header>
+  <div class="win" id="win">
+    <video id="v" poster="/assets/home/hero8_poster.jpg" autoplay muted loop playsinline preload="auto"></video>
   </div>
-  <div class="intro" id="intro" aria-hidden="true">
-    <div>
-      <h1 aria-label="Creative Conviction"><span class="line l1" data-text="Creative"></span><span class="line l2" data-text="Conviction"></span></h1>
-      <p class="tag"><span class="nw">A platform sparking conversations around</span><br />creativity, capital, and AI.</p>
-    </div>
+  <div class="word"><h1 id="wm" aria-label="Creative Conviction"><span class="ln">Creative</span><span class="ln">Conviction</span></h1></div>
+</section>
+
+<style>
+/* paper: the site's grain tile, baked at its 22% multiply strength */
+.paper{background:var(--bg);padding:0 calc(var(--pad) + var(--clear)) 0 var(--pad)}
+.sec{scroll-margin-top:56px;position:relative;padding-block:clamp(52px,5.5vw,76px)}
+.mission{text-align:center;padding-top:clamp(48px,6vw,88px)}
+.mission h2{margin:0 auto;max-width:1100px;padding:0 16px;box-sizing:border-box;font:400 var(--t-hero)/1 var(--serif);letter-spacing:-.02em;white-space:nowrap}
+.mission p a{text-decoration:underline;text-decoration-color:var(--hl);text-decoration-thickness:.12em;text-underline-offset:.2em;transition:text-decoration-thickness .2s}
+.mission p a:hover{text-decoration-thickness:.24em}
+/* small screens: the line wraps so it can stay big, well above the interview titles (22px) and the section titles (40px) */
+@media (max-width:620px){.mission h2{white-space:normal;text-wrap:balance;font-size:clamp(40px,11.5vw,52px)}.mission h2 br{display:none}}
+.mission p{margin:22px auto 0;max-width:34em;font:400 var(--t-lead)/1.5 var(--sans);color:var(--ink);text-wrap:balance}
+</style>
+
+<style>
+/* top bar: slides in once the paper reaches the top, like the live site */
+.bar{position:fixed;top:0;left:0;right:var(--rail);z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:56px;padding:0 var(--pad);background:var(--bg);color:var(--ink);font:400 14px/1 var(--sans);transform:translateY(-100%);transition:transform .45s var(--ease)}
+.bar.on{transform:none}
+.bar .mark{font:400 var(--t-mark)/1 var(--serif);letter-spacing:-.01em}
+.bar .mark em{font-style:italic;color:var(--pink)}
+.bar .sub{justify-self:end}
+.cbtn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;justify-self:start}
+.bar .cbtn{padding:12px 0}
+.cbtn{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.cbtn i{position:relative;width:11px;height:11px;flex:none;transition:transform .35s var(--ease)}
+.cbtn i::before,.cbtn i::after{content:"";position:absolute;background:currentColor}
+.cbtn i::before{left:0;right:0;top:5px;height:1px}.cbtn i::after{top:0;bottom:0;left:5px;width:1px}
+.cbtn[aria-expanded=true] i{transform:rotate(45deg)}
+@media (max-width:360px){.cbtn{gap:7px}}
+.menu{position:fixed;top:40px;left:0;z-index:41;margin:0;padding:10px 56px 24px var(--pad);border:0;list-style:none;background:var(--bg);display:none}
+.menu.open{display:block}
+.menu a{display:block;font:400 22px/1.5 var(--serif);color:var(--ink);text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:.08em;text-underline-offset:.18em;transition:text-decoration-color .2s}
+.menu a:hover,.menu a:focus-visible{text-decoration-color:var(--c)}
+.menu.hero{top:0;padding-top:57px}
+header:has(.cbtn[aria-expanded="true"]){z-index:42}
+header .cbtn[aria-expanded="true"]{color:var(--ink)}
+.menu{height:auto!important;bottom:auto!important;max-height:calc(100svh - 80px);overflow:auto}
+/* Phones: Contents opens full screen, each section big with its colour square */
+@media (max-width:720px){.menu{top:0!important;right:0;bottom:0!important;height:100svh!important;max-height:none;padding:112px var(--pad) 32px!important}.menu.open{display:flex;flex-direction:column;gap:6px}.menu a{font-size:46px;line-height:1.2;display:flex;align-items:center;gap:16px}.menu a::before{content:"";width:12px;height:12px;background:var(--c);flex:none}header:has(.cbtn[aria-expanded="true"]){color:var(--ink)}.bar:has(.cbtn[aria-expanded="true"]){z-index:42}html:has(.menu.open){overflow:hidden}}
+@media (max-width:720px){.bar .mark{font-size:18px}}@media (max-width:360px){.bar .mark{font-size:16px}}
+</style>
+<div class="bar" id="bar">
+  <button class="cbtn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Contents</button>
+  <a class="mark" href="#mission">Creative <em>Conviction</em></a>
+  <a class="sub" href="https://creativeconvictionpress.substack.com/">Subscribe</a>
+</div>
+<ul class="menu" id="menu" aria-label="Contents">
+  <li><a href="https://creativeconviction.ai/interviews/" style="--c:var(--yellow)">Interviews</a></li>
+  <li><a href="https://creativeconviction.ai/writing/" style="--c:var(--blue)">Writing</a></li>
+  <li><a href="https://creativeconviction.ai/community/" style="--c:var(--orange)">Community</a></li>
+  <li><a href="https://creativeconviction.ai/about/" style="--c:var(--green)">About</a></li>
+  <li><a href="#contact" style="--c:var(--lilac)">Contact</a></li>
+</ul>
+<div class="paper">
+<section class="sec mission" id="mission" data-c="pink" data-href="https://creativeconviction.ai/about/">
+  <h2>We talk to people exceptional<br> at their craft, across<br> creativity and technology.</h2>
+</section>
+
+<style>
+.block{max-width:1100px;margin:0 auto;padding-top:0}
+.block .hd{display:flex;justify-content:space-between;align-items:baseline;padding:0;margin-bottom:12px}
+.block h2{margin:0;font:400 var(--t-head)/1.05 var(--serif);letter-spacing:-.01em}
+.block h2 a{color:var(--ink);text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:.06em;text-underline-offset:.14em;transition:text-decoration-color .2s}
+.block h2 a:hover{text-decoration-color:var(--hl)}
+/* the list keeps going: next rows fade into the paper */
+.load{display:inline-block;margin:10px 0 0;padding:8px 0;background:none;border:0;cursor:pointer;font:400 var(--t-small)/18.2px var(--sans);color:var(--ink2);transition:color .2s}
+.load:hover{color:var(--ink)}
+.load::before{content:"+ "}
+.load[aria-expanded=true]::before{content:"− "}
+@media (max-width:760px){.load{margin-left:0}}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) 230px;gap:4px 24px;align-items:center;padding:12px 16px;margin:0 -16px}
+.row .n{font:400 var(--t-num)/1 var(--serif);color:var(--c)}
+.row .t{font:400 var(--t-title)/1.1 var(--serif);color:var(--ink);padding-right:48px}
+.row .w{font:400 var(--t-small)/18.2px var(--sans);color:var(--ink2)}
+.row .w b{font-weight:400;color:var(--k,var(--c))}
+.row .d{display:none;margin-top:2px;font:400 var(--t-small)/18px var(--sans);color:var(--ink3)}
+.row{transition:color .2s,background-color .25s,box-shadow .25s}
+.row .n,.row .w,.row .w b,.row .d{transition:color .2s}
+/* hover, as on creativeconviction.ai: the row fills with its colour and the text goes to ink */
+@media (hover:hover){.row:hover{background:var(--c)}.row:hover .n,.row:hover .t,.row:hover .w,.row:hover .w b,.row:hover .d{color:#161514}}
+@media (max-width:760px){.row{grid-template-columns:56px minmax(0,1fr);align-items:start;padding:10px 0;margin:0}.row .n{font-size:44px;grid-row:1 / span 2}.row .t{font-size:22px;line-height:1.15}.row .w{grid-column:2;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .w br,.row .w .r,.row .d{display:none}.row .w b::before{content:", ";color:var(--ink2)}.row .w.with{white-space:normal}.row .w.with b::before{content:" "}.block .hd{padding:0}}
+</style>
+
+<section class="sec block" id="interviews" data-c="yellow" style="--hl:var(--yellow)" data-href="https://creativeconviction.ai/interviews/">
+  <div class="hd"><h2><a href="https://creativeconviction.ai/interviews/">Interviews</a></h2></div>
+  <div id="ivs"></div>
+</section>
+
+<section class="sec block" id="writing" data-c="blue" style="--hl:var(--blue)" data-href="https://creativeconviction.ai/writing/">
+  <div class="hd"><h2><a href="https://creativeconviction.ai/writing/">Writing</a></h2></div>
+  <div id="wrs"></div>
+</section>
+
+<section class="sec block" id="community" data-c="orange" style="--hl:var(--orange)" data-href="https://creativeconviction.ai/community/">
+  <div class="hd"><h2><a href="https://creativeconviction.ai/community/">Community</a></h2></div>
+  <div id="cms"></div>
+</section>
+<style>
+@font-face{font-family:"Libbie Hand";src:url(/assets/fonts/libbie-hand.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Rayouf Hand";src:url(/assets/fonts/rayouf-hand.ttf) format("truetype");font-display:swap}
+.about .in{max-width:640px;padding:0}
+.about .fig{display:flex;gap:16px;margin:8px 0 28px}
+.about .fig img{width:120px;height:120px;object-fit:cover;display:block}
+.about p{margin:0 0 22px;font:400 var(--t-body)/1.55 var(--serif);color:var(--ink);text-wrap:pretty}
+.about p a{text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:.1em;text-underline-offset:.2em;transition:text-decoration-thickness .2s}
+.about p a:hover{text-decoration-thickness:.2em}
+.about .sign{margin-top:36px;font-size:58px;line-height:1}
+.about .sign span{color:var(--pink)}
+.about .sign .lf{font-family:"Libbie Hand",cursive}
+.about .sign .ra{font-family:"Rayouf Hand",cursive;font-size:45px}
+.about .sign i{font-style:normal;font-family:var(--serif);color:var(--ink3);font-size:26px;margin:0 4px}
+</style>
+
+<section class="sec block about" id="about" data-c="green" style="--hl:var(--green)" data-href="https://creativeconviction.ai/about/">
+  <div class="hd"><h2><a href="https://creativeconviction.ai/about/">About</a></h2></div>
+  <div class="in">
+    <p>We&rsquo;re <a href="https://libbiefrost.com">Libbie</a> and <a href="https://rayouf.com">Rayouf</a>. We met as investors at Bessemer in New York. We watched the world move faster and faster, with new technologies arriving every day telling us that anyone can make anything. At the same time, we noticed a specific type of work that stopped us in our tracks. We wanted to slow down and understand how and why those people were able to make things with such craft.</p>
+    <p>These people share something that we call Creative Conviction: the originality to make something new and the firm belief to stand behind it. That idea became an <a href="https://www.bvp.com/atlas/creative-conviction-in-the-ai-era">essay</a> in February 2026. Since then, Creative Conviction has grown into interviews, gatherings, and a network of creatives and startups.</p>
+    <p>We sit down with founders and creative teams both in and outside of tech to understand how great work gets made, uncover the philosophies behind it, and get to know people&rsquo;s lives outside of work that feed it.</p>
+    <p class="sign"><span class="lf">LF</span><i>+</i><span class="ra">RA</span></p>
   </div>
-  <div class="cue" id="cue" aria-hidden="true"><i></i></div>
-  <div class="stage" id="stage" aria-hidden="true"><div class="board" id="board"></div><div class="grain" id="grain"></div></div>
-  <div class="peek" id="peek" aria-hidden="true"></div>
-  <main class="grid-home" id="main"></main>
-  <section class="library" id="library" aria-label="Library"></section>
-  <script>window.CC={"interviews": [{"url": "interviews/kelin-carolyn-zhang/", "slug": "kelin-carolyn-zhang", "name": "Kelin Carolyn Zhang", "headline": "Living in a tenderworld", "role": "Founder", "company": "tenderworld", "date": "Dec 2026", "quote": "I have to make it."}, {"url": "interviews/surya/", "slug": "surya", "name": "Surya", "headline": "For the love of the game", "role": "Designer", "company": "WebSim", "date": "Oct 2026", "quote": "You\u2019ve got to do some things for the love of the game."}, {"url": "interviews/steve-ruiz/", "slug": "steve-ruiz", "name": "Steve Ruiz", "headline": "The painter who built the canvas", "role": "Founder", "company": "tldraw", "date": "Oct 2026", "quote": "No one cares about your paintings. It\u2019s up to you to share your work."}, {"url": "interviews/jacob-thornton/", "slug": "jacob-thornton", "name": "Jacob Thornton", "headline": "Virtual computers for agents, chrome blobs, and MTV", "role": "Founder", "company": "Pierre", "date": "Oct 2026", "quote": "I think it\u2019s the most important thing that you can be doing in 2026."}, {"url": "interviews/mihika-kapoor/", "slug": "mihika-kapoor", "name": "Mihika Kapoor", "headline": "Simulation is human", "role": "Head of Product", "company": "Simile", "date": "Oct 2026", "quote": "You can distill pretty much any company into: figure out what to do, then do the thing."}, {"url": "interviews/adam-ho/", "slug": "adam-ho", "name": "Adam Ho", "headline": "Design as discography", "role": "Head of Design", "company": "fal", "date": "Oct 2026", "quote": "I treat the projects I do like a discography, the way an artist has albums on Spotify."}, {"url": "interviews/liz-dorman/", "slug": "liz-dorman", "name": "Liz Dorman", "headline": "Couture computing in hardware", "role": "Co-founder", "company": "Era", "date": "Oct 2026", "quote": "We want main character energy back."}, {"url": "interviews/colin-daymond-hanna/", "slug": "colin-daymond-hanna", "name": "Colin Daymond Hanna", "headline": "Creating light in the darkness", "role": "Co-founder", "company": "Earendil", "date": "Sep 2026", "quote": "Black and white focuses the mind on elements even more fundamental than what we see with our own eye."}, {"url": "interviews/noah-kerner/", "slug": "noah-kerner", "name": "Noah Kerner", "headline": "We all dream", "role": "CEO", "company": "Acorns", "date": "Aug 2026", "quote": "Nothing profound was built off of research in the classic sense."}, {"url": "interviews/diego-segura/", "slug": "diego-segura", "name": "Diego Segura", "headline": "Narrative before design", "role": "Founder, Creative Director", "company": "Family Office", "date": "Jul 2026", "quote": "Design is most valuable in spaces designers don't usually care to work in. The unsexy stuff."}, {"url": "interviews/quinten-farmer/", "slug": "quinten-farmer", "name": "Quinten Farmer", "headline": "Why a little alien is a good friend", "role": "Co-founder & CEO", "company": "Tolan", "date": "Jul 2026", "quote": "Today we call it a second self."}, {"url": "interviews/paul-jun/", "slug": "paul-jun", "name": "Paul Jun", "headline": "Form follows fantasy", "role": "Creative Director, Brand", "company": "Ramp", "date": "Jul 2026", "quote": "The real opportunity is when function and fantasy share a room."}, {"url": "interviews/ben-and-zubin-raindrop/", "slug": "ben-and-zubin-raindrop", "name": "Ben and Zubin", "headline": "Tsunami of capabilities", "role": "Co-founders", "company": "Raindrop", "date": "Jun 2026", "quote": "The most core part of taste is the nouns we have."}, {"url": "interviews/nir-zicherman/", "slug": "nir-zicherman", "name": "Nir Zicherman", "headline": "Building the generalized learning platform", "role": "Co-founder & CEO", "company": "Oboe", "date": "Jun 2026", "quote": "Not one of the platforms they regularly use was built to teach."}, {"url": "interviews/stephen-haney/", "slug": "stephen-haney", "name": "Stephen Haney", "headline": "Care that compounds", "role": "Founder & CEO", "company": "Paper", "date": "Jun 2026", "quote": "In design tools, the best product often wins."}, {"url": "interviews/dylan-babbs/", "slug": "dylan-babbs", "name": "Dylan Babbs", "headline": "Designing for trust in new categories", "role": "Co-founder", "company": "Profound", "date": "Jun 2026", "quote": "At the end of the day a company is just a group of people in a room."}]};window.PORTS={"kelin-carolyn-zhang": "interviews/images/kelin-carolyn-zhang.jpg?v=ink1", "steve-ruiz": "interviews/images/steve-ruiz.jpg?v=ink3", "mihika-kapoor": "interviews/images/mihika-kapoor.jpg?v=ink2", "adam-ho": "interviews/images/adam-ho.jpg?v=ink2", "liz-dorman": "interviews/images/liz-dorman.jpg?v=ink2", "colin-daymond-hanna": "interviews/images/colin-daymond-hanna.jpg?v=ink2", "noah-kerner": "interviews/images/noah-kerner.jpg?v=ink3", "diego-segura": "interviews/images/diego-segura.jpg?v=ink2", "quinten-farmer": "interviews/images/quinten-farmer.jpg?v=ink3", "paul-jun": "interviews/images/paul-jun.jpg?v=ink2", "ben-and-zubin-raindrop": "interviews/images/ben-hylak.jpg?v=ink2", "nir-zicherman": "interviews/images/nir-zicherman.jpg?v=ink2", "stephen-haney": "interviews/images/stephen-haney.jpg?v=ink2", "dylan-babbs": "interviews/images/dylan-babbs.jpg?v=ink2", "jacob-thornton": "interviews/images/jacob-thornton.jpg?v=ink2", "surya": "interviews/images/surya.jpg?v=ink2"};window.IMGS=[{"n": "18", "w": 360, "h": 640, "u": "./assets/board/18.jpg"}, {"n": "19", "w": 640, "h": 640, "u": "./assets/board/19.jpg"}, {"n": "m-sugimoto", "w": 640, "h": 512, "u": "./assets/board/m-sugimoto.jpg"}, {"n": "21", "w": 464, "h": 640, "u": "./assets/board/21.jpg"}, {"n": "m-martens", "w": 640, "h": 426, "u": "./assets/board/m-martens.jpg"}, {"n": "22", "w": 447, "h": 640, "u": "./assets/board/22.jpg"}, {"n": "23", "w": 498, "h": 640, "u": "./assets/board/23.jpg"}, {"n": "m-archigram", "w": 320, "h": 640, "u": "./assets/board/m-archigram.jpg"}, {"n": "24", "w": 621, "h": 640, "u": "./assets/board/24.jpg"}, {"n": "25", "w": 640, "h": 640, "u": "./assets/board/25.jpg"}, {"n": "m-hockney", "w": 640, "h": 624, "u": "./assets/board/m-hockney.jpg"}, {"n": "s-globs", "w": 640, "h": 455, "u": "./assets/board/s-globs.jpg"}, {"n": "28", "w": 452, "h": 640, "u": "./assets/board/28.jpg"}, {"n": "m-pnw", "w": 427, "h": 640, "u": "./assets/board/m-pnw.jpg"}, {"n": "29", "w": 500, "h": 400, "u": "./assets/board/29.jpg"}, {"n": "31", "w": 296, "h": 640, "u": "./assets/board/31.jpg"}, {"n": "m-crayon", "w": 476, "h": 640, "u": "./assets/board/m-crayon.jpg"}, {"n": "33", "w": 526, "h": 640, "u": "./assets/board/33.jpg"}, {"n": "34", "w": 512, "h": 640, "u": "./assets/board/34.jpg"}, {"n": "m-rand", "w": 424, "h": 640, "u": "./assets/board/m-rand.jpg"}, {"n": "s-tldraw-offline", "w": 640, "h": 413, "u": "./assets/board/s-tldraw-offline.jpg"}, {"n": "38", "w": 480, "h": 640, "u": "./assets/board/38.jpg"}, {"n": "m-guitar", "w": 430, "h": 640, "u": "./assets/board/m-guitar.jpg"}, {"n": "40", "w": 640, "h": 416, "u": "./assets/board/40.jpg"}, {"n": "41", "w": 640, "h": 368, "u": "./assets/board/41.jpg"}, {"n": "m-piano", "w": 427, "h": 640, "u": "./assets/board/m-piano.jpg"}, {"n": "s-style-panel", "w": 314, "h": 586, "u": "./assets/board/s-style-panel.jpg?v=2"}, {"n": "43", "w": 640, "h": 329, "u": "./assets/board/43.jpg"}, {"n": "m-backstage", "w": 640, "h": 640, "u": "./assets/board/m-backstage.jpg"}, {"n": "44", "w": 640, "h": 480, "u": "./assets/board/44.jpg"}, {"n": "45", "w": 640, "h": 434, "u": "./assets/board/45.jpg"}, {"n": "m-wave", "w": 640, "h": 438, "u": "./assets/board/m-wave.jpg"}, {"n": "47", "w": 640, "h": 534, "u": "./assets/board/47.jpg"}, {"n": "48", "w": 427, "h": 640, "u": "./assets/board/48.jpg"}, {"n": "m-subway", "w": 640, "h": 640, "u": "./assets/board/m-subway.jpg"}, {"n": "s-roman-road", "w": 438, "h": 640, "u": "./assets/board/s-roman-road.jpg"}, {"n": "50", "w": 480, "h": 640, "u": "./assets/board/50.jpg"}, {"n": "m-orangerie", "w": 480, "h": 640, "u": "./assets/board/m-orangerie.jpg"}, {"n": "51", "w": 640, "h": 399, "u": "./assets/board/51.jpg"}, {"n": "52", "w": 640, "h": 549, "u": "./assets/board/52.jpg"}, {"n": "m-turntable", "w": 513, "h": 640, "u": "./assets/board/m-turntable.jpg"}, {"n": "53", "w": 480, "h": 640, "u": "./assets/board/53.jpg"}, {"n": "54", "w": 432, "h": 640, "u": "./assets/board/54.jpg"}, {"n": "a-idea", "w": 640, "h": 426, "u": "./assets/board/a-idea.jpg"}, {"n": "s-negril-slides", "w": 438, "h": 640, "u": "./assets/board/s-negril-slides.jpg"}, {"n": "61", "w": 640, "h": 640, "u": "./assets/board/61.jpg"}, {"n": "a-gerstner", "w": 640, "h": 426, "u": "./assets/board/a-gerstner.jpg"}, {"n": "62", "w": 640, "h": 359, "u": "./assets/board/62.jpg"}, {"n": "s-money-tree", "w": 521, "h": 640, "u": "./assets/board/s-money-tree.jpg"}, {"n": "a-taxday", "w": 640, "h": 638, "u": "./assets/board/a-taxday.jpg"}, {"n": "64", "w": 458, "h": 640, "u": "./assets/board/64.jpg"}, {"n": "65", "w": 640, "h": 640, "u": "./assets/board/65.jpg"}, {"n": "a-stormking", "w": 640, "h": 554, "u": "./assets/board/a-stormking.jpg"}, {"n": "66", "w": 512, "h": 640, "u": "./assets/board/66.jpg"}, {"n": "71", "w": 297, "h": 355, "u": "./assets/board/71.jpg"}, {"n": "a-alice", "w": 518, "h": 640, "u": "./assets/board/a-alice.jpg"}, {"n": "72", "w": 640, "h": 636, "u": "./assets/board/72.jpg"}, {"n": "s-oh-god-oh-no", "w": 481, "h": 640, "u": "./assets/board/s-oh-god-oh-no.jpg"}, {"n": "a-klara", "w": 410, "h": 640, "u": "./assets/board/a-klara.jpg"}, {"n": "73", "w": 487, "h": 640, "u": "./assets/board/73.jpg"}, {"n": "x-adam-desk", "w": 720, "h": 480, "u": "./assets/board/x-adam-desk.jpg"}, {"n": "x-adam-studio", "w": 480, "h": 720, "u": "./assets/board/x-adam-studio.jpg"}, {"n": "x-colin-site", "w": 720, "h": 396, "u": "./assets/board/x-colin-site.jpg"}, {"n": "x-diego-morning", "w": 720, "h": 478, "u": "./assets/board/x-diego-morning.jpg"}, {"n": "x-liz-primavera", "w": 720, "h": 412, "u": "./assets/board/x-liz-primavera.jpg"}, {"n": "x-liz-office", "w": 720, "h": 414, "u": "./assets/board/x-liz-office.jpg"}, {"n": "x-liz-archigram", "w": 720, "h": 254, "u": "./assets/board/x-liz-archigram.jpg"}, {"n": "x-mihika-maker", "w": 720, "h": 399, "u": "./assets/board/x-mihika-maker.jpg"}, {"n": "x-mihika-team", "w": 720, "h": 479, "u": "./assets/board/x-mihika-team.jpg"}, {"n": "x-quinten-island", "w": 720, "h": 488, "u": "./assets/board/x-quinten-island.jpg"}, {"n": "x-quinten-concepts-1", "w": 720, "h": 477, "u": "./assets/board/x-quinten-concepts-1.jpg"}, {"n": "x-quinten-concepts-3", "w": 720, "h": 419, "u": "./assets/board/x-quinten-concepts-3.jpg"}, {"n": "x-steve-whoosh", "w": 532, "h": 720, "u": "./assets/board/x-steve-whoosh.jpg"}, {"n": "met-mountains", "w": 720, "h": 593, "u": "./assets/board/met-mountains.jpg"}, {"n": "met-four-seasons", "w": 720, "h": 318, "u": "./assets/board/met-four-seasons.jpg"}, {"n": "met-ship", "w": 720, "h": 451, "u": "./assets/board/met-ship.jpg"}, {"n": "met-cannon-rock", "w": 720, "h": 720, "u": "./assets/board/met-cannon-rock.jpg"}, {"n": "met-wargemont", "w": 720, "h": 590, "u": "./assets/board/met-wargemont.jpg"}, {"n": "met-fairyland", "w": 720, "h": 506, "u": "./assets/board/met-fairyland.jpg"}, {"n": "met-enchanted-tree", "w": 720, "h": 438, "u": "./assets/board/met-enchanted-tree.jpg"}, {"n": "met-water-lilies", "w": 720, "h": 489, "u": "./assets/board/met-water-lilies.jpg"}, {"n": "met-sketchbook", "w": 591, "h": 720, "u": "./assets/board/met-sketchbook.jpg"}, {"n": "met-piano", "w": 563, "h": 720, "u": "./assets/board/met-piano.jpg"}, {"n": "met-orchestra", "w": 468, "h": 720, "u": "./assets/board/met-orchestra.jpg"}, {"n": "met-fashion-plate", "w": 593, "h": 720, "u": "./assets/board/met-fashion-plate.jpg"}, {"n": "j-flash-4", "w": 640, "h": 457, "u": "./assets/board/j-flash-4.jpg"}, {"n": "j-pier-38", "w": 405, "h": 640, "u": "./assets/board/j-pier-38.jpg"}, {"n": "j-twitter-game-over", "w": 539, "h": 640, "u": "./assets/board/j-twitter-game-over.jpg"}, {"n": "j-github-office", "w": 640, "h": 364, "u": "./assets/board/j-github-office.jpg"}, {"n": "j-skate-decks", "w": 518, "h": 640, "u": "./assets/board/j-skate-decks.jpg"}, {"n": "j-power-rangers", "w": 522, "h": 640, "u": "./assets/board/j-power-rangers.jpg"}, {"n": "j-heath-newsstand", "w": 640, "h": 328, "u": "./assets/board/j-heath-newsstand.jpg"}, {"n": "su-itp", "w": 477, "h": 640, "u": "./assets/board/su-itp.jpg"}, {"n": "su-brush", "w": 640, "h": 355, "u": "./assets/board/su-brush.jpg"}, {"n": "su-rlhf", "w": 640, "h": 599, "u": "./assets/board/su-rlhf.jpg"}, {"n": "su-fasan", "w": 587, "h": 640, "u": "./assets/board/su-fasan.jpg"}, {"n": "su-stage", "w": 640, "h": 430, "u": "./assets/board/su-stage.jpg"}];window.REFS={"18": {"slug": "noah-kerner", "q": "They knew the music they were going to play throughout the night, but I would come with ten crates of records and not know where I was going.", "cap": false}, "19": {"slug": "adam-ho", "q": "On brand design, we released this thing called gen media CLI (genmedia.sh).", "cap": false}, "21": {"slug": "quinten-farmer", "q": "Pixar and Disney - they’ve built characters that are appropriate for all ages and have great stories behind them.", "cap": false}, "22": {"slug": "paul-jun", "q": "Brand designers kept working in symbols, stories, typography, culture, and feeling.", "cap": false}, "23": {"slug": "diego-segura", "q": "A few weeks after my 18th birthday I flew to New York for the first time to visit Pentagram, Sagmeister & Walsh, and COLLINS in the same week.", "cap": false, "frag": "flew to New York for the first time"}, "24": {"slug": "steve-ruiz", "q": "I was a painter. Mostly beautiful landscapes…", "cap": false}, "25": {"slug": "liz-dorman", "q": "Liz Dorman owns more than a hundred old phones. There is a 1970s Bell telephone, a set of Barbie phones from the ’80s, Siemens handsets released in seasonal collections like clothing, and her prized piece: a hot pink Motorola Razr.", "cap": true, "frag": "There is a 1970s Bell telephone"}, "28": {"slug": "noah-kerner", "q": "I would spend a couple hours with Michael Lang, who started Woodstock, or Ahmet Ertegun, who founded Atlantic Records, or Richard Meier, the architect, or Tom Ford.", "cap": false}, "29": {"slug": "noah-kerner", "q": "My wife and I started an art organization called Give Kids Art, and the message is “Create Fearlessly.” The founding ethos is based on another quote, this one from Picasso: “Every child is born an artist.", "cap": false}, "31": {"slug": "liz-dorman", "q": "I really love Lego. It’s an incredible brand that enables so much creativity, at all scales.", "cap": false}, "33": {"slug": "liz-dorman", "q": "I think we will see dozens of computing device companies, all happily co-existing.", "cap": false}, "34": {"slug": "liz-dorman", "q": "I think we will see dozens of computing device companies, all happily co-existing.", "cap": false}, "38": {"slug": "colin-daymond-hanna", "q": "Ramiz has done a lot with the Tetris animation. We get millions of hits to that site per week, and at one point the animation was taking too long, so I took time to re-optimize it.", "cap": false}, "40": {"slug": "quinten-farmer", "q": "The third piece, around the same exploration time, was that we lucked into getting to know a really talented creative director, Lucas Zanotto, through my friend, Zach Klein.", "cap": false}, "41": {"slug": "liz-dorman", "q": "I care so much about Era creating spaces for people from all backgrounds to make this future world of computing together.", "cap": false}, "43": {"slug": "adam-ho", "q": "Somewhat unique to fal, we have a function called creative engineers, who create workflows for generative imaging.", "cap": false}, "44": {"slug": "diego-segura", "q": "If I could give any founder one piece of advice, it would be: write the thing in extreme detail first, then go talk to the designers.", "cap": false}, "45": {"slug": "quinten-farmer", "q": "Today we call it a second self. It’s personal AI, a little character designed to be an extension of you.", "cap": false}, "47": {"slug": "nir-zicherman", "q": "And yet those billions of people online clearly have things they’re intrinsically motivated to learn, because they keep going down rabbit holes.", "cap": false}, "48": {"slug": "paul-jun", "q": "At scale, every company desires the work to perform like a symphony. Eighty musicians can play different notes and still create one piece because they share a score.", "cap": false}, "50": {"slug": "adam-ho", "q": "GenMedia Conference tote, made at fal design lab with Hyunjung Lee. Nearly every element was made from scratch: custom-dyed light sage nylon, a custom 8mm cord, a fal logo silver carabiner.", "cap": true, "frag": "custom-dyed light sage nylon"}, "51": {"slug": "liz-dorman", "q": "Architecture is such a perfect metaphor for computing. We inhabit it every day, it influences how we think and connect, and it responds very quickly to the technological advancement enabling it.", "cap": false}, "52": {"slug": "adam-ho", "q": "There’s Karel Martens, a Dutch graphic designer. There’s Wang Zhihong, a brilliant Taiwanese graphic designer.", "cap": false}, "53": {"slug": "adam-ho", "q": "GenMedia Conference tote, made at fal design lab with Hyunjung Lee. Nearly every element was made from scratch: custom-dyed light sage nylon, a custom 8mm cord, a fal logo silver carabiner.", "cap": true, "frag": "custom-dyed light sage nylon"}, "54": {"slug": "liz-dorman", "q": "I particularly love Archigram and the Metabolists, avant-garde groups in the UK and Japan that imagined buildings as organisms: modular buildings that change and rotate based on the needs of the inhabitants, so you’d come back and the building would look different.", "cap": false}, "61": {"slug": "liz-dorman", "q": "Liz Dorman owns more than a hundred old phones. There is a 1970s Bell telephone, a set of Barbie phones from the ’80s, Siemens handsets released in seasonal collections like clothing, and her prized piece: a hot pink Motorola Razr.", "cap": true, "frag": "There is a 1970s Bell telephone"}, "62": {"slug": "mihika-kapoor", "q": "I also love large scale, so the Monet paintings in the Musée de l’Orangerie, which make you feel like a dot.", "cap": false}, "64": {"slug": "adam-ho", "q": "There’s a painter named Stanley Whitney. He’s a master of colors.", "cap": false}, "65": {"slug": "adam-ho", "q": "There’s a painter named Stanley Whitney. He’s a master of colors.", "cap": false}, "66": {"slug": "adam-ho", "q": "There’s a painter named Stanley Whitney. He’s a master of colors.", "cap": false}, "71": {"slug": "mihika-kapoor", "q": "So now we are hiring brand designers, motion animators, storytellers, pixel artists, you name it.", "cap": false}, "72": {"slug": "mihika-kapoor", "q": "So now we are hiring brand designers, motion animators, storytellers, pixel artists, you name it.", "cap": false}, "73": {"slug": "paul-jun", "q": "It’s like a video game finally getting a patch that everyone has been waiting for.", "cap": false}, "s-globs": {"slug": "steve-ruiz", "q": "A year of posting works-in-progress on Twitter led to a design tool I built named globs and an algorithm for freehand ink.", "cap": false}, "s-tldraw-offline": {"slug": "steve-ruiz", "q": "Then it turned into, let’s just build a canvas. Something like Figma’s canvas, but open source and on the web.", "cap": false}, "s-style-panel": {"slug": "steve-ruiz", "q": "What does good ink feel like? What do good arrows feel like?", "cap": false}, "s-roman-road": {"slug": "steve-ruiz", "q": "I was a painter. Mostly beautiful landscapes…", "cap": false}, "s-negril-slides": {"slug": "steve-ruiz", "q": "No one cares about your paintings. No one’s knocking on your door to ask about what you’re making.", "cap": false}, "s-money-tree": {"slug": "steve-ruiz", "q": "It’s up to you to share your work. Every serious artist has a marketing function, even if they’d never call it that.", "cap": false}, "s-oh-god-oh-no": {"slug": "steve-ruiz", "q": "You post in-progress work, a little detail of the thing. That’s a habit I brought into design, and then programming.", "cap": false}, "m-sugimoto": {"slug": "colin-daymond-hanna", "q": "The first landing page of our website was a black and white photograph of the ocean with a long horizon, inspired by the photographer Sugimoto.", "cap": false}, "m-martens": {"slug": "adam-ho", "q": "A lot of people see my work and say, “Your work reminds me of Karel Martens.” And it’s intentional.", "cap": false, "frag": "Your work reminds me of Karel Martens"}, "m-archigram": {"slug": "liz-dorman", "q": "Archigram explored control (forced behavior by unchangeable buildings) vs. choice (spaces made of modules that adapt to the needs of the inhabitants). Sounds familiar in this new Era?", "cap": true, "frag": "Archigram explored control"}, "m-hockney": {"slug": "mihika-kapoor", "q": "The artists I love most use excessive color. David Hockney, Matisse.", "cap": false}, "m-pnw": {"slug": "quinten-farmer", "q": "The Tolan lore is essentially built around the Pacific Northwest, an archipelago of small islands with a temperate climate.", "cap": false}, "m-crayon": {"slug": "noah-kerner", "q": "“Every child is born an artist. The problem is how to remain one as we grow up.”", "cap": false, "frag": "Every child is born an artist"}, "m-rand": {"slug": "paul-jun", "q": "In 1941, Bill Bernbach, a copywriter, met Paul Rand, an art director and designer, at the Weintraub agency in Manhattan.", "cap": false}, "m-guitar": {"slug": "stephen-haney", "q": "I play guitar, and I just found this hand maker, Hansen Guitars in Denmark.", "cap": false}, "m-piano": {"slug": "nir-zicherman", "q": "I grew up playing, especially piano.", "cap": false}, "m-backstage": {"slug": "diego-segura", "q": "Every week I’d be handed a stack of books across fashion and design to read and learn from.", "cap": false}, "m-wave": {"slug": "ben-and-zubin-raindrop", "q": "Tsunami of capabilities", "cap": true, "frag": "Tsunami of capabilities"}, "m-subway": {"slug": "dylan-babbs", "q": "Another interesting one, our subway ads — the imagery is all AI generated.", "cap": false, "frag": "our subway ads"}, "m-orangerie": {"slug": "mihika-kapoor", "q": "I also love large scale, so the Monet paintings in the Musée de l’Orangerie, which make you feel like a dot.", "cap": false}, "m-turntable": {"slug": "noah-kerner", "q": "Noah Kerner is a New Yorker who started Give Kids Art, an art nonprofit for underserved children, used to DJ for celebrities like Jennifer Lopez.", "cap": true, "frag": "used to DJ for celebrities"}, "a-idea": {"slug": "adam-ho", "q": "I have eight of his books behind me.", "cap": false}, "a-gerstner": {"slug": "adam-ho", "q": "And Karl Gerstner, a Swiss design practitioner and an early pioneer of systematic design.", "cap": false}, "a-taxday": {"slug": "diego-segura", "q": "Terms-Eccles, his platform covering capital and culture, which also hosts an annual Tax Day party.", "cap": true, "frag": "which also hosts an annual Tax Day party"}, "a-stormking": {"slug": "diego-segura", "q": "COLLINS crew at Storm King, 2019", "cap": true, "frag": "COLLINS crew at Storm King"}, "a-alice": {"slug": "mihika-kapoor", "q": "And I love absurdism, so Alice in Wonderland has been very influential.", "cap": false}, "a-klara": {"slug": "quinten-farmer", "q": "One favorite is Klara and the Sun, which I highly recommend.", "cap": false, "frag": "One favorite is Klara and the Sun"}, "x-adam-desk": {"slug": "adam-ho", "q": "Adam’s desk", "cap": true}, "x-adam-studio": {"slug": "adam-ho", "q": "The studio", "cap": true}, "x-colin-site": {"slug": "colin-daymond-hanna", "q": "Colin’s personal website", "cap": true}, "x-diego-morning": {"slug": "diego-segura", "q": "Studio morning", "cap": true}, "x-liz-primavera": {"slug": "liz-dorman", "q": "Primavera", "cap": true}, "x-liz-office": {"slug": "liz-dorman", "q": "Fun fact: we work out of an art gallery! We are constantly inspired by the artists — every month is a new perspective.", "cap": false}, "x-liz-archigram": {"slug": "liz-dorman", "q": "Archigram explored control (forced behavior by unchangeable buildings) vs. choice (spaces made of modules that adapt to the needs of the inhabitants). Sounds familiar in this new Era?", "cap": true}, "x-mihika-maker": {"slug": "mihika-kapoor", "q": "Figma Maker Week", "cap": true}, "x-mihika-team": {"slug": "mihika-kapoor", "q": "Simile team", "cap": true}, "x-quinten-island": {"slug": "quinten-farmer", "q": "Whidbey Island", "cap": true}, "x-quinten-concepts-1": {"slug": "quinten-farmer", "q": "Early Tolans concepts", "cap": true}, "x-quinten-concepts-3": {"slug": "quinten-farmer", "q": "Early Tolans concepts", "cap": true}, "x-steve-whoosh": {"slug": "steve-ruiz", "q": "Logan Square Whooooosh", "cap": true}, "met-mountains": {"slug": "colin-daymond-hanna", "q": "If you enter nature with a perceptive eye, it’s really hard not to be floored by the beauty", "cap": false, "credit": "Soga Shōhaku, Mountain Landscape, ca. 1761–63 · The Met, public domain", "src": "https://www.metmuseum.org/art/collection/search/49079"}, "met-four-seasons": {"slug": "colin-daymond-hanna", "q": "One of the first trips Armin and I took was to China.", "cap": false, "credit": "Wei Zhike, Landscape of the four seasons, 1635 · The Met, public domain", "src": "https://www.metmuseum.org/art/collection/search/36095"}, "met-ship": {"slug": "colin-daymond-hanna", "q": "We made this decision partly because Eärendil was a mariner, a journeyman on the sea.", "cap": false, "credit": "Albert Ernest Markes, Ship at Sea, late 19th century · The Met, public domain", "src": "https://www.metmuseum.org/art/collection/search/340838"}, "met-cannon-rock": {"slug": "colin-daymond-hanna", "q": "My favorite book is Barbarian Days.", "cap": false, "credit": "Winslow Homer, Cannon Rock, 1895 · The Met, public domain", "src": "https://www.metmuseum.org/art/collection/search/11113"}, "met-wargemont": {"slug": "stephen-haney", "q": "I hike a lot. I love walking, it clears your head.", "cap": false, "credit": "Auguste Renoir, View of the Seacoast near Wargemont in Normandy, 1880 · The Met, public domain", "src": "https://www.metmuseum.org/art/collection/search/437426"}, "met-fairyland": {"slug": "steve-ruiz", "q": "It turns out English fairies are super friendly", "cap": false, "credit": "Richard Doyle, In Fairyland: A Series of Pictures from the Elf-World, 1870 · The Met, public domain", "src": "https://www.metmuseum.org/art/collection/search/344772"}, "met-enchanted-tree": {"slug": "steve-ruiz", "q": "It turns out English fairies are super friendly", "cap": false, "credit": "Richard Doyle, The Enchanted Tree, 1868 · The Met, public domain", "src": "https://www.metmuseum.org/art/collection/search/896751"}, "met-water-lilies": {"slug": "quinten-farmer", "q": "We spend every morning kayaking and getting some quality time together.", "cap": false, "credit": "Peter Henry Emerson, Gathering Water-Lilies, 1886 · The Met, public domain", "src": "https://www.metmuseum.org/art/collection/search/286671"}, "met-sketchbook": {"slug": "mihika-kapoor", "q": "I think in pen and paper despite being very tech-filled.", "cap": false, "credit": "Thomas Sully, Sketchbook of Figure Studies, 1810–20 · The Met, public domain", "src": "https://www.metmuseum.org/art/collection/search/12688"}, "met-piano": {"slug": "nir-zicherman", "q": "I grew up playing, especially piano.", "cap": false, "credit": "Auguste Renoir, Two Young Girls at the Piano, 1892 · The Met, public domain", "src": "https://www.metmuseum.org/art/collection/search/459112"}, "met-orchestra": {"slug": "paul-jun", "q": "Eighty musicians can play different notes and still create one piece because they share a score.", "cap": false, "credit": "Moriz Jung, Salon Orchestra Meier, 1911 · The Met, public domain", "src": "https://www.metmuseum.org/art/collection/search/649896"}, "met-fashion-plate": {"slug": "diego-segura", "q": "Every week I’d be handed a stack of books across fashion and design to read and learn from.", "cap": false, "credit": "Nicolaus Heideloff, Fashion plate, 1796 · The Met, public domain", "src": "https://www.metmuseum.org/art/collection/search/137686"}, "j-flash-4": {"slug": "jacob-thornton", "q": "When I was a kid, I mowed every yard on planet earth, saved up money, and bought Macromedia Flash.", "cap": false}, "j-pier-38": {"slug": "jacob-thornton", "q": "It was this crazy co-working space that all of these iconic companies came out of: Twilio, Instagram, Appjet (which became Google wave).", "cap": false}, "j-twitter-game-over": {"slug": "jacob-thornton", "q": "We would buy massive screens and do fire hose visualizations, Space Invaders with Lady Gaga versus Justin Bieber.", "cap": false}, "j-github-office": {"slug": "jacob-thornton", "q": "Early GitHub was basically the coolest company of all time.", "cap": false}, "j-skate-decks": {"slug": "jacob-thornton", "q": "Pretty much every skate brand has the exact same skateboard.", "cap": false}, "j-power-rangers": {"slug": "jacob-thornton", "q": "It started with me fixating on the monsters from Power Rangers.", "cap": false}, "j-heath-newsstand": {"slug": "jacob-thornton", "q": "Our office happens to be right next to Heath newsstand in the Mission.", "cap": false}, "su-itp": {"slug": "surya", "q": "I chose an art program, ITP, because I think artists are best positioned to work with new innovations even more than engineers.", "cap": false}, "su-brush": {"slug": "surya", "q": "Most AI image models take your words and give you pixels.", "cap": false}, "su-rlhf": {"slug": "surya", "q": "I’d read the chapters and have Claude quiz me.", "cap": false}, "su-fasan": {"slug": "surya", "q": "That’s what this is for. You’re doing this so people have their life back.", "cap": false}, "su-stage": {"slug": "surya", "q": "we’re very interested in a deeply effortful, collaborative future where humans and machines produce something better than what we could do by ourselves.", "cap": false}};</script>
-  <script src="./assets/library.js?v=8fbcba86"></script>
-  <script src="./assets/opening.js?v=e269f6ec"></script>
-  <script src="./assets/topline.js?v=22dc6894"></script>
+</section>
+<style>
+.contact ul{list-style:none;margin:27px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 48px}
+.about .in{margin-top:36px}
+#community .hd{margin-bottom:6px}
+.contact li{font:400 var(--t-title)/1.1 var(--serif);padding:0}
+.contact li a{text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:.1em;text-underline-offset:.2em;transition:text-decoration-color .2s,text-decoration-thickness .2s}
+.contact li a:hover,.contact li a:focus-visible{text-decoration-color:var(--lilac);text-decoration-thickness:.2em}
+.contact li span{font:400 13px/1 var(--sans);color:var(--ink3);margin-left:10px}
+/* library: the site's image wall, repainted in the street video's inks and grain, with a gouache-speckle dissolve between pictures */
+.library{padding-bottom:0;max-width:none}
+.wall{margin:0 calc(-1 * (var(--pad) + var(--clear))) 0 calc(-1 * var(--pad));display:grid;gap:6px;overflow:hidden;--t:clamp(110px,15vw,220px)}
+.lane{overflow:hidden}
+.track{display:flex;gap:6px;width:max-content;animation:lr 90s linear infinite}
+.lane.rl .track{animation-name:rl}
+.lane:hover .track,.lane.hold .track{animation-play-state:paused}
+.libveil{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(22,21,20,.38);opacity:0;pointer-events:none;transition:opacity .25s ease}
+.libveil.on{opacity:1;pointer-events:auto}
+.libcard{position:relative;width:min(460px,100%);max-height:100%;overflow:auto;background:var(--paper);box-shadow:0 20px 60px rgba(22,21,20,.28);transform:translateY(10px) scale(.97);transition:transform .3s var(--ease)}
+.libveil.on .libcard{transform:none}
+.libcard img{display:block;width:100%;max-height:46vh;object-fit:cover}
+.libcard .cap{padding:18px 20px 20px;background:var(--g)}
+.libcard .q{display:block;font:400 21px/1.3 var(--serif);color:var(--ink);text-decoration:none;text-wrap:pretty}
+.libcard .q:hover,.libcard .q:focus-visible{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.libcard .who{margin:12px 0 0;font:400 12px/1.4 var(--sans);color:var(--ink)}
+.libcard .who em{font-style:italic}
+.libcard .credit{margin:6px 0 0;font:400 11px/1.3 var(--sans);color:var(--ink)}
+.libcard .x{position:absolute;top:4px;right:4px;z-index:1;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:#fff;mix-blend-mode:difference;cursor:pointer}
+@keyframes lr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes rl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tile{position:relative;flex:none;width:var(--t);aspect-ratio:1;overflow:hidden;display:block;background:var(--bg)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:760px){.contact ul{gap:8px 28px}.contact li{font-size:24px}}
+</style>
+
+<section class="sec block contact" id="contact" data-c="lilac" style="--hl:var(--lilac)" data-href="https://creativeconvictionpress.substack.com/">
+  <div class="hd"><h2><a href="https://creativeconvictionpress.substack.com/">Contact</a></h2></div>
+  <ul class="first">
+    <li><a href="https://creativeconvictionpress.substack.com/">Subscribe on Substack</a></li>
+    <li><a href="https://x.com/creativecpress">X</a></li>
+    <li><a href="mailto:hello@creativeconviction.ai">hello@creativeconviction.ai</a></li>
+  </ul>
+</section>
+
+<section class="sec block library" id="library" data-c="red" data-name="Library" data-href="https://creativeconviction.ai/library/" aria-label="Library">
+  <div class="wall first" id="wall"></div>
+</section>
+</div>
+
+
+<script>
+{
+  const $=s=>document.querySelector(s);
+  const wm=$('#wm'), word=$('.word'), v=$('#v'), win=$('#win');
+  // phones get a lighter copy of the loop
+  v.src=matchMedia('(max-width:760px)').matches?'/assets/home/hero8_m.mp4':'/assets/home/hero8.mp4'; v.play().catch(()=>{});
+  const lines=[...wm.querySelectorAll('.ln')];
+  const words=lines.map(l=>l.textContent);
+  lines.forEach((l,j)=>{l.innerHTML=[...words[j]].map(c=>`<i>${c}</i>`).join('')});
+  // typed in, one letter at a time, with a caret
+  const letters=[...wm.querySelectorAll('i')];
+  const START=500, STEP=100, TYPED=START+letters.length*STEP+150; // ms until the last letter is down
+  const caret=document.createElement('span');caret.className='caret';caret.setAttribute('aria-hidden','true');wm.appendChild(caret);
+  let shown=-1;
+  const show=n=>{ // show the first n letters; caret after the last one shown
+    if(n===shown)return; shown=n;
+    letters.forEach((l,i)=>l.classList.toggle('on',i<n));
+    if(n<=0||n>letters.length){caret.className='caret';return}
+    const l=letters[n-1], line=l.parentElement, fs=parseFloat(getComputedStyle(line).fontSize)||100;
+    caret.style.left=(l.offsetLeft+l.offsetWidth)+'px';
+    caret.style.top=(line.offsetTop+fs*.24)+'px';
+    caret.style.height=(fs*.74)+'px';
+    caret.style.background=line===lines[1]?'var(--pink)':'';caret.className='caret on';
+  };
+  const type=clock=>{
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches){letters.forEach(l=>l.classList.add('on'));return}
+    const tick=()=>{
+      const t=clock.currentTime??0;
+      // letters land every STEP ms; the caret stays one beat after the last letter, then goes
+      const n=t<START?0:Math.min(letters.length,Math.floor((t-START)/STEP)+1);
+      show(t>=START+letters.length*STEP?letters.length+1:n);
+      if(n===letters.length&&shown>letters.length)return;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const LIGHT=400, BOLD=800;
+  let anims=[], F=100;
+  // layout widths ignore the intro's scale transform, so a re-fit mid-animation can't blow the size up
+  const textW=el=>[...el.querySelectorAll('i')].reduce((w,i)=>w+i.offsetWidth,0);
+  const measure=(wt,fs)=>{const o=wm.style.fontWeight;wm.style.fontWeight=wt;wm.style.fontSize=fs+'px';
+    const r={w:Math.max(...lines.map(textW)),h:wm.offsetHeight};wm.style.fontWeight=o;return r};
+  // final size: the heavy wordmark, about three quarters of the screen wide and never taller than half of it
+  const fit=()=>{
+    const m=measure(BOLD,100), W=word.clientWidth, H=word.clientHeight;
+    F=Math.min(100*W*(W<700?.86:.72)/m.w, 100*H*.5/m.h);
+    wm.style.fontSize=F+'px';
+  };
+  const play=()=>{
+    fit(); wm.style.visibility='visible';
+    anims.forEach(a=>a.cancel()); anims=[];
+    if(reduce){win.style.clipPath='none';wm.style.fontWeight=BOLD;return}
+    const W=innerWidth,H=innerHeight, side=Math.min(W,H)*(W<700?.5:.36), t=(H-side)/2, l=(W-side)/2;
+    // the light wordmark sits inside the square at about three quarters of its width
+    const m=measure(LIGHT,F); wm.style.fontSize=F+'px';
+    const ws=Math.min(side*.74/m.w, side*.6/m.h);
+    // one clock for everything: the square grows while "Creative" types, holds for "Conviction",
+    // then opens to full screen as the wordmark grows and thickens
+    const GROW=1200, total=TYPED+GROW, at=ms=>Math.min(1,ms/total);
+    const SQ=START+words[0].length*STEP, hold=at(TYPED);
+    const timing={duration:total,easing:'linear',fill:'both'};
+    const io='cubic-bezier(.65,0,.2,1)', out='cubic-bezier(.16,1,.3,1)';
+    anims.push(win.animate([
+      {clipPath:'inset(50% 50% 50% 50%)'},
+      {clipPath:'inset(50% 50% 50% 50%)',offset:at(START-STEP),easing:out},
+      {clipPath:`inset(${t}px ${l}px ${t}px ${l}px)`,offset:at(SQ)},
+      {clipPath:`inset(${t}px ${l}px ${t}px ${l}px)`,offset:hold,easing:io},
+      {clipPath:'inset(0px 0px 0px 0px)'}],timing));
+    v.style.transformOrigin='50% 50%';
+    anims.push(v.animate([{transform:'scale(1.2)'},{transform:'scale(1.2)',offset:hold,easing:io},{transform:'none'}],timing));
+    anims.push(wm.animate([
+      {transform:`scale(${ws})`,fontWeight:LIGHT},
+      {transform:`scale(${ws})`,fontWeight:LIGHT,offset:hold,easing:io},
+      {transform:'none',fontWeight:BOLD}],timing));
+    // header arrives once the window is open
+    document.querySelectorAll('header').forEach(e=>anims.push(e.animate([{opacity:0},{opacity:1}],{duration:800,delay:TYPED+GROW*.8,fill:'both',easing:'ease'})));
+    // re-fit only after the intro: a re-fit mid-flight would change the sizes the animation was set up with
+    intro=true;
+    Promise.all(anims.map(a=>a.finished)).then(()=>{intro=false;wm.style.fontWeight=BOLD;if(refit){refit=false;fit()}}).catch(()=>{});
+    return anims[0];
+  };
+  // measure only once the real EB Garamond weights are in, never a fallback font
+  const fontsIn=document.fonts?Promise.race([
+    Promise.all(['400 100px "EB Garamond"','800 100px "EB Garamond"','italic 400 100px "EB Garamond"','italic 800 100px "EB Garamond"'].map(f=>document.fonts.load(f,'Conviction'))).then(()=>document.fonts.ready),
+    new Promise(r=>setTimeout(r,3000))
+  ]):Promise.resolve();
+  let started=false, intro=false, refit=false;
+  const later=()=>{if(!started)return; if(intro){refit=true}else fit()};
+  // a refresh always starts the intro from the top of the page
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  if(!location.hash)scrollTo(0,0);
+  // start only once the page is actually on screen: a tab opened in the background, or a frame that loads
+  // before it is shown, otherwise plays the whole intro unseen and you land on the finished wordmark
+  const onScreen=new Promise(r=>{
+    const go=()=>{if(document.visibilityState==='visible')requestAnimationFrame(()=>requestAnimationFrame(r))};
+    go(); document.addEventListener('visibilitychange',go);
+  });
+  // arriving at a section (e.g. Contact from another page's Contents) skips the intro and goes straight there
+  const jumpTo=location.hash&&location.hash.length>1&&document.getElementById(location.hash.slice(1));
+  fontsIn.then(()=>jumpTo?null:onScreen).then(()=>{if(started)return;started=true;const clock=play();type(clock||document.timeline);
+    if(jumpTo){anims.forEach(a=>a.finish());requestAnimationFrame(()=>jumpTo.scrollIntoView())}});
+  // if a font or the frame size changes later, re-fit without replaying
+  document.fonts?.addEventListener('loadingdone',later);
+  new ResizeObserver(later).observe(word);
+
+  // lists, copied from creativeconviction.ai (colours as the site sets them; --k is the darker text shade where the site uses one)
+  const S='https://creativeconviction.ai';
+  // small coloured text uses each print colour's darker text shade, so it reads on paper (4.5:1); numbers keep the print colour
+  const row=({n,t,l1,l2,co,d,c,k,href})=>`<a class="row" style="--c:${c};${k?`--k:${k}`:''}" href="${href}"><span class="n">${n}</span><span class="t">${t}</span><span class="w${l1==='cohosted with'?' with':''}">${l1}<br>${l2?`<span class="r">${l2}</span>`:''}${co?`<b>${co}</b>`:''}<span class="d">${d}</span></span></a>`;
+  const iv=(n,t,p,role,co,d,c,k,slug)=>({slug,n,t,l1:p,l2:role+', ',co,d,c,k,href:`${S}/interviews/${slug}/`});
+  const wr=(n,t,a,kind,d,c,k,slug)=>({n,t,l1:a,l2:'',co:kind,d,c,k,href:`${S}/writing/${slug}/`});
+  const cm=(n,t,who,d,c,k,href)=>({n,t,l1:'cohosted with',l2:'',co:who,d,c,k,href});
+  const lists={
+    ivs:[
+      iv('17','Decoding the subjective','Thais Castello Branco','Founder and CEO','Taste Labs','Dec 2026','#EF5B3E','','thais-castello-branco'),
+      iv('16','Living in a tenderworld','Kelin Carolyn Zhang','Founder','tenderworld','Dec 2026','#9FD3F2','#3B88B8','kelin-carolyn-zhang'),
+      iv('15','For the love of the game','Surya','Designer','WebSim','Oct 2026','#F37DB6','','surya'),
+      iv('14','The painter who built the canvas','Steve Ruiz','Founder','tldraw','Oct 2026','#F6DE3D','#A98B00','steve-ruiz'),
+      iv('13','Virtual computers for agents, chrome blobs, and MTV','Jacob Thornton','Founder','Pierre','Oct 2026','#4A8FE7','','jacob-thornton'),
+      iv('12','Simulation is human','Mihika Kapoor','Head of Product','Simile','Oct 2026','#F39B47','','mihika-kapoor'),
+      iv('11','Design as discography','Adam Ho','Head of Design','fal','Oct 2026','#43B86E','','adam-ho'),
+      iv('10','Couture computing in hardware','Liz Dorman','Co-founder','Era','Oct 2026','#B99AE8','','liz-dorman'),
+      iv('09','Creating light in the darkness','Colin Daymond Hanna','Co-founder','Earendil','Sep 2026','#EF5B3E','','colin-daymond-hanna'),
+      iv('08','We all dream','Noah Kerner','CEO','Acorns','Aug 2026','#9FD3F2','#3B88B8','noah-kerner'),
+      iv('07','Narrative before design','Diego Segura','Founder, Creative Director','Family Office','Jul 2026','#F37DB6','','diego-segura'),
+      iv('06','Why a little alien is a good friend','Quinten Farmer','Co-founder & CEO','Tolan','Jul 2026','#F6DE3D','#A98B00','quinten-farmer'),
+      iv('05','Form follows fantasy','Paul Jun','Creative Director, Brand','Ramp','Jul 2026','#4A8FE7','','paul-jun'),
+      iv('04','Tsunami of capabilities','Ben and Zubin','Co-founders','Raindrop','Jun 2026','#F39B47','','ben-and-zubin-raindrop'),
+      iv('03','Building the generalized learning platform','Nir Zicherman','Co-founder & CEO','Oboe','Jun 2026','#43B86E','','nir-zicherman'),
+      iv('02','Care that compounds','Stephen Haney','Founder & CEO','Paper','Jun 2026','#B99AE8','','stephen-haney'),
+      iv('01','Designing for trust in new categories','Dylan Babbs','Co-founder','Profound','Jun 2026','#EF5B3E','','dylan-babbs')
+    ],
+    wrs:[
+      wr('04','A brand is a series of decisions','Libbie Frost','Essay, Anthropic','Nov 2026','#F39B47','','anthropic-brand'),
+      wr('03','Brand & narrative','Libbie Frost & Rayouf Alhumedhi','Essay, Part II','Apr 2026','#F37DB6','','brand-and-narrative'),
+      wr('02','Product design','Libbie Frost & Rayouf Alhumedhi','Essay, Part I','Mar 2026','#F6DE3D','#A98B00','product-design'),
+      wr('01','Welcome to Creative Conviction','Libbie Frost & Rayouf Alhumedhi','Essay, Primer','Feb 2026','#4A8FE7','','welcome')
+    ],
+    cms:[
+      cm('07','Design as Edge Dinner','Jackie Berardo (Designer Fund) and Holly Hanson (Mercury)','Oct 2026','#F37DB6','','https://x.com/Libbiefrost/status/2115525082311450717'),
+      cm('06','Creative Walk','Pauline Wee (New Interfaces)','Sep 2026','#F6DE3D','#A98B00','https://x.com/Libbiefrost/status/2105444930827002011'),
+      cm('05','Ramp Design Dinner','Elizabeth Lin (Ramp)','May 2026','#4A8FE7','','https://x.com/lalizlabeth/status/2051638920673128482'),
+      cm('04','Creative Technologists Dinner','Melody Kim','Apr 2026','#F39B47','','https://x.com/Libbiefrost/status/2044952813881467218'),
+      cm('03','Creative Technologists Dinner','Weber Wong (Flora)','Oct 2025','#43B86E','','https://x.com/thisisrayouf/status/1984177694796546143'),
+      cm('02','Demo Night','Weber Wong (Flora)','Jul 2025','#B99AE8','','https://x.com/Libbiefrost/status/1945564355833000177'),
+      cm('01','Arts & Crafts','Ally Bell (Baukunst)','May 2025','#EF5B3E','','https://x.com/thisisrayouf/status/1925929407090237920')
+    ]
+  };
+  const SHOW={ivs:8,wrs:3,cms:3};
+  for(const id in lists){
+    const box=$('#'+id), all=lists[id];
+    box.innerHTML=all.slice(0,SHOW[id]).map(row).join('');
+    box.insertAdjacentHTML('afterend',`<button class="load" type="button" aria-expanded="false" aria-controls="${id}">Load more</button>`);
+    const btn=box.nextElementSibling;
+    btn.addEventListener('click',()=>{
+      const open=btn.getAttribute('aria-expanded')==='true';
+      if(open){
+        box.innerHTML=all.slice(0,SHOW[id]).map(row).join('');
+        btn.textContent='Load more'; btn.setAttribute('aria-expanded','false');
+        const top=box.closest('.sec').getBoundingClientRect().top;
+        if(top<0) box.closest('.sec').scrollIntoView({behavior:'smooth'});
+      }else{
+        box.insertAdjacentHTML('beforeend',all.slice(SHOW[id]).map(row).join(''));
+        btn.textContent='Load less'; btn.setAttribute('aria-expanded','true');
+      }
+    });
+  }
+
+  // library: three ribbons of 12, top and bottom drift left to right, the middle right to left
+  {
+    // each picture's passage, from the old Library wall (picture number -> where it comes from)
+    const LIB=[{"q": "Whidbey Island", "cap": true, "credit": "", "slug": "quinten-farmer", "name": "Quinten Farmer", "role": "Co-founder & CEO", "co": "Tolan"}, {"q": "On brand design, we released this thing called gen media CLI (genmedia.sh).", "cap": false, "credit": "", "slug": "adam-ho", "name": "Adam Ho", "role": "Head of Design", "co": "fal"}, {"q": "It started with me fixating on the monsters from Power Rangers.", "cap": false, "credit": "", "slug": "jacob-thornton", "name": "Jacob Thornton", "role": "Founder", "co": "Pierre"}, {"q": "The studio", "cap": true, "credit": "", "slug": "adam-ho", "name": "Adam Ho", "role": "Head of Design", "co": "fal"}, {"q": "My favorite book is Barbarian Days.", "cap": false, "credit": "Winslow Homer, Cannon Rock, 1895 · The Met, public domain", "slug": "colin-daymond-hanna", "name": "Colin Daymond Hanna", "role": "Co-founder", "co": "Earendil"}, {"q": "Ramiz has done a lot with the Tetris animation. We get millions of hits to that site per week, and at one point the animation was taking too long, so I took time to re-optimize it.", "cap": false, "credit": "", "slug": "colin-daymond-hanna", "name": "Colin Daymond Hanna", "role": "Co-founder", "co": "Earendil"}, {"q": "That’s what this is for. You’re doing this so people have their life back.", "cap": false, "credit": "", "slug": "surya", "name": "Surya", "role": "Designer", "co": "WebSim"}, {"q": "My wife and I started an art organization called Give Kids Art, and the message is “Create Fearlessly.” The founding ethos is based on another quote, this one from Picasso: “Every child is born an artist.", "cap": false, "credit": "", "slug": "noah-kerner", "name": "Noah Kerner", "role": "CEO", "co": "Acorns"}, {"q": "I think we will see dozens of computing device companies, all happily co-existing.", "cap": false, "credit": "", "slug": "liz-dorman", "name": "Liz Dorman", "role": "Co-founder", "co": "Era"}, {"q": "Every week I’d be handed a stack of books across fashion and design to read and learn from.", "cap": false, "credit": "Nicolaus Heideloff, Fashion plate, 1796 · The Met, public domain", "slug": "diego-segura", "name": "Diego Segura", "role": "Founder, Creative Director", "co": "Family Office"}, {"q": "I hike a lot. I love walking, it clears your head.", "cap": false, "credit": "Auguste Renoir, View of the Seacoast near Wargemont in Normandy, 1880 · The Met, public domain", "slug": "stephen-haney", "name": "Stephen Haney", "role": "Founder & CEO", "co": "Paper"}, {"q": "A lot of people see my work and say, “Your work reminds me of Karel Martens.” And it’s intentional.", "cap": false, "credit": "", "slug": "adam-ho", "name": "Adam Ho", "role": "Head of Design", "co": "fal"}, {"q": "Early Tolans concepts", "cap": true, "credit": "", "slug": "quinten-farmer", "name": "Quinten Farmer", "role": "Co-founder & CEO", "co": "Tolan"}, {"q": "So now we are hiring brand designers, motion animators, storytellers, pixel artists, you name it.", "cap": false, "credit": "", "slug": "mihika-kapoor", "name": "Mihika Kapoor", "role": "Head of Product", "co": "Simile"}, {"q": "I also love large scale, so the Monet paintings in the Musée de l’Orangerie, which make you feel like a dot.", "cap": false, "credit": "", "slug": "mihika-kapoor", "name": "Mihika Kapoor", "role": "Head of Product", "co": "Simile"}, {"q": "Architecture is such a perfect metaphor for computing. We inhabit it every day, it influences how we think and connect, and it responds very quickly to the technological advancement enabling it.", "cap": false, "credit": "", "slug": "liz-dorman", "name": "Liz Dorman", "role": "Co-founder", "co": "Era"}, {"q": "I would spend a couple hours with Michael Lang, who started Woodstock, or Ahmet Ertegun, who founded Atlantic Records, or Richard Meier, the architect, or Tom Ford.", "cap": false, "credit": "", "slug": "noah-kerner", "name": "Noah Kerner", "role": "CEO", "co": "Acorns"}, {"q": "A year of posting works-in-progress on Twitter led to a design tool I built named globs and an algorithm for freehand ink.", "cap": false, "credit": "", "slug": "steve-ruiz", "name": "Steve Ruiz", "role": "Founder", "co": "tldraw"}, {"q": "They knew the music they were going to play throughout the night, but I would come with ten crates of records and not know where I was going.", "cap": false, "credit": "", "slug": "noah-kerner", "name": "Noah Kerner", "role": "CEO", "co": "Acorns"}, {"q": "I play guitar, and I just found this hand maker, Hansen Guitars in Denmark.", "cap": false, "credit": "", "slug": "stephen-haney", "name": "Stephen Haney", "role": "Founder & CEO", "co": "Paper"}, {"q": "There’s a painter named Stanley Whitney. He’s a master of colors.", "cap": false, "credit": "", "slug": "adam-ho", "name": "Adam Ho", "role": "Head of Design", "co": "fal"}, {"q": "I’d read the chapters and have Claude quiz me.", "cap": false, "credit": "", "slug": "surya", "name": "Surya", "role": "Designer", "co": "WebSim"}, {"q": "I also love large scale, so the Monet paintings in the Musée de l’Orangerie, which make you feel like a dot.", "cap": false, "credit": "", "slug": "mihika-kapoor", "name": "Mihika Kapoor", "role": "Head of Product", "co": "Simile"}, {"q": "And I love absurdism, so Alice in Wonderland has been very influential.", "cap": false, "credit": "", "slug": "mihika-kapoor", "name": "Mihika Kapoor", "role": "Head of Product", "co": "Simile"}, {"q": "Figma Maker Week", "cap": true, "credit": "", "slug": "mihika-kapoor", "name": "Mihika Kapoor", "role": "Head of Product", "co": "Simile"}, {"q": "Tsunami of capabilities", "cap": true, "credit": "", "slug": "ben-and-zubin-raindrop", "name": "Ben and Zubin", "role": "Co-founders", "co": "Raindrop"}, {"q": "I think we will see dozens of computing device companies, all happily co-existing.", "cap": false, "credit": "", "slug": "liz-dorman", "name": "Liz Dorman", "role": "Co-founder", "co": "Era"}, {"q": "I have eight of his books behind me.", "cap": false, "credit": "", "slug": "adam-ho", "name": "Adam Ho", "role": "Head of Design", "co": "fal"}, {"q": "There’s a painter named Stanley Whitney. He’s a master of colors.", "cap": false, "credit": "", "slug": "adam-ho", "name": "Adam Ho", "role": "Head of Design", "co": "fal"}, {"q": "A few weeks after my 18th birthday I flew to New York for the first time to visit Pentagram, Sagmeister & Walsh, and COLLINS in the same week.", "cap": false, "credit": "", "slug": "diego-segura", "name": "Diego Segura", "role": "Founder, Creative Director", "co": "Family Office"}, {"q": "Then it turned into, let’s just build a canvas. Something like Figma’s canvas, but open source and on the web.", "cap": false, "credit": "", "slug": "steve-ruiz", "name": "Steve Ruiz", "role": "Founder", "co": "tldraw"}, {"q": "You post in-progress work, a little detail of the thing. That’s a habit I brought into design, and then programming.", "cap": false, "credit": "", "slug": "steve-ruiz", "name": "Steve Ruiz", "role": "Founder", "co": "tldraw"}, {"q": "One of the first trips Armin and I took was to China.", "cap": false, "credit": "Wei Zhike, Landscape of the four seasons, 1635 · The Met, public domain", "slug": "colin-daymond-hanna", "name": "Colin Daymond Hanna", "role": "Co-founder", "co": "Earendil"}, {"q": "No one cares about your paintings. No one’s knocking on your door to ask about what you’re making.", "cap": false, "credit": "", "slug": "steve-ruiz", "name": "Steve Ruiz", "role": "Founder", "co": "tldraw"}, {"q": "And yet those billions of people online clearly have things they’re intrinsically motivated to learn, because they keep going down rabbit holes.", "cap": false, "credit": "", "slug": "nir-zicherman", "name": "Nir Zicherman", "role": "Co-founder & CEO", "co": "Oboe"}, {"q": "What does good ink feel like? What do good arrows feel like?", "cap": false, "credit": "", "slug": "steve-ruiz", "name": "Steve Ruiz", "role": "Founder", "co": "tldraw"}];
+    const col=Object.fromEntries(lists.ivs.map(r=>[r.slug,r.c]));
+    const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const src=i=>`/assets/home/lib/${String(i).padStart(2,'0')}.jpg`;
+    const tile=i=>`<a class="tile" data-i="${i}" href="${S}/interviews/${LIB[i].slug}/" aria-haspopup="dialog" aria-label="${esc(LIB[i].name)}: read the passage"><img src="${src(i)}" alt="" loading="lazy"></a>`;
+    const pool=Array.from({length:36},(_,i)=>i).filter(i=>i!==17);   // 17 came out as a flat field of blue
+    const lane=(k,dir)=>{const ids=pool.slice(k*12,k*12+12), once=ids.map(tile).join('');
+      return `<div class="lane ${dir}"><div class="track">${once}${once.replace(/<a /g,'<a tabindex="-1" aria-hidden="true" ')}</div></div>`};
+    $('#wall').innerHTML=lane(0,'lr')+lane(1,'rl')+lane(2,'lr');
+    // click a picture and it pops out with the passage it comes from; the passage links to that spot in the interview
+    const veil=document.createElement('div'); veil.className='libveil'; veil.setAttribute('aria-hidden','true'); document.body.appendChild(veil);
+    let from=null;
+    const close=()=>{if(!veil.classList.contains('on'))return; veil.classList.remove('on'); veil.setAttribute('aria-hidden','true'); from?.closest('.lane')?.classList.remove('hold'); from?.focus({preventScroll:true}); from=null};
+    const open=t=>{
+      const o=LIB[t.dataset.i], q=o.cap||/^[“"]/.test(o.q)?esc(o.q):'&ldquo;'+esc(o.q)+'&rdquo;';
+      veil.innerHTML=`<div class="libcard" role="dialog" aria-modal="true" aria-label="${esc(o.name)}" style="--g:${col[o.slug]||'var(--paper)'}">
+        <button class="x" type="button" aria-label="Close"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+        <img src="${src(t.dataset.i)}" alt="">
+        <div class="cap"><a class="q" href="${S}/interviews/${o.slug}/#q=${encodeURIComponent(o.q)}">${q}</a>
+        <p class="who">${esc(o.name)}, ${esc(o.role)}, <em>${esc(o.co)}</em></p>${o.credit?`<p class="credit">${esc(o.credit)}</p>`:''}</div></div>`;
+      veil.querySelector('.x').addEventListener('click',close);
+      from=t; t.closest('.lane')?.classList.add('hold');
+      veil.removeAttribute('aria-hidden'); veil.classList.add('on'); veil.querySelector('.x').focus({preventScroll:true});
+    };
+    $('#wall').addEventListener('click',e=>{const t=e.target.closest('.tile'); if(t){e.preventDefault(); open(t)}});
+    veil.addEventListener('click',e=>{if(e.target===veil)close()});
+    addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  }
+
+
+  // top bar appears exactly when the paper reaches the top of the screen
+  {
+    const bar=$('#bar'), menu=$('#menu'), paper=document.querySelector('.paper');
+    const tick=()=>bar.classList.toggle('on',paper.getBoundingClientRect().top<=0);
+    addEventListener('scroll',tick,{passive:true}); tick();
+    document.querySelectorAll('.cbtn').forEach(b=>b.addEventListener('click',e=>{
+      e.preventDefault();
+      const open=!menu.classList.contains('open');
+      menu.classList.toggle('open',open); menu.classList.toggle('hero',!bar.classList.contains('on'));
+      document.querySelectorAll('.cbtn').forEach(x=>x.setAttribute('aria-expanded',open));
+      e.stopPropagation();
+    }));
+    menu.addEventListener('click',()=>{menu.classList.remove('open');document.querySelectorAll('.cbtn').forEach(x=>x.setAttribute('aria-expanded',false))});
+    document.addEventListener('click',e=>{if(!menu.contains(e.target)){menu.classList.remove('open');document.querySelectorAll('.cbtn').forEach(x=>x.setAttribute('aria-expanded',false))}});
+  }
+
+  addEventListener('resize',fit);
+}
+</script>
 </body>
 </html>
