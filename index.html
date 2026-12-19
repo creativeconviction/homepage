@@ -48,11 +48,11 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
 /* the wordmark, as in the header: Creative upright in paper, Conviction italic in pink, stacked and centred.
    It types in light inside the square, then grows bigger and heavier as the window opens */
 .word h1{position:relative;margin:0;font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1;white-space:nowrap;text-align:center;transform-origin:50% 50%;visibility:hidden}
-.word h1 .ln{display:block;background:var(--paper);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.1em .3em .16em}
+.word h1 .ln{display:block;background:var(--cream);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.1em .3em .16em}
 .word h1 .ln+.ln{font-style:italic;background-color:var(--pink);margin-top:-.4em}
 .word h1 i{font-style:inherit;display:inline-block;visibility:hidden;color:transparent}
 .word h1 i.on{visibility:visible}
-.caret{position:absolute;left:0;top:0;width:.04em;background:var(--paper);opacity:0;pointer-events:none}
+.caret{position:absolute;left:0;top:0;width:.04em;background:var(--cream);opacity:0;pointer-events:none}
 .caret.on{opacity:1}
 @keyframes fade{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.win{clip-path:none!important}.word h1 i{visibility:visible}header,.replay{opacity:1}}
