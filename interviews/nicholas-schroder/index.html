@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png" />
+  <script>document.documentElement.setAttribute("data-bg","paper")</script>
+  <link rel="stylesheet" href="../../assets/topline.css?v=ef2c01aa" />
+  <title>Nicholas Schröder &mdash; Creative Conviction</title>
+
+  <meta name="cc-person" content="Nicholas Schröder">
+  <meta name="cc-role" content="Head of Brand and Creative, Cognition">
+  <meta name="description" content="At the tension of two contrasting things. An interview with Nicholas Schröder, Head of Brand and Creative at Cognition." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Creative Conviction" />
+  <meta property="og:title" content="Nicholas Schröder &mdash; At the tension of two contrasting things" />
+  <meta property="og:url" content="https://creativeconviction.ai/interviews/nicholas-schroder/" />
+  <meta property="og:image" content="https://creativeconviction.ai/interviews/images/nicholas-schroder.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <meta property="og:description" content="At the tension of two contrasting things. An interview with Nicholas Schröder, Head of Brand and Creative at Cognition." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Inter:wght@400..700&display=swap" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --cc-magenta:   #F37DB6;  /* pink, darkened for small text */
+      --cc-orange:    #F39B47;
+      --cc-blue:      #4A8FE7;
+      --cc-indigo:    #161514;
+      --cc-magenta-tint: #FBE0EC;
+
+      --cc-paper:        #F1EFEA;
+      --cc-paper-soft:   #EAE6DE;
+      --cc-white:        #F8F6F2;
+
+      --cc-ink:    #161514;
+      --cc-ink-2:  #4A4641;
+      --cc-ink-3:  #6E6A63;
+      --cc-ink-4:  #9D978D;
+      --cc-rule:        #E3DED4;
+      --cc-rule-soft:   #E3DED4;
+
+      --fg-1: var(--cc-ink);
+      --fg-2: var(--cc-ink-2);
+      --fg-3: var(--cc-ink-3);
+
+      --font-serif: "EB Garamond", "Iowan Old Style", Charter, Georgia, serif;
+      --font-sans:  "Inter", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+      --ease: cubic-bezier(.2,.6,.2,1);
+      --dur-1: 120ms;
+      --dur-2: 220ms;
+
+      --sidebar-w: 220px;
+    }
+
+    body {
+      background: var(--cc-paper);
+      color: var(--fg-1);
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      min-height: 100vh;
+    }
+
+    a { color: var(--cc-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; transition: text-decoration-thickness var(--dur-1) var(--ease); }
+    a:hover { text-decoration-thickness: 2px; }
+    em { font-style: normal; }
+
+    .cc-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 40px 80px;
+    }
+    .cc-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-bottom: 22px;
+      margin-bottom: 64px;
+    }
+    .cc-mark {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--cc-ink);
+      text-decoration: none;
+      line-height: 1;
+    }
+    .cc-mark em { font-style: italic; color: var(--cc-magenta); font-family: var(--font-serif); }
+    .cc-nav { display: flex; gap: 28px; }
+    .cc-nav-link {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      color: var(--fg-2);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      transition: color var(--dur-1) var(--ease), text-decoration-thickness var(--dur-1) var(--ease);
+    }
+    .cc-nav-link:hover { color: var(--cc-ink); text-decoration-thickness: 2px; }
+    .cc-nav-link--subscribe { color: var(--cc-magenta); }
+    .cc-nav-link--subscribe:hover { color: var(--cc-magenta); }
+
+    .cc-article-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      align-items: start;
+    }
+    @media (min-width: 1060px) {
+      .cc-article-layout {
+        grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+        gap: 56px;
+      }
+    }
+
+    .cc-sidebar { display: none; }
+    @media (min-width: 1060px) {
+      .cc-sidebar {
+        display: block;
+        position: sticky;
+        top: 40px;
+        align-self: start;
+        opacity: 0;
+        transform: translateX(-8px);
+        transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+      }
+    }
+    .cc-sidebar.is-visible { opacity: 1; transform: translateX(0); }
+
+    .cc-sidebar-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--fg-3);
+      margin-bottom: 18px;
+    }
+
+    .cc-sidebar-nav { display: flex; align-items: flex-start; gap: 14px; }
+    .cc-sidebar-track {
+      position: relative;
+      width: 1px;
+      flex-shrink: 0;
+      align-self: stretch;
+      background: var(--cc-rule-soft);
+    }
+    .cc-sidebar-track-indicator {
+      position: absolute;
+      width: 100%;
+      background: var(--cc-ink);
+      height: 14px; top: 0;
+      transition: top 0.22s var(--ease), height 0.12s var(--ease);
+    }
+
+    .cc-sidebar-links { display: flex; flex-direction: column; gap: 4px; }
+    .cc-sidebar-link {
+      background: none; border: none; cursor: pointer; padding: 2px 0;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--fg-3);
+      text-align: left;
+      transition: color var(--dur-1) var(--ease);
+    }
+    .cc-sidebar-link:hover { color: var(--cc-ink); }
+    .cc-sidebar-link.is-active { color: var(--cc-ink); font-weight: 500; }
+
+    .cc-article { max-width: 640px; margin: 0 auto; }
+    @media (min-width: 1060px) { .cc-article { margin: 0; } }
+
+    .cc-article-header { margin-bottom: 56px; }
+    .cc-article-thumb {
+      display: block;
+      width: 168px;
+      height: 168px;
+      object-fit: cover;
+      margin: 0 0 28px;
+    }
+    .cc-article-eyebrow {
+      margin: 0 0 14px;
+      line-height: 1.5;
+      font-family: var(--font-sans);
+      font-style: normal;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      color: var(--fg-3);
+    }
+    .cc-article-title {
+      font-family: var(--font-serif);
+      font-size: clamp(34px, 4.4vw, 48px);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--cc-ink);
+      margin: 0 0 14px;
+    }
+    .cc-article-title em { font-style: normal; }
+    .cc-article-date {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--fg-3);
+      letter-spacing: 0.02em;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .cc-article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 32px;
+    }
+    .cc-article-meta span { color: var(--fg-3); }
+    .cc-article-substack {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      line-height: 1.5;
+      margin: 0;
+    }
+    .cc-article-substack a.cc-highlight {
+      color: var(--cc-ink);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .cc-article-substack a.cc-highlight:hover { background: var(--cc-magenta-tint); color: var(--cc-magenta); }
+
+    .cc-article-dek {
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--fg-2);
+      margin: 32px 0 56px;
+    }
+    .cc-article-dek p + p { margin-top: 16px; }
+    .cc-article-dek a { color: inherit; }
+    .cc-dek-disclosure { font-size: 15px; color: var(--fg-3); }
+    .cc-article-dek ul { margin: 12px 0 0 22px; padding: 0; }
+    .cc-article-dek li + li { margin-top: 8px; }
+    .cc-article-dek ul + p { margin-top: 16px; }
+
+    .cc-plate {
+      display: flex;
+      align-items: stretch;
+      margin: 34px 0;
+    }
+    .cc-plate-tab {
+      flex: 0 0 62px;
+      background: var(--cc-paper-soft, #EAE6DE);
+      border-radius: 16px 0 0 16px;
+      margin-right: -10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 18px 0;
+    }
+    .cc-plate-label {
+      writing-mode: vertical-rl;
+      text-orientation: sideways;
+      transform: rotate(180deg);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      color: var(--fg-3);
+      white-space: nowrap;
+    }
+    .cc-plate-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-width: 0;
+      border: 3px solid color-mix(in srgb, var(--guest, #161514) 40%, transparent);
+      border-radius: 0;
+    }
+    .cc-plate.is-portrait {
+      justify-content: center;
+      padding-left: 10px;   /* offsets the tab so the photo centres on the text column */
+    }
+    .cc-plate.is-portrait .cc-plate-img { width: 50%; }
+
+
+    .cc-section-banner {
+      display: inline-block;
+      align-self: flex-start;
+      margin: 0 0 0 -41px;
+      padding: 9px 20px 9px 41px;
+      background: var(--cc-paper-soft, #EAE6DE);
+      border-left: 3px solid var(--cc-rule);
+      border-radius: 0;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      color: var(--fg-3);
+    }
+
+    .scroll-anchor { scroll-margin-top: 48px; }
+
+    .cc-qa-list { display: flex; flex-direction: column; gap: 28px; margin-bottom: 80px; }
+    .cc-qa { display: grid; grid-template-columns: 56px 1fr; gap: 0 16px; align-items: start; }
+    .cc-speaker {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding-top: 6px;
+      line-height: 1.3;
+    }
+    .cc-speaker.is-interviewer { color: var(--fg-3); }
+    .cc-speaker.is-guest { color: var(--cc-ink); }
+
+    .cc-qa-body {
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--fg-2);
+    }
+    .cc-qa-body p { margin-bottom: 14px; }
+    .cc-qa-body p:last-child { margin-bottom: 0; }
+    .cc-qa-body em { font-style: normal; }
+    .cc-qa-body.is-question { color: var(--cc-ink); font-weight: 500; }
+    .cc-qa-body.is-response { font-weight: 400; }
+    .cc-qa-body a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+    .cc-highlight {
+      background: rgba(22, 21, 20, .06);
+      color: var(--cc-ink);
+      padding: 1px 4px;
+      transition: background var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
+      cursor: default;
+    }
+    .cc-highlight:hover { background: var(--cc-magenta-tint); color: var(--cc-magenta); }
+    .cc-highlight.is-on { background: var(--cc-magenta-tint); color: var(--cc-magenta); }
+
+    .cc-refs { padding-top: 32px; }
+    .cc-refs-list { list-style: disc; margin: 18px 0 0; padding: 0 0 0 22px; }
+    .cc-refs-list li { padding: 4px 0; font-size: 15px; line-height: 1.5; }
+    .cc-refs-list li span { color: var(--cc-ink, #161514); }
+    .cc-refs-list li span::after { content: ":"; }
+    .cc-refs-list li a { margin-left: 4px; color: inherit; opacity: .75; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
+    .cc-refs-list li a:hover { opacity: 1; color: var(--cc-magenta); }
+    .cc-hot-takes { padding-top: 32px; }
+    .cc-hot-takes-title {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--cc-ink);
+      margin: 0 0 32px;
+    }
+    .cc-hot-takes-list { display: flex; flex-direction: column; gap: 32px; }
+    .cc-hot-take { display: grid; grid-template-columns: 56px 1fr; gap: 0 16px; align-items: start; }
+    .cc-hot-take-num {
+      font-family: var(--font-serif);
+      font-style: normal;
+      font-size: 17px;
+      color: var(--fg-3);
+      padding-top: 4px;
+    }
+    .cc-hot-take-q {
+      font-family: var(--font-sans);
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--cc-ink);
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+    .cc-hot-take-a {
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--fg-2);
+    }
+    .cc-hot-take-a p { margin-bottom: 12px; }
+    .cc-hot-take-a p:last-child { margin-bottom: 0; }
+    .cc-hot-take-a a { color: inherit; }
+
+    .cc-footer { padding: 48px 0 32px; margin-top: 96px; }
+    .cc-footer-meta {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--fg-3);
+      letter-spacing: 0.02em;
+    }
+
+    @media (max-width: 640px) {
+      .cc-shell { padding: 24px 24px 64px; }
+      .cc-header { margin-bottom: 48px; }
+      .cc-article-header { margin-bottom: 40px; }
+      .cc-qa { grid-template-columns: 1fr; gap: 6px; }
+      .cc-speaker { padding-top: 0; }
+      .cc-speaker:empty { display: none; }
+      .cc-hot-take { grid-template-columns: 1fr; gap: 6px; }
+      .cc-hot-take-num { padding-top: 0; }
+      .cc-plate { margin-left: 0; flex-direction: column; }
+      .cc-plate-tab {
+        flex: none;
+        background: none;
+        border-radius: 0;
+        margin: 0 0 7px;
+        padding: 0;
+        align-items: flex-start;
+      }
+      .cc-plate-label {
+        writing-mode: horizontal-tb;
+        text-orientation: mixed;
+        transform: none;
+        font-size: 12px;
+      }
+      .cc-plate-img { border-width: 2.5px; }
+      .cc-section-banner { margin: 0; padding: 8px 14px; font-size: 12px; }
+      .cc-plate.is-portrait { padding-left: 0; }
+      .cc-plate.is-portrait .cc-plate-img { width: 65%; }
+    
+      /* header: consistent across the site on mobile */
+      .cc-header {
+        position: sticky;
+        top: 0;
+        background: var(--cc-paper);
+        z-index: 10;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 14px 0 12px;
+        margin-bottom: 32px;
+        border-bottom: none;
+      }
+      .cc-mark { font-size: 20px; white-space: nowrap; }
+      .cc-nav { gap: 14px; }
+      .cc-nav-link { font-size: 13px; text-decoration: none; }
+}
+    /* very narrow phones: keep the wordmark on one line */
+    @media (max-width: 400px) {
+      .cc-mark { font-size: 18px; }
+      .cc-nav { gap: 11px; }
+      .cc-nav-link { font-size: 12px; }
+    }
+    .cc-embed { margin: 34px 0; }
+    .cc-embed .twitter-tweet { margin-left: auto; margin-right: auto; }
+    .cc-figure { margin: 34px 0; }
+    .cc-figure .cc-plate-img { width: 100%; height: auto; border-width: 2px; }
+    @media (max-width: 640px) { .cc-figure .cc-plate-img { border-width: 1.5px; } }
+    .cc-figure figcaption {
+      margin-top: 10px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--fg-3);
+    }
+    .cc-figure.is-small { width: 60%; margin-left: auto; margin-right: auto; }
+    @media (max-width: 640px) { .cc-figure.is-small { width: 80%; } }
+    .cc-figure-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .cc-figure-pair .cc-plate-img { width: 100%; height: auto; }
+    .cc-figure-label { display: block; color: var(--fg-2); font-weight: 500; }
+    .cc-figure-note { display: block; margin-top: 2px; }
+      .cc-video { background: #161514; object-fit: cover; }
+    html .cc-plate-img, html .cc-figure .cc-plate-img { border: 0; }
+    html .cc-speaker.is-guest { background: none; box-shadow: none; color: var(--fg-3); width: auto; }
+  </style>
+  <link rel="stylesheet" href="../../assets/cursor.css?v=5aeffbd4" />
+</head>
+
+<body class="has-top">
+  <div class="cc-shell">
+  <div class="cc-top" id="topline">
+    <button class="cc-index-btn" type="button" aria-expanded="false" aria-controls="cc-index-menu"><i aria-hidden="true"></i>Contents</button>
+    <a class="cc-top-mark" href="/">Creative <em>Conviction</em></a>
+    <div class="cc-right">
+      <a class="cc-act cc-top-sub" href="https://creativeconvictionpress.substack.com/" target="_blank" rel="noopener">Subscribe</a>
+    </div>
+    <div class="cc-index-menu" id="cc-index-menu" role="navigation" aria-label="Site" hidden>
+      <div class="cc-index-list">
+        <a href="/interviews/"><span>Interviews</span></a>
+        <a href="/writing/"><span>Writing</span></a>
+        <a href="/community/"><span>Community</span></a>
+        <a href="/about/"><span>About</span></a>
+        <a href="/#contact"><span>Contact</span></a>
+      </div>
+    </div>
+  </div>
+
+    <div class="cc-article-layout">
+
+      <aside class="cc-sidebar" id="cc-sidebar">
+        <div class="cc-sidebar-nav">
+          <div class="cc-sidebar-track">
+            <div class="cc-sidebar-track-indicator" id="cc-track-indicator"></div>
+          </div>
+          <div class="cc-sidebar-links" id="cc-sidebar-links">
+            <button class="cc-sidebar-link is-active" data-target="ambitious-and-empathetic">Ambitious and empathetic</button>
+            <button class="cc-sidebar-link" data-target="precision-and-warmth">Precision and warmth</button>
+            <button class="cc-sidebar-link" data-target="brand-next-to-product">Brand next to product</button>
+            <button class="cc-sidebar-link" data-target="studio-to-in-house">From studio to in-house</button>
+            <button class="cc-sidebar-link" data-target="green-flags">Green flags</button>
+            <button class="cc-sidebar-link" data-target="building-with-devin">Building with Devin</button>
+            <button class="cc-sidebar-link" data-target="high-agency">High agency</button>
+            <button class="cc-sidebar-link" data-target="a-dog-brand">A dog brand</button>
+            <button class="cc-sidebar-link" data-target="rapid-fire">Rapid fire</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="cc-article">
+
+        <div class="cc-article-header">
+          <img class="cc-article-thumb" src="../images/nicholas-schroder.jpg" alt="" width="168" height="168" />
+          <h1 class="cc-article-title">At the tension of two contrasting things</h1>
+          <p class="cc-article-guest">An interview with Nicholas Schröder, Head of Brand and Creative at Cognition</p>
+          <p class="cc-article-dates"><span><span class="cc-article-label">Recorded</span> December 2026</span></p>
+        </div>
+
+        <div class="cc-article-dek">
+          <p>We sat down with Nicholas Schröder, who leads brand and creative at <a href="https://cognition.com/" target="_blank" rel="noopener">Cognition</a>, in the New York office back in early December. He greeted us with oat milk lattes, and that small kind gesture turned out to be a preview for the company that takes kindness as seriously as ambition.</p>
+          <p>You can see both sides in the company’s brand. Cognition sells to enterprises, but its work is funny and warm. The <a href="https://devin.ai/bots" target="_blank" rel="noopener">Devin Bots</a> are little machines that nod to the cog in Cognition, but then an otter shows up to soften the more serious moments. The ambition shows in the team’s pace. The Devin Bots launch went from script to seven films, shot in five cities, in just two weeks.</p>
+          <p>Nicholas makes that work from a unique seat. His brand and creative team sits under product, as one design team with product design. He came to Cognition after close to six years as managing director of <a href="https://www.portorocha.com/" target="_blank" rel="noopener">Porto Rocha</a> and in-house roles at Scale and Cursor.</p>
+          <p>We talked about where Cognition’s warmth comes from, and why so much creative work in tech looks alike. We also covered what to ask a company before you bet your work on it, and how a brand team builds with its own product. Finally, we touched on life outside Cognition, including the dog brand he runs out of his basement.</p>
+        </div>
+
+        <figure class="cc-figure is-small">
+          <img class="cc-plate-img" src="images/otter-and-bots.png" alt="An illustrated otter holding a stack of colorful Devin Bots, with three more bots balanced on its head" width="644" height="808" decoding="async" />
+        </figure>
+
+        <div class="cc-qa-list">
+
+          <div id="ambitious-and-empathetic" class="scroll-anchor"></div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>Cognition sells to enterprises, yet its marketing reads as funny and empathetic. Where does that come from?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Nicholas</span>
+            <div class="cc-qa-body is-response">
+              <p>Scott and the leadership at the company are such a mix of being extremely visionary and very ambitious in their goals and what they want to do as a mission. But at the same time, they’re such down-to-earth people. Easy to talk to, will look you in the eyes, will be very supportive of everyone at the company.</p>
+              <p><span class="cc-highlight">It’s extremely hard to find founders that have both sides. Usually it’s a trade-off.</span> I think that trickles down to a lot of the people that are at the company too.</p>
+            </div>
+          </div>
+
+          <div id="precision-and-warmth" class="scroll-anchor"></div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p><a href="https://devin.ai/bots" target="_blank" rel="noopener">Devin Bots</a> feel angular and machine-like, while the otter feels sweet. How do those two sides fit in one brand?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Nicholas</span>
+            <div class="cc-qa-body is-response">
+              <p><span class="cc-highlight">To me, interesting design work is always at the tension of two very contrasting things.</span> In the case of Cognition, we see that all the way from the founders. A brand needs to reflect the founders.</p>
+              <p>So we want to convey that sense of ambition and engineering and precision that comes from the product itself. At the same time, there is this human side of the brand. Everyone that works at Cognition is extremely sweet if you get to know them. I think we see that in the otter. It’s this warm, fun part of the brand that isn’t everywhere, but has this value of being a little bit disarming when you’re working with things that are more serious.</p>
+              <p>A lot of agents are personal agents, which isn’t what Devin Bots is. We wanted to play into the cog aspect of the machine, which is also associated with Cognition in the name. So leaning into that shape of a little machine, a little computer, a little robot made sense for Devin Bots.</p>
+            </div>
+          </div>
+
+          <figure class="cc-figure">
+            <video class="cc-plate-img cc-video" src="images/devin-bots.mp4" poster="images/devin-bots-poster.jpg" width="1600" height="824" autoplay muted loop playsinline preload="metadata" aria-label="Eight Devin Bot characters in different shapes and colors blinking on a dark grid"></video>
+          </figure>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>And the launch came together in two weeks?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Nicholas</span>
+            <div class="cc-qa-body is-response">
+              <p>Eric on our team was designing the characters with <a href="https://www.portorocha.com/" target="_blank" rel="noopener">Porto Rocha</a> and animating and understanding how to bring all of that to life in the product itself.</p>
+              <p>Not two weeks for the full product, but for most of getting materials ready for launch. The video and campaign work was shot in five different cities, and we did seven different films. Everything from working on the script, pulling people in, production, post-production, editing, and getting everything ready for launch was done in two weeks, which is crazy.</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>Scott describes the culture as kindness plus ambition. Where does that show up in the visual language?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Nicholas</span>
+            <div class="cc-qa-body is-response">
+              <p>We recently went through evolving our design system. We can see the very precise and engineering-focused part of the brand through some of the graphic elements, shapes, how we use typography, how we use data viz for research and for all of our presentations.</p>
+              <p>But then at the same time, there’s this otter, there’s some playful materials that we’re incorporating in the brand, and we’re introducing a lot more materiality within the design system too. We will be doing a lot more events and experiences work next year too, so we’re thinking about how the brand can come to life physically. It’s kind of building the plane as we’re flying it.</p>
+            </div>
+          </div>
+
+          <div id="brand-next-to-product" class="scroll-anchor"></div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>We’re sitting in the engineering and product building today, not the go-to-market building. Where does your team sit?</p>
+            </div>
+          </div>
+
+          <figure class="cc-figure">
+            <img class="cc-plate-img" src="images/office.jpg" alt="Cognition team members working on laptops around a sectional sofa in a sunlit loft with tall arched windows" width="1280" height="958" loading="lazy" decoding="async" />
+          </figure>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Nicholas</span>
+            <div class="cc-qa-body is-response">
+              <p>The brand and creative team at Cognition sits under product instead of sitting under marketing. I think the right approach is being as close to product design as possible, because we need to see how brand is going to be influencing the product, and how the product comes to life through everything that we create in the brand as well. So our product design team and our brand and creative team are all one design team.</p>
+            </div>
+          </div>
+
+          <div id="studio-to-in-house" class="scroll-anchor"></div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>You spent close to six years running <a href="https://www.portorocha.com/" target="_blank" rel="noopener">Porto Rocha</a>. Why go in-house in tech?</p>
+            </div>
+          </div>
+
+          <figure class="cc-figure">
+            <video class="cc-plate-img cc-video" src="images/porto-rocha.mp4" poster="images/porto-rocha-poster.jpg" width="1600" height="1036" autoplay muted loop playsinline preload="metadata" aria-label="Scrolling through projects on the Porto Rocha website"></video>
+          </figure>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Nicholas</span>
+            <div class="cc-qa-body is-response">
+              <p>Do I want to come into a company that already has 100+ creatives doing incredible work? Or do I want to go to a company in tech where the team is smaller and there’s more opportunity to push the boundaries of what we can do within tech, which is naturally behind other industries? A lot of innovative creative work has mostly been done in media and fashion, and then it would trickle down to other industries like tech.</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>Does that hold true today?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Nicholas</span>
+            <div class="cc-qa-body is-response">
+              <p>I don’t think so. So many amazing creatives have moved to work in-house, especially because from a capital perspective, a lot of the resources to do good work are in tech at the moment.</p>
+              <p>But it’s mostly still not leading in terms of creative. <span class="cc-highlight">Tech is very self-referential.</span> It’s, oh, this company did this well, can we mirror that? And then everything looks the same. Once something catches fire, everyone just piles on top till it gets saturated.</p>
+              <p>A lot of companies that do mostly enterprise marketing fall into the same creative tropes because they feel like, oh, this is a format that has worked before. It’s really the messaging that matters, and how you communicate that can be done in so many different ways.</p>
+            </div>
+          </div>
+
+          <div id="green-flags" class="scroll-anchor"></div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>How did the Cognition opportunity come about for you?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Nicholas</span>
+            <div class="cc-qa-body is-response">
+              <p>I hadn’t been interviewing with Cognition when the opportunity came up. Another friend was interviewing here, and I knew Joe, the head of design, just from Twitter. We had never really talked but followed each other. So I messaged him to say, hey, my friend that’s applying is incredible, you guys should work together. And that opened the door to Joe.</p>
+              <p>So we created the role around my profile, versus filling a role that they were initially looking for.</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>What should a creative ask a company they’re interviewing with to know it will prioritize design?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Nicholas</span>
+            <div class="cc-qa-body is-response">
+              <p>One of them was just asking about budgets. Do we have a budget to do interesting work? Do we have something that’s separated to do brand creative work? There’s always the promise of wanting to do work, but when it comes down to the reality of it, are we prioritizing that when it comes to planning the business? <span class="cc-highlight">You don’t have to have a ton of it, but you need to be prioritizing it</span>, and making sure that if the company is growing, you’re also growing what you’re using for brand creative.</p>
+            </div>
+          </div>
+
+          <div id="building-with-devin" class="scroll-anchor"></div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>Devin helped build Devin Bots. Where do you draw the line on AI in your own creative process?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Nicholas</span>
+            <div class="cc-qa-body is-response">
+              <p>I would say that I don’t draw the line. We’re in a reinvention stage of how we create creative, and what the role of AI is in our creative processes.</p>
+              <p><span class="cc-highlight">We use Devin in building the Devin brand</span>, and our team has Devin Bots for a lot of different things. We’re rethinking different processes of how brand teams can operate in this context, and what makes sense using the product itself.</p>
+            </div>
+          </div>
+
+          <div id="high-agency" class="scroll-anchor"></div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>Cognition just <a href="https://cognition.com/blog/cognition-at-78b" target="_blank" rel="noopener">raised at a $78 billion valuation</a>. From inside, what are the pillars behind its success?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Nicholas</span>
+            <div class="cc-qa-body is-response">
+              <p>When we launched <a href="https://cognition.com/blog/what-we-learned-building-cloud-agents" target="_blank" rel="noopener">Cloud Agents</a>, it was ahead of where software engineering was at the time.</p>
+              <p>And then it’s having a culture of being very high agency. We hire people because we trust them to do their work and what they’re experts at. People are enabled to run with their ideas. That has allowed us to move pretty quickly as well.</p>
+            </div>
+          </div>
+
+          <figure class="cc-figure">
+            <img class="cc-plate-img" src="images/team-values.png" alt="Cognition's six team values: It's fun being on the Avengers, Go for it all, Correctness over comfort, Everyone is GTM, Just do things, and Every second counts" width="1426" height="1140" loading="lazy" decoding="async" />
+          </figure>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>Is all creative production in-house?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Nicholas</span>
+            <div class="cc-qa-body is-response">
+              <p>It’s partially in-house, partially external. A lot of the video production we outsource. Same with spatial and experiential design.</p>
+              <p>I’m hiring a full-time spatial designer. I’m excited to bring someone in that doesn’t come from a tech background.</p>
+            </div>
+          </div>
+
+          <div id="a-dog-brand" class="scroll-anchor"></div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>Tell us about <a href="https://lunge.world/" target="_blank" rel="noopener">LUNGE</a>, and Twig.</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Nicholas</span>
+            <div class="cc-qa-body is-response">
+              <p>Twig is an Italian Greyhound. When I got him, as a good dog parent, I looked into every possible dog brand that was out there. I didn’t really love much that was out there at the time. So that started the idea of, what if I created my own dog brand?</p>
+            </div>
+          </div>
+
+          <figure class="cc-figure is-small">
+            <img class="cc-plate-img" src="images/twig.jpg" alt="Twig, a fawn Italian Greyhound, sitting upright on a rug in a sunlit wood-paneled bedroom" width="1000" height="1261" loading="lazy" decoding="async" />
+          </figure>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest"></span>
+            <div class="cc-qa-body is-response">
+              <p>Close to where I grew up in Brazil, they’re really known for leather manufacturing, so I worked with a leather factory to prototype and create all of the products in Brazil. It’s a brand that I still run. I fill all the shipping myself, and I have all the products in my basement, organized in a little warehouse.</p>
+            </div>
+          </div>
+
+          <figure class="cc-figure">
+            <img class="cc-plate-img" src="images/lunge-site.jpg" alt="The LUNGE homepage: a model walking a pack of dogs on colorful leashes against a white backdrop" width="1600" height="1281" loading="lazy" decoding="async" />
+          </figure>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-interviewer">LF + RA</span>
+            <div class="cc-qa-body is-question">
+              <p>Would you ever do a LUNGE x Cognition otter collab?</p>
+            </div>
+          </div>
+
+          <div class="cc-qa">
+            <span class="cc-speaker is-guest">Nicholas</span>
+            <div class="cc-qa-body is-response">
+              <p>Haha, we should. The most recent shoot was with Julio Torres, the comedian and director. The idea was, what’s the dumbest idea? <span class="cc-highlight">What if I created a campaign for a dog company that did not have a real dog in it?</span> What if I used a robot dog? And then naturally I was like, who would be down for this stupid idea? Julio would definitely be down for this.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div id="rapid-fire" class="scroll-anchor"></div>
+
+        <section class="cc-hot-takes">
+          <h2 class="cc-hot-takes-title">Rapid fire</h2>
+          <div class="cc-hot-takes-list">
+            <div class="cc-hot-take">
+              <span class="cc-hot-take-num">I</span>
+              <div>
+                <p class="cc-hot-take-q">Where do you go when you’re in a rut?</p>
+                <div class="cc-hot-take-a"><p>I will go for a walk with my dog usually and blast music to probably a way too loud volume. When I need to get motivated, anything that’s 150 BPM and up. That can be anything from techno to Brazilian funk.</p></div>
+              </div>
+            </div>
+            <div class="cc-hot-take">
+              <span class="cc-hot-take-num">II</span>
+              <div>
+                <p class="cc-hot-take-q">Is your eye for design more nature or nurture?</p>
+                <div class="cc-hot-take-a"><p>I would not say nature, because I grew up in an environment that wasn’t very creative. I’m a sensitive person, and emotion is something that I always try to convey in the work. We’re communicating with enterprise a lot of the time, but there’s people behind these companies. <span class="cc-highlight">We’re doing this for people, we’re not doing this only for the company itself.</span></p></div>
+              </div>
+            </div>
+            <div class="cc-hot-take">
+              <span class="cc-hot-take-num">III</span>
+              <div>
+                <p class="cc-hot-take-q">What are you obsessed with right now?</p>
+                <div class="cc-hot-take-a"><p>I’ve been more and more interested in experiential and spatial design, from a cultural project or an exhibition, to something done in fashion, or live shows.</p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('cc-sidebar');
+      var indicator = document.getElementById('cc-track-indicator');
+      var links = Array.prototype.slice.call(document.querySelectorAll('.cc-sidebar-link'));
+      if (!sidebar || !indicator || !links.length) return;
+
+      setTimeout(function () { sidebar.classList.add('is-visible'); }, 180);
+
+      links.forEach(function (link, idx) {
+        link.addEventListener('click', function () {
+          var id = link.getAttribute('data-target');
+          var el = document.getElementById(id);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+          setActive(idx);
+        });
+      });
+
+
+      function setActive(idx) {
+        links.forEach(function (l, i) { l.classList.toggle('is-active', i === idx); });
+        var activeLink = links[idx];
+        var linksBox = document.getElementById('cc-sidebar-links');
+        if (!activeLink || !linksBox) return;
+        var top = activeLink.getBoundingClientRect().top - linksBox.getBoundingClientRect().top;
+        indicator.style.top = top + 'px';
+        indicator.style.height = activeLink.getBoundingClientRect().height + 'px';
+      }
+
+
+      function update() {
+        var activeIdx = 0;
+        for (var i = links.length - 1; i >= 0; i--) {
+          var el = document.getElementById(links[i].getAttribute('data-target'));
+          if (el && el.getBoundingClientRect().top <= 130) { activeIdx = i; break; }
+        }
+        if (window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 4) activeIdx = links.length - 1;
+        setActive(activeIdx);
+      }
+
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+  </script>
+  <script src="../../share-quote.js?v=8369130f"></script>
+  <script>
+    (function () {
+      if (!window.matchMedia || !window.matchMedia('(hover: none)').matches) return;
+      Array.prototype.forEach.call(document.querySelectorAll('.cc-highlight'), function (el) {
+        el.addEventListener('click', function () { el.classList.toggle('is-on'); });
+      });
+    })();
+  </script>
+  <script src="../../assets/topline.js?v=n1"></script>
+</body>
+</html>
