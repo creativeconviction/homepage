@@ -1,6 +1,6 @@
 ---
 name: podcast-ready
-description: Turn a raw Creative Conviction interview recording into a podcast-ready episode. Builds a cold open from 2–3 of the guest's most interesting lines, a calm music bed that rises and then sits under the hosts' (Libbie & Rayouf) intro, cuts behind-the-scenes talk, ums and long pauses, reorders sections so the conversation follows the written interview, and masters to -16 LUFS MP3. Use when the user shares a raw interview/podcast audio or video file and wants it edited, cleaned up, "made podcast ready", or turned into an episode.
+description: Turn a raw Creative Conviction interview recording into a podcast-ready episode. Builds a cold open from the guest's single strongest line (with 10 alternates offered), a calm music bed that rises and then sits under the hosts' (Libbie & Rayouf) intro, cuts behind-the-scenes talk, ums and long pauses, reorders sections so the conversation follows the written interview, and masters to -16 LUFS MP3. Use when the user shares a raw interview/podcast audio or video file and wants it edited, cleaned up, "made podcast ready", or turned into an episode.
 ---
 
 # Podcast-ready episode from a raw recording
@@ -49,8 +49,6 @@ Read `$W/transcript.txt`. Each line starts with `#<word index> [mm:ss]`.
   "show": "Creative Conviction",
   "slug": "Kelin_Carolyn_Zhang",
   "cold_open": [
-    {"from": "the people who run the world", "to": "any more than you or I"},
-    {"from": "ideas are just everywhere", "to": "from a tree"},
     {"from": "when a machine can make anything", "to": "time or effort to do"}
   ],
   "body": [
@@ -95,11 +93,15 @@ How the fields work:
 
 Editorial rules (this is the part that matters):
 
-**Cold open: 2–3 guest lines, 30–60 s total**
-- Each line must make sense with zero context. It should be surprising, quotable, or
-  vivid, not a setup for something later.
-- Vary them: one personal or funny, one concrete image, and the last one big-picture.
-  End on the strongest line, often a question or a belief.
+**Cold open: one guest line**
+- Libbie wants a single quote, never a montage of 2–3 (Dec 2026). Put exactly one entry
+  in `cold_open`.
+- The line must make sense with zero context. It should be surprising, quotable, or
+  vivid, not a setup for something later. A belief or a vivid image usually wins; the
+  article's title line is a strong default.
+- Render the first version with your pick, and in the hand-off list 10 other strong
+  options, each with its word range or timestamp, so she can swap one in without
+  another listen-through. Vary them: funny, concrete, big-picture, about the company.
 - Avoid anything sensitive (health, family deaths, money troubles, gossip) and anything
   said off the record.
 - Pick lines that are still in the edited interview, so listeners hear them again in context.
@@ -159,7 +161,7 @@ Word splits don't matter ("y'all" matches "y 'all").
 ### 6. Hand-off
 Send the MP3 and the opening preview with SendUserFile. Then summarize:
 - Length before and after.
-- The cold open lines.
+- The cold open line, plus 10 numbered alternates (quote + timestamp).
 - Every BTS cut (one line each).
 - Any reorders.
 - Number of ums removed.
