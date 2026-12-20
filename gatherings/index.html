@@ -4,9 +4,15 @@
   <meta charset="utf-8" />
   <title>Creative Conviction</title>
   <meta name="robots" content="noindex" />
-  <link rel="canonical" href="https://creativeconviction.ai/community/" />
+  <link rel="canonical" href="../community/index.html" />
   <meta http-equiv="refresh" content="0; url=/community/" />
-  <script>location.replace("/community/" + location.search + location.hash);</script>
-</head>
-<body><p><a href="/community/">Continue to Creative Conviction</a></p></body>
+  <script>location.replace("../community/" + location.search + location.hash);</script>
+<script>/* preview only */(function(){var m=location.pathname.match(/^(\/[^/]+\/[^/]+\/[^/]+\/)/);var B=m?m[1]:'/';
+function fix(h){try{var u=new URL(h,location.href);}catch(e){return null}
+if(/(^|\.)creativeconviction\.ai$/.test(u.hostname)){u=new URL(B+u.pathname.replace(/^\//,'')+u.search+u.hash,location.href);}
+else if(u.host!==location.host)return null;
+if(u.pathname.indexOf(B)!==0)u=new URL(B+u.pathname.replace(/^\//,'')+u.search+u.hash,location.href);
+if(/\/$/.test(u.pathname))u.pathname+='index.html';return u.href}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||e.defaultPrevented)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(mailto|tel|javascript):/.test(h))return;var f=fix(a.href);if(!f||f===a.href)return;var cur=location.href.split('#')[0],nf=f.split('#');if(nf[0]===cur&&nf[1]!==undefined){return}e.preventDefault();location.href=f;},true);})();</script></head>
+<body><p><a href="../community/index.html">Continue to Creative Conviction</a></p></body>
 </html>
