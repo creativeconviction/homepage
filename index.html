@@ -27,20 +27,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:760px){:root{--pad:16px}}
 /* one paper for the whole site: flat #F1EFEA with the site's film grain laid over every page (the same as /interviews/ and the rest of the site) */
-html::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:url(assets/grain.png) 0 0/256px;mix-blend-mode:multiply;opacity:.22}
+html::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:url(/assets/grain.png) 0 0/256px;mix-blend-mode:multiply;opacity:.22}
 @media (prefers-color-scheme:dark){html::after{opacity:.1}}
 @media print{html::after{display:none}}
 </style>
-<link rel="icon" type="image/x-icon" href="favicon.ico" />
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-<script>/* preview only */(function(){var m=location.pathname.match(/^(\/[^/]+\/[^/]+\/[^/]+\/)/);var B=m?m[1]:'/';
-function fix(h){try{var u=new URL(h,location.href);}catch(e){return null}
-if(/(^|\.)creativeconviction\.ai$/.test(u.hostname)){u=new URL(B+u.pathname.replace(/^\//,'')+u.search+u.hash,location.href);}
-else if(u.host!==location.host)return null;
-if(u.pathname.indexOf(B)!==0)u=new URL(B+u.pathname.replace(/^\//,'')+u.search+u.hash,location.href);
-if(/\/$/.test(u.pathname))u.pathname+='index.html';return u.href}
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||e.defaultPrevented)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(mailto|tel|javascript):/.test(h))return;var f=fix(a.href);if(!f||f===a.href)return;var cur=location.href.split('#')[0],nf=f.split('#');if(nf[0]===cur&&nf[1]!==undefined){return}e.preventDefault();location.href=f;},true);})();</script></head>
+<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+</head>
 <body>
 
 <style>
@@ -56,7 +50,7 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
 .word h1{position:relative;margin:0;font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1;white-space:nowrap;text-align:center;transform-origin:50% 50%;visibility:hidden}
 .word h1 .ln{display:block;background:var(--cream);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.1em .3em .16em}
 /* Creative: cream with the site's grain in it (grain-ink.png is the grain tile as light and dark specks, so the cream stays cream) */
-.word h1 .ln:first-child{background:url(assets/grain-ink.png?v=2) 0 0/256px,var(--cream);-webkit-background-clip:text;background-clip:text}
+.word h1 .ln:first-child{background:url(/assets/grain-ink.png?v=2) 0 0/256px,var(--cream);-webkit-background-clip:text;background-clip:text}
 .word h1 .ln+.ln{font-style:italic;background-color:var(--pink);margin-top:-.4em}
 .word h1 i{font-style:inherit;display:inline-block;visibility:hidden;color:transparent}
 .word h1 i.on{visibility:visible}
@@ -72,7 +66,7 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:
     <a class="sub" href="https://creativeconvictionpress.substack.com/">Subscribe</a>
   </header>
   <div class="win" id="win">
-    <video id="v" poster="assets/home/hero8_poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+    <video id="v" poster="/assets/home/hero8_poster.jpg" autoplay muted loop playsinline preload="auto"></video>
   </div>
   <div class="word"><h1 id="wm" aria-label="Creative Conviction"><span class="ln">Creative</span><span class="ln">Conviction</span></h1></div>
 </section>
@@ -123,14 +117,14 @@ header .cbtn[aria-expanded="true"]{color:var(--ink)}
   <a class="sub" href="https://creativeconvictionpress.substack.com/">Subscribe</a>
 </div>
 <ul class="menu" id="menu" aria-label="Contents">
-  <li><a href="interviews/index.html" style="--c:var(--yellow)">Interviews</a></li>
-  <li><a href="writing/index.html" style="--c:var(--blue)">Writing</a></li>
-  <li><a href="community/index.html" style="--c:var(--orange)">Community</a></li>
-  <li><a href="about/index.html" style="--c:var(--green)">About</a></li>
+  <li><a href="https://creativeconviction.ai/interviews/" style="--c:var(--yellow)">Interviews</a></li>
+  <li><a href="https://creativeconviction.ai/writing/" style="--c:var(--blue)">Writing</a></li>
+  <li><a href="https://creativeconviction.ai/community/" style="--c:var(--orange)">Community</a></li>
+  <li><a href="https://creativeconviction.ai/about/" style="--c:var(--green)">About</a></li>
   <li><a href="#contact" style="--c:var(--lilac)">Contact</a></li>
 </ul>
 <div class="paper">
-<section class="sec mission" id="mission" data-c="pink" data-href="about/index.html">
+<section class="sec mission" id="mission" data-c="pink" data-href="https://creativeconviction.ai/about/">
   <h2>We talk to people exceptional at their craft,<br> across creativity and technology.</h2>
 </section>
 
@@ -159,23 +153,23 @@ header .cbtn[aria-expanded="true"]{color:var(--ink)}
 @media (max-width:760px){.row{grid-template-columns:56px minmax(0,1fr);align-items:start;padding:10px 0;margin:0}.row .n{font-size:44px;grid-row:1 / span 2}.row .t{font-size:22px;line-height:1.15}.row .w{grid-column:2;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .w br,.row .w .r,.row .d{display:none}.row .w b::before{content:", ";color:var(--ink2)}.row .w.with{white-space:normal}.row .w.with b::before{content:" "}.block .hd{padding:0}}
 </style>
 
-<section class="sec block" id="interviews" data-c="yellow" style="--hl:var(--yellow)" data-href="interviews/index.html">
-  <div class="hd"><h2><a href="interviews/index.html">Interviews</a></h2></div>
+<section class="sec block" id="interviews" data-c="yellow" style="--hl:var(--yellow)" data-href="https://creativeconviction.ai/interviews/">
+  <div class="hd"><h2><a href="https://creativeconviction.ai/interviews/">Interviews</a></h2></div>
   <div id="ivs"></div>
 </section>
 
-<section class="sec block" id="writing" data-c="blue" style="--hl:var(--blue)" data-href="writing/index.html">
-  <div class="hd"><h2><a href="writing/index.html">Writing</a></h2></div>
+<section class="sec block" id="writing" data-c="blue" style="--hl:var(--blue)" data-href="https://creativeconviction.ai/writing/">
+  <div class="hd"><h2><a href="https://creativeconviction.ai/writing/">Writing</a></h2></div>
   <div id="wrs"></div>
 </section>
 
-<section class="sec block" id="community" data-c="orange" style="--hl:var(--orange)" data-href="community/index.html">
-  <div class="hd"><h2><a href="community/index.html">Community</a></h2></div>
+<section class="sec block" id="community" data-c="orange" style="--hl:var(--orange)" data-href="https://creativeconviction.ai/community/">
+  <div class="hd"><h2><a href="https://creativeconviction.ai/community/">Community</a></h2></div>
   <div id="cms"></div>
 </section>
 <style>
-@font-face{font-family:"Libbie Hand";src:url(assets/fonts/libbie-hand.ttf) format("truetype");font-display:swap}
-@font-face{font-family:"Rayouf Hand";src:url(assets/fonts/rayouf-hand.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Libbie Hand";src:url(/assets/fonts/libbie-hand.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Rayouf Hand";src:url(/assets/fonts/rayouf-hand.ttf) format("truetype");font-display:swap}
 .about .in{max-width:640px;padding:0}
 .about .fig{display:flex;gap:16px;margin:8px 0 28px}
 .about .fig img{width:120px;height:120px;object-fit:cover;display:block}
@@ -189,8 +183,8 @@ header .cbtn[aria-expanded="true"]{color:var(--ink)}
 .about .sign i{font-style:normal;font-family:var(--serif);color:var(--ink3);font-size:26px;margin:0 4px}
 </style>
 
-<section class="sec block about" id="about" data-c="green" style="--hl:var(--green)" data-href="about/index.html">
-  <div class="hd"><h2><a href="about/index.html">About</a></h2></div>
+<section class="sec block about" id="about" data-c="green" style="--hl:var(--green)" data-href="https://creativeconviction.ai/about/">
+  <div class="hd"><h2><a href="https://creativeconviction.ai/about/">About</a></h2></div>
   <div class="in">
     <p>We&rsquo;re <a href="https://libbiefrost.com">Libbie</a> and <a href="https://rayouf.com">Rayouf</a>. We met as investors at Bessemer in New York. We watched the world move faster and faster, with new technologies arriving every day telling us that anyone can make anything. At the same time, we noticed a specific type of work that stopped us in our tracks. We wanted to slow down and understand how and why those people were able to make things with such craft.</p>
     <p>These people share something that we call Creative Conviction: the originality to make something new and the firm belief to stand behind it. That idea became an <a href="https://www.bvp.com/atlas/creative-conviction-in-the-ai-era">essay</a> in February 2026. Since then, Creative Conviction has grown into interviews, gatherings, and a network of creatives and startups.</p>
@@ -241,7 +235,7 @@ header .cbtn[aria-expanded="true"]{color:var(--ink)}
   </ul>
 </section>
 
-<section class="sec block library" id="library" data-c="red" data-name="Library" data-href="library/index.html" aria-label="Library">
+<section class="sec block library" id="library" data-c="red" data-name="Library" data-href="https://creativeconviction.ai/library/" aria-label="Library">
   <div class="wall first" id="wall"></div>
 </section>
 </div>
@@ -252,7 +246,7 @@ header .cbtn[aria-expanded="true"]{color:var(--ink)}
   const $=s=>document.querySelector(s);
   const wm=$('#wm'), word=$('.word'), v=$('#v'), win=$('#win');
   // phones get a lighter copy of the loop
-  v.src=matchMedia('(max-width:760px)').matches?'assets/home/hero8_m.mp4':'assets/home/hero8.mp4'; v.play().catch(()=>{});
+  v.src=matchMedia('(max-width:760px)').matches?'/assets/home/hero8_m.mp4':'/assets/home/hero8.mp4'; v.play().catch(()=>{});
   const lines=[...wm.querySelectorAll('.ln')];
   const words=lines.map(l=>l.textContent);
   lines.forEach((l,j)=>{l.innerHTML=[...words[j]].map(c=>`<i>${c}</i>`).join('')});
@@ -355,7 +349,7 @@ header .cbtn[aria-expanded="true"]{color:var(--ink)}
   new ResizeObserver(later).observe(word);
 
   // lists, copied from creativeconviction.ai (colours as the site sets them; --k is the darker text shade where the site uses one)
-  const S='.';
+  const S='https://creativeconviction.ai';
   // small coloured text uses each print colour's darker text shade, so it reads on paper (4.5:1); numbers keep the print colour
   const row=({n,t,l1,l2,co,d,c,k,href})=>`<a class="row" style="--c:${c};${k?`--k:${k}`:''}" href="${href}"><span class="n">${n}</span><span class="t">${t}</span><span class="w${l1==='cohosted with'?' with':''}">${l1}<br>${l2?`<span class="r">${l2}</span>`:''}${co?`<b>${co}</b>`:''}<span class="d">${d}</span></span></a>`;
   const iv=(n,t,p,role,co,d,c,k,slug)=>({slug,n,t,l1:p,l2:role+', ',co,d,c,k,href:`${S}/interviews/${slug}/`});
@@ -423,8 +417,8 @@ header .cbtn[aria-expanded="true"]{color:var(--ink)}
     const LIB=[{"q": "Whidbey Island", "cap": true, "credit": "", "slug": "quinten-farmer", "name": "Quinten Farmer", "role": "Co-founder & CEO", "co": "Tolan"}, {"q": "On brand design, we released this thing called gen media CLI (genmedia.sh).", "cap": false, "credit": "", "slug": "adam-ho", "name": "Adam Ho", "role": "Head of Design", "co": "fal"}, {"q": "It started with me fixating on the monsters from Power Rangers.", "cap": false, "credit": "", "slug": "jacob-thornton", "name": "Jacob Thornton", "role": "Founder", "co": "Pierre"}, {"q": "The studio", "cap": true, "credit": "", "slug": "adam-ho", "name": "Adam Ho", "role": "Head of Design", "co": "fal"}, {"q": "My favorite book is Barbarian Days.", "cap": false, "credit": "Winslow Homer, Cannon Rock, 1895 · The Met, public domain", "slug": "colin-daymond-hanna", "name": "Colin Daymond Hanna", "role": "Co-founder", "co": "Earendil"}, {"q": "Ramiz has done a lot with the Tetris animation. We get millions of hits to that site per week, and at one point the animation was taking too long, so I took time to re-optimize it.", "cap": false, "credit": "", "slug": "colin-daymond-hanna", "name": "Colin Daymond Hanna", "role": "Co-founder", "co": "Earendil"}, {"q": "That’s what this is for. You’re doing this so people have their life back.", "cap": false, "credit": "", "slug": "surya", "name": "Surya", "role": "Designer", "co": "WebSim"}, {"q": "My wife and I started an art organization called Give Kids Art, and the message is “Create Fearlessly.” The founding ethos is based on another quote, this one from Picasso: “Every child is born an artist.", "cap": false, "credit": "", "slug": "noah-kerner", "name": "Noah Kerner", "role": "CEO", "co": "Acorns"}, {"q": "I think we will see dozens of computing device companies, all happily co-existing.", "cap": false, "credit": "", "slug": "liz-dorman", "name": "Liz Dorman", "role": "Co-founder", "co": "Era"}, {"q": "Every week I’d be handed a stack of books across fashion and design to read and learn from.", "cap": false, "credit": "Nicolaus Heideloff, Fashion plate, 1796 · The Met, public domain", "slug": "diego-segura", "name": "Diego Segura", "role": "Founder, Creative Director", "co": "Family Office"}, {"q": "I hike a lot. I love walking, it clears your head.", "cap": false, "credit": "Auguste Renoir, View of the Seacoast near Wargemont in Normandy, 1880 · The Met, public domain", "slug": "stephen-haney", "name": "Stephen Haney", "role": "Founder & CEO", "co": "Paper"}, {"q": "A lot of people see my work and say, “Your work reminds me of Karel Martens.” And it’s intentional.", "cap": false, "credit": "", "slug": "adam-ho", "name": "Adam Ho", "role": "Head of Design", "co": "fal"}, {"q": "Early Tolans concepts", "cap": true, "credit": "", "slug": "quinten-farmer", "name": "Quinten Farmer", "role": "Co-founder & CEO", "co": "Tolan"}, {"q": "So now we are hiring brand designers, motion animators, storytellers, pixel artists, you name it.", "cap": false, "credit": "", "slug": "mihika-kapoor", "name": "Mihika Kapoor", "role": "Head of Product", "co": "Simile"}, {"q": "I also love large scale, so the Monet paintings in the Musée de l’Orangerie, which make you feel like a dot.", "cap": false, "credit": "", "slug": "mihika-kapoor", "name": "Mihika Kapoor", "role": "Head of Product", "co": "Simile"}, {"q": "Architecture is such a perfect metaphor for computing. We inhabit it every day, it influences how we think and connect, and it responds very quickly to the technological advancement enabling it.", "cap": false, "credit": "", "slug": "liz-dorman", "name": "Liz Dorman", "role": "Co-founder", "co": "Era"}, {"q": "I would spend a couple hours with Michael Lang, who started Woodstock, or Ahmet Ertegun, who founded Atlantic Records, or Richard Meier, the architect, or Tom Ford.", "cap": false, "credit": "", "slug": "noah-kerner", "name": "Noah Kerner", "role": "CEO", "co": "Acorns"}, {"q": "A year of posting works-in-progress on Twitter led to a design tool I built named globs and an algorithm for freehand ink.", "cap": false, "credit": "", "slug": "steve-ruiz", "name": "Steve Ruiz", "role": "Founder", "co": "tldraw"}, {"q": "They knew the music they were going to play throughout the night, but I would come with ten crates of records and not know where I was going.", "cap": false, "credit": "", "slug": "noah-kerner", "name": "Noah Kerner", "role": "CEO", "co": "Acorns"}, {"q": "I play guitar, and I just found this hand maker, Hansen Guitars in Denmark.", "cap": false, "credit": "", "slug": "stephen-haney", "name": "Stephen Haney", "role": "Founder & CEO", "co": "Paper"}, {"q": "There’s a painter named Stanley Whitney. He’s a master of colors.", "cap": false, "credit": "", "slug": "adam-ho", "name": "Adam Ho", "role": "Head of Design", "co": "fal"}, {"q": "I’d read the chapters and have Claude quiz me.", "cap": false, "credit": "", "slug": "surya", "name": "Surya", "role": "Designer", "co": "WebSim"}, {"q": "I also love large scale, so the Monet paintings in the Musée de l’Orangerie, which make you feel like a dot.", "cap": false, "credit": "", "slug": "mihika-kapoor", "name": "Mihika Kapoor", "role": "Head of Product", "co": "Simile"}, {"q": "And I love absurdism, so Alice in Wonderland has been very influential.", "cap": false, "credit": "", "slug": "mihika-kapoor", "name": "Mihika Kapoor", "role": "Head of Product", "co": "Simile"}, {"q": "Figma Maker Week", "cap": true, "credit": "", "slug": "mihika-kapoor", "name": "Mihika Kapoor", "role": "Head of Product", "co": "Simile"}, {"q": "Tsunami of capabilities", "cap": true, "credit": "", "slug": "ben-and-zubin-raindrop", "name": "Ben and Zubin", "role": "Co-founders", "co": "Raindrop"}, {"q": "I think we will see dozens of computing device companies, all happily co-existing.", "cap": false, "credit": "", "slug": "liz-dorman", "name": "Liz Dorman", "role": "Co-founder", "co": "Era"}, {"q": "I have eight of his books behind me.", "cap": false, "credit": "", "slug": "adam-ho", "name": "Adam Ho", "role": "Head of Design", "co": "fal"}, {"q": "There’s a painter named Stanley Whitney. He’s a master of colors.", "cap": false, "credit": "", "slug": "adam-ho", "name": "Adam Ho", "role": "Head of Design", "co": "fal"}, {"q": "A few weeks after my 18th birthday I flew to New York for the first time to visit Pentagram, Sagmeister & Walsh, and COLLINS in the same week.", "cap": false, "credit": "", "slug": "diego-segura", "name": "Diego Segura", "role": "Founder, Creative Director", "co": "Family Office"}, {"q": "Then it turned into, let’s just build a canvas. Something like Figma’s canvas, but open source and on the web.", "cap": false, "credit": "", "slug": "steve-ruiz", "name": "Steve Ruiz", "role": "Founder", "co": "tldraw"}, {"q": "You post in-progress work, a little detail of the thing. That’s a habit I brought into design, and then programming.", "cap": false, "credit": "", "slug": "steve-ruiz", "name": "Steve Ruiz", "role": "Founder", "co": "tldraw"}, {"q": "One of the first trips Armin and I took was to China.", "cap": false, "credit": "Wei Zhike, Landscape of the four seasons, 1635 · The Met, public domain", "slug": "colin-daymond-hanna", "name": "Colin Daymond Hanna", "role": "Co-founder", "co": "Earendil"}, {"q": "No one cares about your paintings. No one’s knocking on your door to ask about what you’re making.", "cap": false, "credit": "", "slug": "steve-ruiz", "name": "Steve Ruiz", "role": "Founder", "co": "tldraw"}, {"q": "And yet those billions of people online clearly have things they’re intrinsically motivated to learn, because they keep going down rabbit holes.", "cap": false, "credit": "", "slug": "nir-zicherman", "name": "Nir Zicherman", "role": "Co-founder & CEO", "co": "Oboe"}, {"q": "What does good ink feel like? What do good arrows feel like?", "cap": false, "credit": "", "slug": "steve-ruiz", "name": "Steve Ruiz", "role": "Founder", "co": "tldraw"}];
     const col=Object.fromEntries(lists.ivs.map(r=>[r.slug,r.c]));
     const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-    const src=i=>`assets/home/lib/${String(i).padStart(2,'0')}.jpg`;
-    const tile=i=>`<a class="tile" data-i="${i}" href="${S}/interviews/${LIB[i].slug}/index.html" aria-haspopup="dialog" aria-label="${esc(LIB[i].name)}: read the passage"><img src="${src(i)}" alt="" loading="lazy"></a>`;
+    const src=i=>`/assets/home/lib/${String(i).padStart(2,'0')}.jpg`;
+    const tile=i=>`<a class="tile" data-i="${i}" href="${S}/interviews/${LIB[i].slug}/" aria-haspopup="dialog" aria-label="${esc(LIB[i].name)}: read the passage"><img src="${src(i)}" alt="" loading="lazy"></a>`;
     const pool=Array.from({length:36},(_,i)=>i).filter(i=>i!==17);   // 17 came out as a flat field of blue
     const lane=(k,dir)=>{const ids=pool.slice(k*12,k*12+12), once=ids.map(tile).join('');
       return `<div class="lane ${dir}"><div class="track">${once}${once.replace(/<a /g,'<a tabindex="-1" aria-hidden="true" ')}</div></div>`};
@@ -438,7 +432,7 @@ header .cbtn[aria-expanded="true"]{color:var(--ink)}
       veil.innerHTML=`<div class="libcard" role="dialog" aria-modal="true" aria-label="${esc(o.name)}" style="--g:${col[o.slug]||'var(--paper)'}">
         <button class="x" type="button" aria-label="Close"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
         <img src="${src(t.dataset.i)}" alt="">
-        <div class="cap"><a class="q" href="${S}/interviews/${o.slug}/index.html#q=${encodeURIComponent(o.q)}">${q}</a>
+        <div class="cap"><a class="q" href="${S}/interviews/${o.slug}/#q=${encodeURIComponent(o.q)}">${q}</a>
         <p class="who">${esc(o.name)}, ${esc(o.role)}, <em>${esc(o.co)}</em></p>${o.credit?`<p class="credit">${esc(o.credit)}</p>`:''}</div></div>`;
       veil.querySelector('.x').addEventListener('click',close);
       from=t; t.closest('.lane')?.classList.add('hold');
