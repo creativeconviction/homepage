@@ -285,10 +285,10 @@ header .cbtn[aria-expanded="true"]{color:var(--ink)}
   const textW=el=>[...el.querySelectorAll('i')].reduce((w,i)=>w+i.offsetWidth,0);
   const measure=(wt,fs)=>{const o=wm.style.fontWeight;wm.style.fontWeight=wt;wm.style.fontSize=fs+'px';
     const r={w:Math.max(...lines.map(textW)),h:wm.offsetHeight};wm.style.fontWeight=o;return r};
-  // final size: the heavy wordmark, about three quarters of the screen wide and never taller than half of it
+  // final size: the heavy wordmark, about 40% of the screen wide (60% on phones) and never taller than 30% of it
   const fit=()=>{
     const m=measure(BOLD,100), W=word.clientWidth, H=word.clientHeight;
-    F=Math.min(100*W*(W<700?.86:.72)/m.w, 100*H*.5/m.h);
+    F=Math.min(100*W*(W<700?.6:.4)/m.w, 100*H*.3/m.h);
     wm.style.fontSize=F+'px';
   };
   const play=()=>{
