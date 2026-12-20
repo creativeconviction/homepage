@@ -481,23 +481,29 @@
   </style>
   <link rel="stylesheet" href="../../assets/cursor.css?v=5aeffbd4" />
   <link rel="stylesheet" href="../../assets/listen.css?v=3c79f333" />
-</head>
+<script>/* preview only */(function(){var m=location.pathname.match(/^(\/[^/]+\/[^/]+\/[^/]+\/)/);var B=m?m[1]:'/';
+function fix(h){try{var u=new URL(h,location.href);}catch(e){return null}
+if(/(^|\.)creativeconviction\.ai$/.test(u.hostname)){u=new URL(B+u.pathname.replace(/^\//,'')+u.search+u.hash,location.href);}
+else if(u.host!==location.host)return null;
+if(u.pathname.indexOf(B)!==0)u=new URL(B+u.pathname.replace(/^\//,'')+u.search+u.hash,location.href);
+if(/\/$/.test(u.pathname))u.pathname+='index.html';return u.href}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||e.defaultPrevented)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(mailto|tel|javascript):/.test(h))return;var f=fix(a.href);if(!f||f===a.href)return;var cur=location.href.split('#')[0],nf=f.split('#');if(nf[0]===cur&&nf[1]!==undefined){return}e.preventDefault();location.href=f;},true);})();</script></head>
 
 <body class="has-top">
   <div class="cc-shell">
   <div class="cc-top" id="topline">
     <button class="cc-index-btn" type="button" aria-expanded="false" aria-controls="cc-index-menu"><i aria-hidden="true"></i>Contents</button>
-    <a class="cc-top-mark" href="/">Creative <em>Conviction</em></a>
+    <a class="cc-top-mark" href="../../index.html">Creative <em>Conviction</em></a>
     <div class="cc-right">
       <a class="cc-act cc-top-sub" href="https://creativeconvictionpress.substack.com/" target="_blank" rel="noopener">Subscribe</a>
     </div>
     <div class="cc-index-menu" id="cc-index-menu" role="navigation" aria-label="Site" hidden>
       <div class="cc-index-list">
-        <a href="/interviews/"><span>Interviews</span></a>
-        <a href="/writing/"><span>Writing</span></a>
-        <a href="/community/"><span>Community</span></a>
-        <a href="/about/"><span>About</span></a>
-        <a href="/#contact"><span>Contact</span></a>
+        <a href="../../interviews/index.html"><span>Interviews</span></a>
+        <a href="../../writing/index.html"><span>Writing</span></a>
+        <a href="../../community/index.html"><span>Community</span></a>
+        <a href="../../about/index.html"><span>About</span></a>
+        <a href="../../index.html#contact"><span>Contact</span></a>
       </div>
     </div>
   </div>
